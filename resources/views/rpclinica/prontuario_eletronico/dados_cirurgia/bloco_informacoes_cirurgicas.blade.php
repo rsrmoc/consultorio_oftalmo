@@ -73,7 +73,7 @@
                         <span class="badge" style="background: #eefdf4; color: #237b6c; font-weight: 900;" x-text="prontuario.dadosCirurgia.length"></span>
                     </label>
                     <template x-for="(item, idx) in prontuario.dadosCirurgia" :key="item.id">
-                        <div class="prontuario-dados-cirurgia-item" style="display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
+                        <div class="prontuario-dados-cirurgia-item" style=" background: #fbfbfb;border-color: #e5e7eb; display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #f1f2f6; color: #6b7280; font-size: 12px; margin-right: 12px; flex-shrink: 0;" x-text="idx + 1"></span>
                             <div style="flex: 1;">
                                 <div style="font-weight: bold;" x-text="item.cirurgia"></div>
@@ -170,7 +170,7 @@
                         <span class="badge" style="background: #eefdf4; color: #237b6c; font-weight: bold;" x-text="prontuario.dadosAnestesia.length"></span>
                     </label>
                     <template x-for="(item, idx) in prontuario.dadosAnestesia" :key="item.id">
-                        <div style="display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
+                        <div style="background: #fbfbfb; border-color: #e5e7eb; display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #f1f2f6; color: #6b7280; font-size: 12px; margin-right: 12px; flex-shrink: 0;" x-text="idx + 1"></span>
                             <div style="flex: 1;">
                                 <div style="font-weight: bold;" x-text="item.anestesia"></div>
@@ -269,7 +269,7 @@
                         <span class="badge" style="background: #eefdf4; color: #237b6c; font-weight: bold;" x-text="prontuario.produtosUtilizados.length"></span>
                     </label>
                     <template x-for="(item, idx) in prontuario.produtosUtilizados" :key="item.id">
-                        <div style="display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
+                        <div style="background: #fbfbfb; border-color: #e5e7eb; display: flex; align-items: center; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #f1f2f6; color: #6b7280; font-size: 12px; margin-right: 12px; flex-shrink: 0;" x-text="idx + 1"></span>
                             <div style="flex: 1;">
                                 <div style="font-weight: bold;" x-text="item.produto"></div>
@@ -379,7 +379,7 @@
                         <span class="badge" style="background: #eefdf4; color: #237b6c; font-weight: bold;" x-text="prontuario.patologiaTratada.length"></span>
                     </label>
                     <template x-for="(item, idx) in prontuario.patologiaTratada" :key="item.id">
-                        <div style="display: flex; align-items: flex-start; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
+                        <div style="background: #fbfbfb; border-color: #e5e7eb; display: flex; align-items: flex-start; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #f1f2f6; color: #6b7280; font-size: 12px; margin-right: 12px; flex-shrink: 0;" x-text="idx + 1"></span>
                             <div style="flex: 1;">
                                 <div style="font-weight: bold;" x-text="item.patologia"></div>
@@ -441,7 +441,7 @@
             <template x-if="prontuario.anotacaoCirurgica.length > 0">
                 <div>
                     <template x-for="item in prontuario.anotacaoCirurgica" :key="item.id">
-                        <div style="position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
+                        <div style="background: #fbfbfb; border-color: #e5e7eb; position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
                             <a href="javascript:void(0);" style="position: absolute; top: 10px; right: 12px; color: #009688;"
                                 @click="removerAnotacaoCirurgica(item.id)">Remover</a>
                             <div style="max-height: 160px; overflow-y: auto; border-left: 3px solid #dbf5f3; padding-left: 10px;"
@@ -539,7 +539,7 @@
 
 
                     <template x-for="item in prontuario.intercorrencias" :key="item.id">
-                        <div style="position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
+                        <div style=" background: #fbfbfb; border-color: #e5e7eb;position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
                             <a href="javascript:void(0);" style="position: absolute; top: 10px; right: 12px; color: #009688;"
                                 @click="removerIntercorrencia(item.id)">Remover</a>
                              <div style="max-height: 160px; overflow-y: auto; border-left: 3px solid #dbf5f3; padding-left: 10px;"

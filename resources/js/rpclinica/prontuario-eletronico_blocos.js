@@ -18,6 +18,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         anestesias: [],
         produtosOlho: [],
         templatesAnotacaoCirurgica: [],
+        modelosOrientacaoPaciente: [],
         alergias: [],
         aparelhoOlho: [],
         aparelhoCeratometria: [],
@@ -55,7 +56,16 @@ Alpine.data('appProntuario', (agendamento) => ({
     prescricaoAberto: false,
     prescricaoGrupos: [],
     prescricaoBuscando: false,
-    prescricaoViasFixas: ['Ocular', 'Oral', 'Sublingual', 'Uso tópico', 'Intramuscular', 'Intravenosa', 'Inalatória'],
+    protocoloPrescricaoNome: '',
+    protocoloPrescricaoPrivacidade: 'privado',
+    protocoloPrescricaoSalvando: false,
+    protocolosBusca: '',
+    protocolosLista: [],
+    protocolosRestantes: 0,
+    protocolosSelecionados: [],
+    protocolosCarregando: false,
+    protocolosAplicando: false,
+    prescricaoViasFixas:['Ocular', 'Oral', 'Sublingual', 'Uso tópico', 'Intramuscular', 'Intravenosa', 'Inalatória'],
     prescricaoDoseUnidades: ['gotas', 'comprimidos', 'mls', 'saches', 'capsulas', 'pílulas', 'mg/kg'],
     prescricaoQuantidadeUnidades: ['frasco', 'caixa', 'comprimido', 'bisnaga', 'cápsula', 'flaconete', 'pílula'],
     prescricaoFrequenciasFixas: ['De 1 em 1 minuto', 'De 1 em 1 hora', 'De 1 em 1 dia', '1 vez ao dia', '1 vez por dia', 'De 1 em 1 semana', 'De 1 em 1 mês'],
@@ -167,6 +177,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         produtosUtilizados: [],
         patologiaTratada: [],
         anotacaoCirurgica: [],
+        orientacoesPaciente: [],
         intercorrencias: [],
         diagnosticos: [],
         cids: [],
@@ -832,7 +843,21 @@ Alpine.data('appProntuario', (agendamento) => ({
         'refracaoEstaticaSugestiva.OD.adicao': '+',
         'refracaoEstaticaSugestiva.OE.esferico': '-',
         'refracaoEstaticaSugestiva.OE.cilindrico': '-',
-        'refracaoEstaticaSugestiva.OE.adicao': '+'
+        'refracaoEstaticaSugestiva.OE.adicao': '+',
+        'oculos.OD.esferico': '-',
+        'oculos.OD.cilindrico': '-',
+        'oculos.OD.adicao': '+',
+        'oculos.OD.prisma': '+',
+        'oculos.OE.esferico': '-',
+        'oculos.OE.cilindrico': '-',
+        'oculos.OE.adicao': '+',
+        'oculos.OE.prisma': '+',
+        'lenteGelatinosa.OD.esferico': '-',
+        'lenteGelatinosa.OD.cilindrico': '-',
+        'lenteGelatinosa.OD.adicao': '+',
+        'lenteGelatinosa.OE.esferico': '-',
+        'lenteGelatinosa.OE.cilindrico': '-',
+        'lenteGelatinosa.OE.adicao': '+'
     },
     refracao: {
         OD: { esferico: '', cilindrico: '', eixo: '', adicao: '' },
@@ -891,12 +916,18 @@ Alpine.data('appProntuario', (agendamento) => ({
 
     salvarRefracao(bloco) {
         bloco = bloco || 'refracao';
+        // Lentes de contato: gelatinosa e rígida são gravadas juntas no mesmo bloco
+        if (bloco === 'lenteGelatinosa' || bloco === 'lenteRigida') {
+            this.salvarLentesContato();
+            return;
+        }
         var timerKey = '_refracaoSaveTimer_' + bloco;
         var blocoIds = {
             refracao: 'bloco-refracao-dinamica',
             refracaoEstatica: 'bloco-refracao-estatica',
             refracaoSugestiva: 'bloco-refracao-dinamica-sugestiva',
-            refracaoEstaticaSugestiva: 'bloco-refracao-estatica-sugestiva'
+            refracaoEstaticaSugestiva: 'bloco-refracao-estatica-sugestiva',
+            oculos: 'bloco-receita-oculos'
         };
         clearTimeout(this[timerKey]);
         this[timerKey] = setTimeout(() => {
@@ -940,21 +971,208 @@ Alpine.data('appProntuario', (agendamento) => ({
     ],
     dpAberto: null,
 
+    // chave: "bloco.grupo" (campo dp) ou "bloco.grupo.campo" (ex.: oculos.OD.vertice)
     selecionarDP(chave, valor) {
         var partes = chave.split('.');
-        this[partes[0]][partes[1]].dp = valor;
+        var campo = partes[2] || 'dp';
+        this[partes[0]][partes[1]][campo] = valor;
         this.dpAberto = null;
         this.salvarRefracao(partes[0]);
     },
 
     ajustarDP(chave, delta) {
         var partes = chave.split('.');
+        var campo = partes[2] || 'dp';
         var alvo = this[partes[0]][partes[1]];
-        var atual = (parseFloat((alvo.dp || '0').replace(',', '.')) || 0) + delta;
+        var atual = (parseFloat(String(alvo[campo] || '0').replace(',', '.')) || 0) + delta;
         if (atual < 0) atual = 0;
         if (atual > 10.5) atual = 10.5;
-        alvo.dp = atual.toFixed(1).replace('.', ',');
+        alvo[campo] = atual.toFixed(1).replace('.', ',');
         this.salvarRefracao(partes[0]);
+    },
+
+    // Receita de óculos
+    oculos: {
+        OD: { esferico: '', cilindrico: '', eixo: '', dp: '', adicao: '', vertice: '', prisma: '', base: '' },
+        OE: { esferico: '', cilindrico: '', eixo: '', dp: '', adicao: '', vertice: '', prisma: '', base: '' },
+        distVertice: false,
+        prismaticas: false,
+        materiaPrima: '',
+        tratamento: '',
+        tipoLente: '',
+        instrucoes: ''
+    },
+    oculosBases: ['Baixo', 'Cima', 'Direita', 'Esquerda'],
+    oculosMateriasPrimas: ['Resina', 'Policarbonato', 'Alto Índice', 'Trivex'],
+    oculosTratamentos: ['Antirreflexo', 'Antirrisco', 'Filtro de luz azul', 'Fotossensível', 'Proteção UV', 'Antiembaçante', 'Antiengordurante', 'Antivírus'],
+    oculosTiposLente: ['Para Longe', 'Para Perto', 'Multifocal', 'Multifocal Intermediário/Perto', 'Bifocal', 'Longe e perto separados'],
+    // Tabela de referência de adição por faixa etária (presbiopia)
+    oculosTabelaAdicao: [
+        { idade: '40 a 44 anos', adicao: '+1,00' },
+        { idade: '45 a 49 anos', adicao: '+1,50' },
+        { idade: '50 a 54 anos', adicao: '+2,00' },
+        { idade: '55 a 59 anos', adicao: '+2,50' },
+        { idade: '60 anos ou mais', adicao: '+3,00' }
+    ],
+    oculosTabelaAdicaoAberta: false,
+
+    salvarOculos() {
+        this.salvarRefracao('oculos');
+    },
+
+    onOculosInstrucoesChange(html) {
+        this.oculos.instrucoes = html;
+        this.salvarOculos();
+    },
+
+    // Copia valores da refração (estática/dinâmica) para outro bloco (óculos, lente gelatinosa...)
+    copiarRefracaoPara(destino, origem, campos) {
+        var fontes = {
+            estatica: { dados: this.refracaoEstaticaSugestiva, nome: 'Refração estática' },
+            dinamica: { dados: this.refracaoSugestiva, nome: 'Refração dinâmica' }
+        };
+        var fonte = fontes[origem];
+        if (!fonte) {
+            toastr['warning']('Nenhuma lensometria registrada neste atendimento.', 'Atenção');
+            return;
+        }
+        var temValor = ['OD', 'OE'].some((g) => campos.some((c) => fonte.dados[g][c]));
+        if (!temValor) {
+            toastr['warning']('Nenhum valor preenchido em ' + fonte.nome + '.', 'Atenção');
+            return;
+        }
+        ['OD', 'OE'].forEach((g) => {
+            campos.forEach((c) => {
+                this[destino][g][c] = fonte.dados[g][c] || '';
+                if (['esferico', 'cilindrico', 'adicao'].includes(c) && this[destino][g][c]) {
+                    this.refracaoSinal[destino + '.' + g + '.' + c] = String(this[destino][g][c]).trim().charAt(0) === '+' ? '+' : '-';
+                }
+            });
+        });
+        this.salvarRefracao(destino);
+        toastr['success']('Valores copiados de ' + fonte.nome + '.');
+    },
+
+    copiarOculosDe(origem) {
+        this.copiarRefracaoPara('oculos', origem, ['esferico', 'cilindrico', 'eixo', 'dp', 'adicao']);
+    },
+
+    // Lentes de contato
+    lentesContato: { gelatinosa: false, rigida: false },
+    lenteGelatinosa: {
+        OD: { esferico: '', cilindrico: '', eixo: '', adicao: '', av: '' },
+        OE: { esferico: '', cilindrico: '', eixo: '', adicao: '', av: '' },
+        marca: '',
+        orientacao: ''
+    },
+    lenteRigida: {
+        OD: { modelo: '', curva_base: '', diametro: '', grau: '', fabricante: '', av: '' },
+        OE: { modelo: '', curva_base: '', diametro: '', grau: '', fabricante: '', av: '' },
+        orientacao: ''
+    },
+
+    salvarLentesContato() {
+        clearTimeout(this._lentesContatoSaveTimer);
+        this._lentesContatoSaveTimer = setTimeout(() => {
+            this.saveText('bloco-lentes-contato', JSON.stringify({
+                gelatinosa: this.lentesContato.gelatinosa,
+                rigida: this.lentesContato.rigida,
+                lenteGelatinosa: this.lenteGelatinosa,
+                lenteRigida: this.lenteRigida
+            }));
+        }, 1000);
+    },
+
+    copiarLenteGelatinosaDe(origem) {
+        this.copiarRefracaoPara('lenteGelatinosa', origem, ['esferico', 'cilindrico', 'eixo', 'adicao', 'av']);
+    },
+
+    copiarLenteODparaOE(destino) {
+        Object.keys(this[destino].OD).forEach((c) => {
+            this[destino].OE[c] = this[destino].OD[c];
+            if (this.refracaoSinal[destino + '.OD.' + c]) {
+                this.refracaoSinal[destino + '.OE.' + c] = this.refracaoSinal[destino + '.OD.' + c];
+            }
+        });
+        this.salvarLentesContato();
+    },
+
+    onLenteGelatinosaOrientacaoChange(html) {
+        this.lenteGelatinosa.orientacao = html;
+        this.salvarLentesContato();
+    },
+
+    onLenteRigidaOrientacaoChange(html) {
+        this.lenteRigida.orientacao = html;
+        this.salvarLentesContato();
+    },
+
+    carregarLentesContato(dados) {
+        if (!dados) return;
+        this.lentesContato.gelatinosa = !!dados.sn_gelatinosa;
+        this.lentesContato.rigida = !!dados.sn_rigida;
+        ['OD', 'OE'].forEach((g) => {
+            var s = g.toLowerCase();
+            ['esferico', 'cilindrico', 'eixo', 'adicao', 'av'].forEach((c) => {
+                this.lenteGelatinosa[g][c] = dados['gel_' + c + '_' + s] ?? '';
+                var v = String(this.lenteGelatinosa[g][c] || '').trim();
+                if (v && ['esferico', 'cilindrico', 'adicao'].includes(c)) {
+                    this.refracaoSinal['lenteGelatinosa.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
+                }
+            });
+            ['modelo', 'curva_base', 'diametro', 'grau', 'fabricante', 'av'].forEach((c) => {
+                this.lenteRigida[g][c] = dados['rig_' + c + '_' + s] ?? '';
+            });
+        });
+        this.lenteGelatinosa.marca = dados.gel_marca ?? '';
+        this.lenteGelatinosa.orientacao = dados.gel_orientacao ?? '';
+        this.lenteRigida.orientacao = dados.rig_orientacao ?? '';
+        this.$nextTick(() => {
+            $('textarea[name="lente_gelatinosa_orientacao"]').next('.note-editor').find('.note-editable').html(this.lenteGelatinosa.orientacao || '');
+            $('textarea[name="lente_rigida_orientacao"]').next('.note-editor').find('.note-editable').html(this.lenteRigida.orientacao || '');
+        });
+    },
+
+    copiarOculosODparaOE() {
+        Object.keys(this.oculos.OD).forEach((c) => {
+            this.oculos.OE[c] = this.oculos.OD[c];
+            if (this.refracaoSinal['oculos.OD.' + c]) {
+                this.refracaoSinal['oculos.OE.' + c] = this.refracaoSinal['oculos.OD.' + c];
+            }
+        });
+        this.salvarOculos();
+    },
+
+    aplicarAdicaoOculos(valor) {
+        this.oculos.OD.adicao = valor;
+        this.oculos.OE.adicao = valor;
+        this.refracaoSinal['oculos.OD.adicao'] = '+';
+        this.refracaoSinal['oculos.OE.adicao'] = '+';
+        this.oculosTabelaAdicaoAberta = false;
+        this.salvarOculos();
+    },
+
+    carregarOculos(dados) {
+        if (!dados) return;
+        ['OD', 'OE'].forEach((g) => {
+            var s = g.toLowerCase();
+            ['esferico', 'cilindrico', 'eixo', 'dp', 'adicao', 'vertice', 'prisma', 'base'].forEach((c) => {
+                this.oculos[g][c] = dados[c + '_' + s] ?? '';
+                var v = String(this.oculos[g][c] || '').trim();
+                if (v && ['esferico', 'cilindrico', 'adicao', 'prisma'].includes(c)) {
+                    this.refracaoSinal['oculos.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
+                }
+            });
+        });
+        this.oculos.distVertice = !!dados.sn_dist_vertice;
+        this.oculos.prismaticas = !!dados.sn_prismaticas;
+        this.oculos.materiaPrima = dados.materia_prima ?? '';
+        this.oculos.tratamento = dados.tratamento ?? '';
+        this.oculos.tipoLente = dados.tipo_lente ?? '';
+        this.oculos.instrucoes = dados.instrucoes ?? '';
+        this.$nextTick(() => {
+            $('textarea[name="oculos_instrucoes"]').next('.note-editor').find('.note-editable').html(this.oculos.instrucoes || '');
+        });
     },
 
     avAberto: null,
@@ -1939,6 +2157,111 @@ Alpine.data('appProntuario', (agendamento) => ({
         this.atualizarPrescricao(item);
     },
 
+    abrirModalSalvarProtocolo() {
+        if (!this.prontuario.prescricoes.length) {
+            toastr['error']('Nenhum medicamento prescrito para salvar no protocolo.', 'Erro');
+            return;
+        }
+        this.protocoloPrescricaoNome = '';
+        this.protocoloPrescricaoPrivacidade = 'privado';
+        $('.modal-salvar-protocolo-prescricao').modal('show');
+    },
+
+    salvarProtocoloPrescricao() {
+        var nome = (this.protocoloPrescricaoNome || '').trim();
+        if (!nome) {
+            toastr['error']('Informe o nome do protocolo.', 'Erro');
+            return;
+        }
+        if (this.protocoloPrescricaoSalvando) return;
+        this.protocoloPrescricaoSalvando = true;
+
+        // Garante que alterações pendentes (salvamento com debounce) entrem no protocolo.
+        var timers = this._prescricaoUpdateTimers || {};
+        var pendentes = this.prontuario.prescricoes
+            .filter((item) => timers[item.id])
+            .map((item) => {
+                clearTimeout(timers[item.id]);
+                delete timers[item.id];
+                return this.atualizarPrescricao(item);
+            });
+
+        Promise.all(pendentes)
+            .then(() => axios.post(`/rpclinica/json/store-prontuario-protocolo-prescricao/${this.Agendamento}`, {
+                nome: nome,
+                privacidade: this.protocoloPrescricaoPrivacidade,
+            }))
+            .then(() => {
+                $('.modal-salvar-protocolo-prescricao').modal('hide');
+                toastr['success']('Protocolo salvo com sucesso!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar protocolo.', 'Erro');
+            })
+            .finally(() => {
+                this.protocoloPrescricaoSalvando = false;
+            });
+    },
+
+    abrirModalCarregarProtocolos() {
+        this.protocolosBusca = '';
+        this.protocolosSelecionados = [];
+        this.protocolosLista = [];
+        this.protocolosRestantes = 0;
+        $('.modal-carregar-protocolos-prescricao').modal('show');
+        this.carregarProtocolos(false);
+    },
+
+    buscarProtocolosDebounced() {
+        clearTimeout(this._protocolosBuscaTimer);
+        this._protocolosBuscaTimer = setTimeout(() => this.carregarProtocolos(false), 400);
+    },
+
+    carregarProtocolos(maisItens) {
+        var offset = maisItens ? this.protocolosLista.length : 0;
+        var busca = this.protocolosBusca;
+        this.protocolosCarregando = true;
+        axios.post('/rpclinica/json/list-prontuario-protocolos-prescricao', { busca: busca, offset: offset })
+            .then((res) => {
+                // Ignora respostas de buscas antigas
+                if (busca !== this.protocolosBusca) return;
+                var novos = (res.data.retorno ?? []).map((p) => { p._aberto = false; return p; });
+                this.protocolosLista = maisItens ? this.protocolosLista.concat(novos) : novos;
+                this.protocolosRestantes = res.data.restantes ?? 0;
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao carregar protocolos.', 'Erro');
+            })
+            .finally(() => {
+                this.protocolosCarregando = false;
+            });
+    },
+
+    toggleProtocoloSelecionado(protocolo) {
+        var idx = this.protocolosSelecionados.indexOf(protocolo.id);
+        if (idx === -1) this.protocolosSelecionados.push(protocolo.id);
+        else this.protocolosSelecionados.splice(idx, 1);
+    },
+
+    aplicarProtocolosSelecionados() {
+        if (!this.protocolosSelecionados.length || this.protocolosAplicando) return;
+        this.protocolosAplicando = true;
+        axios.post(`/rpclinica/json/aplicar-prontuario-protocolos-prescricao/${this.Agendamento}`, {
+            protocolos: this.protocolosSelecionados,
+        })
+            .then((res) => {
+                this.prontuario.prescricoes = this.prepararPrescricoes(res.data.retorno ?? []);
+                $('.modal-carregar-protocolos-prescricao').modal('hide');
+                toastr['success']('Protocolos adicionados à prescrição!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao adicionar protocolos.', 'Erro');
+            })
+            .finally(() => {
+                this.protocolosAplicando = false;
+            });
+    },
+
     salvarPrescricaoCampoDebounced(item) {
         if (!this._prescricaoUpdateTimers) this._prescricaoUpdateTimers = {};
         clearTimeout(this._prescricaoUpdateTimers[item.id]);
@@ -2037,7 +2360,7 @@ Alpine.data('appProntuario', (agendamento) => ({
     },
 
     atualizarPrescricao(item) {
-        axios.post(`/rpclinica/json/update-prontuario-prescricao/${this.Agendamento}/${item.id}`, {
+        return axios.post(`/rpclinica/json/update-prontuario-prescricao/${this.Agendamento}/${item.id}`, {
             titulo: item.titulo,
             olho: item.olho,
             informar_olho: item.informar_olho ? 1 : 0,
@@ -2050,8 +2373,9 @@ Alpine.data('appProntuario', (agendamento) => ({
             antimicrobiano: item.antimicrobiano ? 1 : 0,
             controle_especial: item.controle_especial ? 1 : 0,
         })
-            .then((res) => {
-                this.prontuario.prescricoes = this.prepararPrescricoes(res.data.retorno ?? []);
+            .then(() => {
+                // Não substitui a lista: o item local já está atualizado e recriá-lo
+                // fecharia os dropdowns (Dose/Frequência/Duração) e perderia o foco.
             })
             .catch((err) => {
                 toastr['error'](err.response.data.message, 'Erro');
@@ -2986,6 +3310,174 @@ Alpine.data('appProntuario', (agendamento) => ({
     },
 
     // Anotação cirúrgica
+    // ---------- Orientação ao paciente ----------
+    orientacaoBusca: '',
+    orientacaoAberto: false,
+    orientacaoModeloId: null,
+    orientacaoEditandoId: null,
+    orientacaoSalvando: false,
+    orientacaoTemConteudo: false,
+    modalOrientacaoModo: 'criar',
+    modalOrientacaoId: null,
+    modalOrientacaoNome: '',
+    modalOrientacaoSalvando: false,
+
+    _orientacaoEditor() {
+        return $('textarea[name="orientacao_paciente_comentario"]').next('.note-editor').find('.note-editable');
+    },
+
+    _orientacaoModalEditor() {
+        return $('textarea[name="modelo_orientacao_paciente"]').next('.note-editor').find('.note-editable');
+    },
+
+    _htmlTemTexto(html) {
+        return !!(html || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+    },
+
+    // O comentário só é gravado ao clicar em Adicionar; aqui só atualiza o estado do botão
+    onOrientacaoComentarioChange(html) {
+        this.orientacaoTemConteudo = this._htmlTemTexto(html);
+    },
+
+    modeloOrientacaoSelecionado() {
+        return this.tabelas.modelosOrientacaoPaciente.find((m) => m.id == this.orientacaoModeloId) || null;
+    },
+
+    modelosOrientacaoFiltrados() {
+        var termo = (this.orientacaoBusca || '').toLowerCase().trim();
+        var lista = this.tabelas.modelosOrientacaoPaciente;
+        if (!termo || (this.orientacaoModeloId && this.modeloOrientacaoSelecionado()?.name === this.orientacaoBusca)) return lista;
+        return lista.filter((m) => (m.name || '').toLowerCase().indexOf(termo) !== -1);
+    },
+
+    selecionarModeloOrientacao(modelo) {
+        this.orientacaoModeloId = modelo.id;
+        this.orientacaoBusca = modelo.name;
+        this.orientacaoAberto = false;
+        this._orientacaoEditor().html(modelo.template || '');
+        this.orientacaoTemConteudo = this._htmlTemTexto(modelo.template);
+    },
+
+    limparFormOrientacao() {
+        this.orientacaoBusca = '';
+        this.orientacaoModeloId = null;
+        this.orientacaoEditandoId = null;
+        this.orientacaoTemConteudo = false;
+        this._orientacaoEditor().html('');
+    },
+
+    adicionarOrientacaoPaciente() {
+        var conteudo = this._orientacaoEditor().html() || '';
+        if (!this._htmlTemTexto(conteudo) || this.orientacaoSalvando) return;
+        var modelo = this.modeloOrientacaoSelecionado();
+        var titulo = modelo ? modelo.name : ((this.orientacaoBusca || '').trim() || 'Orientação');
+        var url = this.orientacaoEditandoId
+            ? `/rpclinica/json/update-prontuario-orientacao-paciente/${this.Agendamento}/${this.orientacaoEditandoId}`
+            : `/rpclinica/json/store-prontuario-orientacao-paciente/${this.Agendamento}`;
+        this.orientacaoSalvando = true;
+        axios.post(url, { titulo: titulo, conteudo: conteudo, id_modelo: modelo ? modelo.id : null })
+            .then((res) => {
+                this.prontuario.orientacoesPaciente = res.data.retorno ?? [];
+                toastr['success'](this.orientacaoEditandoId ? 'Orientação atualizada!' : 'Orientação adicionada!');
+                this.limparFormOrientacao();
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar orientação.', 'Erro');
+            })
+            .finally(() => {
+                this.orientacaoSalvando = false;
+            });
+    },
+
+    editarOrientacaoPaciente(item) {
+        this.orientacaoEditandoId = item.id;
+        this.orientacaoModeloId = item.id_modelo && this.tabelas.modelosOrientacaoPaciente.some((m) => m.id == item.id_modelo) ? item.id_modelo : null;
+        this.orientacaoBusca = item.titulo;
+        this._orientacaoEditor().html(item.conteudo || '');
+        this.orientacaoTemConteudo = this._htmlTemTexto(item.conteudo);
+        document.getElementById('bloco-orientacao-paciente')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    alterarPaginaOrientacao(item) {
+        axios.post(`/rpclinica/json/update-prontuario-orientacao-paciente/${this.Agendamento}/${item.id}`, { pagina: item.pagina })
+            .then((res) => {
+                this.prontuario.orientacoesPaciente = res.data.retorno ?? [];
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao alterar página.', 'Erro');
+            });
+    },
+
+    removerOrientacaoPaciente(id) {
+        axios.post(`/rpclinica/json/delete-prontuario-orientacao-paciente/${this.Agendamento}/${id}`)
+            .then((res) => {
+                this.prontuario.orientacoesPaciente = res.data.retorno ?? [];
+                if (this.orientacaoEditandoId == id) this.limparFormOrientacao();
+                toastr['success']('Orientação removida!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao remover orientação.', 'Erro');
+            });
+    },
+
+    abrirModalModeloOrientacao(modo) {
+        var modelo = this.modeloOrientacaoSelecionado();
+        if (modo === 'editar' && (!modelo || modelo.sistema)) return;
+        this.modalOrientacaoModo = modo;
+        this.modalOrientacaoId = modo === 'editar' ? modelo.id : null;
+        this.modalOrientacaoNome = modo === 'editar' ? modelo.name : '';
+        // Ao criar, já sugere o texto que está no comentário
+        var texto = modo === 'editar' ? (modelo.template || '') : (this._orientacaoEditor().html() || '');
+        $('.modal-modelo-orientacao-paciente').modal('show');
+        this._orientacaoModalEditor().html(texto);
+    },
+
+    salvarModeloOrientacao() {
+        var nome = (this.modalOrientacaoNome || '').trim();
+        var template = this._orientacaoModalEditor().html() || '';
+        if (!nome) { toastr['error']('Informe o nome do modelo.', 'Erro'); return; }
+        if (!this._htmlTemTexto(template)) { toastr['error']('Informe o texto da orientação.', 'Erro'); return; }
+        if (this.modalOrientacaoSalvando) return;
+        var editar = this.modalOrientacaoModo === 'editar';
+        var url = editar
+            ? `/rpclinica/json/update-prontuario-modelo-orientacao-paciente/${this.modalOrientacaoId}`
+            : `/rpclinica/json/store-prontuario-modelo-orientacao-paciente`;
+        this.modalOrientacaoSalvando = true;
+        axios.post(url, { name: nome, template: template })
+            .then((res) => {
+                var item = res.data.retorno;
+                var lista = this.tabelas.modelosOrientacaoPaciente.filter((m) => m.id != item.id);
+                lista.push(item);
+                lista.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+                this.tabelas.modelosOrientacaoPaciente = lista;
+                this.selecionarModeloOrientacao(item);
+                $('.modal-modelo-orientacao-paciente').modal('hide');
+                toastr['success'](editar ? 'Modelo atualizado!' : 'Modelo criado!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar modelo.', 'Erro');
+            })
+            .finally(() => {
+                this.modalOrientacaoSalvando = false;
+            });
+    },
+
+    excluirModeloOrientacao() {
+        var modelo = this.modeloOrientacaoSelecionado();
+        if (!modelo || modelo.sistema) return;
+        if (!confirm('Excluir o modelo "' + modelo.name + '" da biblioteca?')) return;
+        axios.post(`/rpclinica/json/delete-prontuario-modelo-orientacao-paciente/${modelo.id}`)
+            .then(() => {
+                this.tabelas.modelosOrientacaoPaciente = this.tabelas.modelosOrientacaoPaciente.filter((m) => m.id != modelo.id);
+                this.orientacaoModeloId = null;
+                this.orientacaoBusca = '';
+                toastr['success']('Modelo excluído!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao excluir modelo.', 'Erro');
+            });
+    },
+
     templatesAnotacaoCirurgicaFiltrados() {
         var termo = (this.anotacaoCirurgicaModeloBusca || '').toLowerCase().trim();
         if (!termo) return this.tabelas.templatesAnotacaoCirurgica;
@@ -3113,6 +3605,9 @@ Alpine.data('appProntuario', (agendamento) => ({
                 this.tabelas.anestesias = res.data.anestesias ?? [];
                 this.tabelas.produtosOlho = res.data.produtos_olho ?? [];
                 this.tabelas.templatesAnotacaoCirurgica = res.data.templates_anotacao_cirurgica ?? [];
+                this.tabelas.modelosOrientacaoPaciente = res.data.modelos_orientacao_paciente ?? [];
+                this.prontuario.orientacoesPaciente = res.data.orientacoes_paciente ?? [];
+                $('textarea[name="mais_informacoes"]').next('.note-editor').find('.note-editable').html(res.data.mais_informacoes || '');
                 this.tabelas.alergias = res.data.alergias ?? [];
                 this.tabelas.aparelhoOlho = res.data.aparelho_olho ?? [];
                 this.tabelas.aparelhoCeratometria = res.data.aparelho_ceratometria ?? [];
@@ -3149,6 +3644,8 @@ Alpine.data('appProntuario', (agendamento) => ({
                 this.prontuario.mapeamentoRetina = res.data.mapeamento_retina ?? [];
                 this.prontuario.tonometria = res.data.tonometria ?? [];
                 this.prontuario.refracoes = res.data.refracoes ?? [];
+                this.carregarOculos(res.data.receita_oculos ?? null);
+                this.carregarLentesContato(res.data.lentes_contato ?? null);
                 this.prontuario.biometria = res.data.biometria ?? [];
                 this.prontuario.campoVisual = res.data.campo_visual ?? [];
                 this.prontuario.octMacula = res.data.oct_macula ?? [];

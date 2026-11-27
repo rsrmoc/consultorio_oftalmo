@@ -33,7 +33,7 @@
                 <div>
                     <template x-for="item in prontuario.diagnosticos" :key="item.id">
                         <div
-                            style="position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
+                            style=" background: #fbfbfb; border-color: #e5e7eb;position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 70px 10px 12px; margin-bottom: 10px;">
                             <a href="javascript:void(0);"
                                 style="position: absolute; top: 10px; right: 12px; color: #009688;"
                                 @click="removerDiagnostico(item.id)">Remover</a>
@@ -98,7 +98,7 @@
                 <div>
                     <template x-for="item in prontuario.cids" :key="item.id">
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
+                            style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #eee; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fbfbfb; border-color: #e5e7eb;">
                             <span x-text="item.cd_cid + ' - ' + item.ds_cid"></span>
                             <div style="display: flex; align-items: center; gap: 14px; white-space: nowrap;">
                                 <template x-if="item.predominante">

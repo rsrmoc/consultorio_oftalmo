@@ -1147,6 +1147,16 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('/store-prontuario-prescricao/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@savePrescricao');
         Route::post('/update-prontuario-prescricao/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updatePrescricao');
         Route::post('/delete-prontuario-prescricao/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deletePrescricao');
+        Route::post('/store-prontuario-protocolo-prescricao/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveProtocoloPrescricao');
+        Route::post('/list-prontuario-protocolos-prescricao', 'prontuario_eletronico\ProntuarioEletronico@listProtocolosPrescricao');
+        Route::post('/aplicar-prontuario-protocolos-prescricao/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@aplicarProtocolosPrescricao');
+
+        Route::post('/store-prontuario-modelo-orientacao-paciente', 'prontuario_eletronico\ProntuarioEletronico@saveModeloOrientacaoPaciente');
+        Route::post('/update-prontuario-modelo-orientacao-paciente/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateModeloOrientacaoPaciente');
+        Route::post('/delete-prontuario-modelo-orientacao-paciente/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteModeloOrientacaoPaciente');
+        Route::post('/store-prontuario-orientacao-paciente/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveOrientacaoPaciente');
+        Route::post('/update-prontuario-orientacao-paciente/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateOrientacaoPaciente');
+        Route::post('/delete-prontuario-orientacao-paciente/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteOrientacaoPaciente');
 
         Route::post('/store-prontuario-solicitacao-exame/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveSolicitacaoExame');
         Route::post('/update-prontuario-solicitacao-exame/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateSolicitacaoExame');

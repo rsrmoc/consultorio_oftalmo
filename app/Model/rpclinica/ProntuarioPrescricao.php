@@ -32,6 +32,13 @@ class ProntuarioPrescricao extends Model
         "cd_usuario",
     ];
 
+    protected $casts = [
+        "oftalmologico" => "boolean",
+        "antimicrobiano" => "boolean",
+        "controle_especial" => "boolean",
+        "informar_olho" => "boolean",
+    ];
+
     public function medicamento()
     {
         return $this->belongsTo(MedicamentoBase::class, 'id_medicamento', 'id');

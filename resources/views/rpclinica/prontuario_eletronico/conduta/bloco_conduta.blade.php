@@ -960,7 +960,8 @@
             style="margin-left: 15px; margin-right: 15px;" x-on:submit.prevent>
             @csrf
 
-            <div class="form-group" style="position: relative;">
+            <div class="form-group" style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+              <div style="position: relative; flex: 1 1 300px; min-width: 0;">
                 <div class="input-group">
                     <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
                     <input type="text" class="form-control" autocomplete="off"
@@ -1003,6 +1004,12 @@
                         </div>
                     </template>
                 </ul>
+              </div>
+
+
+              <button type="button" class="btn btn-default" style="white-space: nowrap;" title="Protocolos" @click="abrirModalCarregarProtocolos()">
+                  <i class="fa fa-book"></i> Protocolos
+              </button>
             </div>
 
             <template x-if="prontuario.prescricoes.length <= 0">
@@ -1020,9 +1027,7 @@
                                 <label style="font-weight: normal; margin-bottom: 0; white-space: nowrap;">
                                     <input type="checkbox" x-model="item.controle_especial" @change="atualizarPrescricao(item)"> Controle especial
                                 </label>
-                                <a href="javascript:void(0);" title="Olho" >
-                                    <i class="fa fa-eye text-primary "></i>
-                                </a>
+
                                 <a href="javascript:void(0);" title="Editar nome do medicamento" @click="togglePrescricaoEdicaoTitulo(item)">
                                     <i class="fa" :class="item._editandoTitulo ? 'fa-check text-success' : 'fa-pencil text-info'"></i>
                                 </a>
@@ -1043,23 +1048,20 @@
                                     x-text=" [ prescricaoCapitalizar(item.laboratorio), item.forma, item.embalagem].filter(Boolean).join(' · ')"></span>
                             </div>
 
-                            <template x-if="!item.oftalmologico">
-                                <div class="row">
+                            <template x-if="!item.oftalmologico && item.via == 'Ocular'">
+                                <div class="row" style="margin-top: 10px;">
                                     <div class="col-md-6">
-                                        <label style="font-weight: normal;">
-                                            <input type="checkbox" x-model="item.informar_olho" @change="atualizarPrescricao(item)">
-                                            Informar olho
-                                        </label><br>
-                                        <template x-if="item.informar_olho">
-                                            <div class="btn-group" role="group" style="margin-left: 10px; vertical-align: middle;">
+                                        <label class="control-label" style="display: block; margin-bottom: 0px;">Olho</label>
+                                        <template x-if="item.via == 'Ocular'">
+                                            <div class="btn-group" role="group" style="vertical-align: middle;">
                                                 <button type="button" class="btn btn-default btn-sm"
-                                                    :class="item.olho == 'od' ? 'btn-primary' : ''"
+                                                    :class="item.olho == 'od' ? 'btn-success' : ''"
                                                     @click="item.olho = 'od'; atualizarPrescricao(item)">OD</button>
                                                 <button type="button" class="btn btn-default btn-sm"
-                                                    :class="item.olho == 'oe' ? 'btn-primary' : ''"
+                                                    :class="item.olho == 'oe' ? 'btn-success' : ''"
                                                     @click="item.olho = 'oe'; atualizarPrescricao(item)">OE</button>
                                                 <button type="button" class="btn btn-default btn-sm"
-                                                    :class="item.olho == 'ao' ? 'btn-primary' : ''"
+                                                    :class="item.olho == 'ao' ? 'btn-success' : ''"
                                                     @click="item.olho = 'ao'; atualizarPrescricao(item)">AO</button>
                                             </div>
                                         </template>
@@ -1088,10 +1090,11 @@
                                     <template x-if="!item.oftalmologico">
                                         <div class="form-group" style="margin-bottom: 0;">
                                             <label class="control-label" style="margin-bottom: 0px;">Via</label>
-                                            <select class="form-control" x-model="item.via" @change="atualizarPrescricao(item)">
+                                            <select class="form-control" x-model="item.via"
+                                                @change="item.informar_olho = (item.via == 'Ocular'); if (item.via != 'Ocular') { item.olho = null; } atualizarPrescricao(item)">
                                                 <option value="">Selecionar</option>
                                                 <template x-for="via in prescricaoViasFixas" :key="via">
-                                                    <option :value="via" x-text="via"></option>
+                                                    <option :value="via" x-text="via" :selected="via == item.via"></option>
                                                 </template>
                                             </select>
                                         </div>
@@ -1174,8 +1177,526 @@
                             </div>
                         </div>
                     </template>
+
+                    <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 4px; display: flex; justify-content: flex-end;">
+                        <button type="button" class="btn btn-default" @click="abrirModalSalvarProtocolo()">
+                            <i class="fa fa-book"></i> Salvar em meus protocolos
+                        </button>
+                    </div>
                 </div>
             </template>
+        </form>
+    </div>
+</div>
+
+
+{{-- Óculos --}}
+<div id="bloco-receita-oculos" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Óculos</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-receita-oculos')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-receita-oculos" x-on:submit.prevent>
+            @csrf
+
+            <style>
+                #bloco-receita-oculos .oculos-linha { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+                #bloco-receita-oculos .oculos-olho { width: 36px; flex: 0 0 36px; color: #009688; white-space: nowrap; }
+                #bloco-receita-oculos .oculos-campo { flex: 1 1 0; min-width: 0; position: relative; }
+                #bloco-receita-oculos .oculos-campo .form-group { margin-bottom: 0; }
+                #bloco-receita-oculos .oculos-acao { width: 28px; flex: 0 0 28px; text-align: center; }
+                #bloco-receita-oculos .oculos-cabecalho .oculos-campo { text-align: center; color: #777; font-size: 12px; }
+                #bloco-receita-oculos .oculos-topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+                #bloco-receita-oculos .oculos-topo .prontuario-switch-row { margin-bottom: 0; }
+            </style>
+
+            {{-- Copiar valores / toggles --}}
+            <div class="oculos-topo">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="text-muted">Copiar valores de: &nbsp;</span>
+                    <button type="button" class="btn btn-success btn-sm btn-rounded" @click="copiarOculosDe('estatica')">Refração estática</button>&nbsp;
+                    <button type="button" class="btn btn-success btn-sm btn-rounded" @click="copiarOculosDe('dinamica')">Refração dinâmica</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    @include('rpclinica.prontuario_eletronico.partials.switch_toggle', [
+                        'model' => 'oculos.distVertice',
+                        'label' => 'Dist. vértice',
+                        'onClick' => 'salvarOculos()',
+                    ])
+                    @include('rpclinica.prontuario_eletronico.partials.switch_toggle', [
+                        'model' => 'oculos.prismaticas',
+                        'label' => 'Prismáticas',
+                        'onClick' => 'salvarOculos()',
+                    ])
+                </div>
+            </div>
+
+            {{-- Cabeçalho --}}
+            <div class="oculos-linha oculos-cabecalho">
+                <div class="oculos-olho"></div>
+                <div class="oculos-campo">Esférico</div>
+                <div class="oculos-campo">Cilíndrico</div>
+                <div class="oculos-campo">Eixo</div>
+                <div class="oculos-campo">D.P.</div>
+                <div class="oculos-campo">Adição</div>
+                <div class="oculos-campo" x-show="oculos.distVertice" style="display: none;">Vértice</div>
+                <div class="oculos-campo" x-show="oculos.prismaticas" style="display: none;">Prisma &Delta;</div>
+                <div class="oculos-campo" x-show="oculos.prismaticas" style="display: none;">Base</div>
+                <div class="oculos-acao"></div>
+            </div>
+
+            {{-- Linhas OD / OE --}}
+            @foreach (['OD' => 'D', 'OE' => 'E'] as $grupo => $rotulo)
+                <div class="oculos-linha">
+                    <div class="oculos-olho"><i class="fa fa-eye"></i> {{ $rotulo }}</div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper">
+                        @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo, 'campo' => 'esferico'])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper">
+                        @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo, 'campo' => 'cilindrico'])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper">
+                        @include('rpclinica.prontuario_eletronico.partials.eixo_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper">
+                        @include('rpclinica.prontuario_eletronico.partials.dp_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper">
+                        @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo, 'campo' => 'adicao', 'alinhar' => 'direita'])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper" x-show="oculos.distVertice" style="display: none;">
+                        @include('rpclinica.prontuario_eletronico.partials.dp_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo, 'campo' => 'vertice', 'alinhar' => 'direita'])
+                    </div>
+                    <div class="oculos-campo prontuario-acuidade-wrapper" x-show="oculos.prismaticas" style="display: none;">
+                        @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'oculos', 'grupo' => $grupo, 'campo' => 'prisma', 'alinhar' => 'direita'])
+                    </div>
+                    <div class="oculos-campo" x-show="oculos.prismaticas" style="display: none;">
+                        <select class="form-control input-sm" x-model="oculos.{{ $grupo }}.base" @change="salvarOculos()">
+                            <option value=""></option>
+                            <template x-for="base in oculosBases" :key="base">
+                                <option :value="base" x-text="base" :selected="base == oculos.{{ $grupo }}.base"></option>
+                            </template>
+                        </select>
+                    </div>
+                    <div class="oculos-acao">
+                        @if ($grupo === 'OD')
+                            <i class="fa fa-copy" data-toggle="tooltip" title="Copiar valores O.D. para O.E."
+                                style="cursor: pointer; font-size: 16px;" @click="copiarOculosODparaOE()"></i>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+
+            {{-- Tabela adição --}}
+            <div style="text-align: right; margin: 6px 0 15px; position: relative;" @click.outside="oculosTabelaAdicaoAberta = false">
+                <a href="javascript:void(0);" @click="oculosTabelaAdicaoAberta = !oculosTabelaAdicaoAberta">
+                    <i class="fa fa-table"></i> Tabela adição
+                </a>
+                <div x-show="oculosTabelaAdicaoAberta" style="display: none; position: absolute; right: 0; top: 24px; z-index: 20; background: #fff; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.12); min-width: 240px; text-align: left;">
+                    <div class="text-muted" style="padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #eee;">Adição sugerida por idade (aplica em AO)</div>
+                    <table class="table table-condensed table-hover" style="margin-bottom: 0;">
+                        <template x-for="linha in oculosTabelaAdicao" :key="linha.idade">
+                            <tr style="cursor: pointer;" @click="aplicarAdicaoOculos(linha.adicao)">
+                                <td style="padding-left: 12px;" x-text="linha.idade"></td>
+                                <td class="text-right" style="padding-right: 12px;"><strong x-text="linha.adicao"></strong></td>
+                            </tr>
+                        </template>
+                    </table>
+                </div>
+            </div>
+
+            {{-- Lente --}}
+            <div class="row" style="display: flex; align-items: flex-end; flex-wrap: wrap;">
+                <div class="col-md-3 ">
+                    <div class="form-group">
+                        <label class="control-label">Matéria-prima da lente</label>
+                        <select class="form-control" x-model="oculos.materiaPrima" @change="salvarOculos()">
+                            <option value="">Selecionar</option>
+                            <template x-for="op in oculosMateriasPrimas" :key="op">
+                                <option :value="op" x-text="op" :selected="op == oculos.materiaPrima"></option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label">Tratamento da lente</label>
+                        <select class="form-control" x-model="oculos.tratamento" @change="salvarOculos()">
+                            <option value="">Selecionar</option>
+                            <template x-for="op in oculosTratamentos" :key="op">
+                                <option :value="op" x-text="op" :selected="op == oculos.tratamento"></option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label">Tipo de lente</label>
+                        <select class="form-control" x-model="oculos.tipoLente" @change="salvarOculos()">
+                            <option value="">Selecionar</option>
+                            <template x-for="op in oculosTiposLente" :key="op">
+                                <option :value="op" x-text="op" :selected="op == oculos.tipoLente"></option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+                {{-- <div class="col-md-3">
+                    <div class="form-group">
+                        <button type="button" class="btn btn-default btn-block" title="Protocolos de óculos">Protocolo(s)</button>
+                    </div>
+                </div> --}}
+            </div>
+
+            {{-- Instruções --}}
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="control-label">Instruções</label>
+                <textarea class="summernote-prontuario" name="oculos_instrucoes" data-onchange="onOculosInstrucoesChange"
+                    data-placeholder="Instruções da receita"></textarea>
+            </div><br>
+        </form>
+    </div>
+</div>
+
+
+{{-- Lentes de contato --}}
+<div id="bloco-lentes-contato" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Lentes de contato</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-lentes-contato')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-lentes-contato" x-on:submit.prevent>
+            @csrf
+
+            <style>
+                #bloco-lentes-contato .lc-linha { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+                #bloco-lentes-contato .lc-olho { width: 36px; flex: 0 0 36px; color: #009688; white-space: nowrap; }
+                #bloco-lentes-contato .lc-campo { flex: 1 1 0; min-width: 0; position: relative; }
+                #bloco-lentes-contato .lc-acao { width: 28px; flex: 0 0 28px; text-align: center; }
+                #bloco-lentes-contato .lc-cabecalho .lc-campo { text-align: center; color: #777; font-size: 12px; }
+                #bloco-lentes-contato .lc-titulo { color: #009688; margin: 12px 0 10px; font-weight: 900; font-size: 14px; margin-top: 20px; }
+                #bloco-lentes-contato .prontuario-switch-row { margin-bottom: 0; }
+            </style>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                @include('rpclinica.prontuario_eletronico.partials.switch_toggle', [
+                    'model' => 'lentesContato.gelatinosa',
+                    'label' => 'Gelatinosa',
+                    'onClick' => 'salvarLentesContato()',
+                ])
+                @include('rpclinica.prontuario_eletronico.partials.switch_toggle', [
+                    'model' => 'lentesContato.rigida',
+                    'label' => 'Rígida',
+                    'onClick' => 'salvarLentesContato()',
+                ])
+            </div>
+
+            <p class="text-muted" style="margin: 12px 0 0;" x-show="!lentesContato.gelatinosa && !lentesContato.rigida">
+                Ative gelatinosa e/ou rígida para prescrever.
+            </p>
+
+            {{-- Lente gelatinosa --}}
+            <div x-show="lentesContato.gelatinosa" style="display: none;">
+                <div class="lc-titulo">Lente gelatinosa</div>
+
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 15px;">
+                    <span class="text-muted">Copiar valores de:</span>
+                    <button type="button" class="btn btn-default btn-sm btn-rounded" @click="copiarLenteGelatinosaDe('estatica')">Refração estática</button>
+                    <button type="button" class="btn btn-default btn-sm btn-rounded" @click="copiarLenteGelatinosaDe('dinamica')">Refração dinâmica</button>
+                </div>
+
+                <div class="lc-linha lc-cabecalho">
+                    <div class="lc-olho"></div>
+                    <div class="lc-campo">Esférico</div>
+                    <div class="lc-campo">Cilíndrico</div>
+                    <div class="lc-campo">Eixo</div>
+                    <div class="lc-campo">Adição</div>
+                    <div class="lc-campo">Acuidade visual</div>
+                    <div class="lc-acao"></div>
+                </div>
+                @foreach (['OD' => 'D', 'OE' => 'E'] as $grupo => $rotulo)
+                    <div class="lc-linha">
+                        <div class="lc-olho"><i class="fa fa-eye"></i> {{ $rotulo }}</div>
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'lenteGelatinosa', 'grupo' => $grupo, 'campo' => 'esferico'])
+                        </div>
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'lenteGelatinosa', 'grupo' => $grupo, 'campo' => 'cilindrico'])
+                        </div>
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.eixo_dropdown', ['bloco' => 'lenteGelatinosa', 'grupo' => $grupo])
+                        </div>
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.refracao_dropdown', ['bloco' => 'lenteGelatinosa', 'grupo' => $grupo, 'campo' => 'adicao', 'alinhar' => 'direita'])
+                        </div>
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.av_dropdown', ['bloco' => 'lenteGelatinosa', 'grupo' => $grupo, 'alinhar' => 'direita'])
+                        </div>
+                        <div class="lc-acao">
+                            @if ($grupo === 'OD')
+                                <i class="fa fa-copy" data-toggle="tooltip" title="Copiar valores O.D. para O.E."
+                                    style="cursor: pointer; font-size: 16px;" @click="copiarLenteODparaOE('lenteGelatinosa')"></i>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+
+                <div class="form-group" style="margin-top: 10px;">
+                    <label class="control-label">Marca da lente</label>
+                    <input type="text" class="form-control" placeholder="Marca da Lente" maxlength="255"
+                        x-model="lenteGelatinosa.marca" @input="salvarLentesContato()">
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Orientação</label>
+                    <textarea class="summernote-prontuario" name="lente_gelatinosa_orientacao"
+                        data-onchange="onLenteGelatinosaOrientacaoChange"
+                        data-placeholder="Orientações da lente gelatinosa"></textarea>
+                </div>
+            </div><br>
+
+            {{-- Lente rígida --}}
+            <div x-show="lentesContato.rigida" style="display: none;">
+                <div class="lc-titulo">Lente rígida</div>
+
+                <div class="lc-linha lc-cabecalho">
+                    <div class="lc-olho"></div>
+                    <div class="lc-campo">Modelo</div>
+                    <div class="lc-campo">Curva base (CB)</div>
+                    <div class="lc-campo">Diâmetro</div>
+                    <div class="lc-campo">Grau</div>
+                    <div class="lc-campo">Fabricante</div>
+                    <div class="lc-campo">Acuidade visual</div>
+                    <div class="lc-acao"></div>
+                </div>
+                @foreach (['OD' => 'D', 'OE' => 'E'] as $grupo => $rotulo)
+                    <div class="lc-linha">
+                        <div class="lc-olho"><i class="fa fa-eye"></i> {{ $rotulo }}</div>
+                        @foreach (['modelo' => 100, 'curva_base' => 20, 'diametro' => 20, 'grau' => 20, 'fabricante' => 100] as $campo => $max)
+                            <div class="lc-campo">
+                                <input type="text" class="form-control input-sm text-center" autocomplete="off" maxlength="{{ $max }}"
+                                    x-model="lenteRigida.{{ $grupo }}.{{ $campo }}" @input="salvarLentesContato()">
+                            </div>
+                        @endforeach
+                        <div class="lc-campo prontuario-acuidade-wrapper">
+                            @include('rpclinica.prontuario_eletronico.partials.av_dropdown', ['bloco' => 'lenteRigida', 'grupo' => $grupo, 'alinhar' => 'direita'])
+                        </div>
+                        <div class="lc-acao">
+                            @if ($grupo === 'OD')
+                                <i class="fa fa-copy" data-toggle="tooltip" title="Copiar valores O.D. para O.E."
+                                    style="cursor: pointer; font-size: 16px;" @click="copiarLenteODparaOE('lenteRigida')"></i>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+
+                <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+                    <label class="control-label">Orientação</label>
+                    <textarea class="summernote-prontuario" name="lente_rigida_orientacao"
+                        data-onchange="onLenteRigidaOrientacaoChange"
+                        data-placeholder="Orientações da lente rígida"></textarea>
+                </div>
+            </div>
+            <br>
+        </form>
+    </div>
+</div>
+
+
+{{-- Orientação ao paciente--}}
+<div id="bloco-orientacao-paciente" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Orientação ao paciente</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-orientacao-paciente')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-orientacao-paciente" x-on:submit.prevent>
+            @csrf
+
+            <div class="row">
+                <div class="col-md-8" style="position: relative;">
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label class="control-label" style="margin-bottom: 0px;">Orientação</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" autocomplete="off" placeholder="Pesquisar"
+                                x-model="orientacaoBusca" @focus="orientacaoAberto = true"
+                                @input="orientacaoAberto = true; orientacaoModeloId = null"
+                                @click.outside="orientacaoAberto = false"
+                                @keydown.escape="orientacaoAberto = false">
+                            <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
+                        </div>
+                        <ul class="prontuario-antecedente-dropdown" x-show="orientacaoAberto" style="display: none; max-height: 260px; overflow-y: auto;">
+                            <template x-for="modelo in modelosOrientacaoFiltrados()" :key="modelo.id">
+                                <li @click="selecionarModeloOrientacao(modelo)" :style="{ background: modelo.id == orientacaoModeloId ? '#eef3ff' : '' }">
+                                    <div x-text="modelo.name"></div>
+                                    <div class="text-muted" style="font-size: 12px;" x-text="modelo.sistema ? 'Modelo padrão do sistema' : 'Modelo da clínica'"></div>
+                                </li>
+                            </template>
+                            <template x-if="modelosOrientacaoFiltrados().length <= 0">
+                                <li class="text-muted" style="cursor: default;">Nenhum modelo encontrado.</li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                        <button type="button" class="btn btn-default btn-sm" @click="abrirModalModeloOrientacao('criar')">
+                            <i class="fa fa-plus"></i> Criar modelo
+                        </button>
+                        <template x-if="orientacaoModeloId">
+                            <button type="button" class="btn btn-default btn-sm" :disabled="modeloOrientacaoSelecionado()?.sistema"
+                                @click="abrirModalModeloOrientacao('editar')">
+                                <i class="fa fa-pencil"></i> Editar modelo
+                            </button>
+                        </template>
+                        <template x-if="orientacaoModeloId">
+                            <button type="button" class="btn btn-default btn-sm" style="color: #d9534f;" :disabled="modeloOrientacaoSelecionado()?.sistema"
+                                @click="excluirModeloOrientacao()">
+                                <i class="fa fa-trash"></i> Excluir modelo
+                            </button>
+                        </template>
+                    </div>
+                    <p class="text-muted" style="font-size: 12px;" x-show="modeloOrientacaoSelecionado()?.sistema">
+                        Modelo padrão do sistema: vale para todas as clínicas e não pode ser alterado aqui.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Comentário</label>
+                <textarea class="summernote-prontuario" name="orientacao_paciente_comentario"
+                    data-onchange="onOrientacaoComentarioChange"
+                    data-placeholder="Digite o conteúdo..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                <button type="button" class="btn btn-success btn-sm" :disabled="!orientacaoTemConteudo || orientacaoSalvando"
+                    @click="adicionarOrientacaoPaciente()">
+                    <i class="fa fa-spinner fa-spin" x-show="orientacaoSalvando"></i>
+                    <span x-text="orientacaoEditandoId ? 'Salvar alteração' : ' Adicionar'"></span>
+
+                </button>
+                <button type="button" class="btn btn-default btn-sm" x-show="orientacaoEditandoId" @click="limparFormOrientacao()">Cancelar edição</button>
+            </div>
+
+            <template x-if="prontuario.orientacoesPaciente.length <= 0">
+                <div style="border: 1px solid #eee; border-radius: 6px; padding: 12px 16px; background: #fafafa;">
+                    <div>Nenhum item adicionado</div>
+                    <div class="text-muted" style="font-size: 12px;">Preencha o formulário acima e clique em Adicionar.</div>
+                </div>
+            </template>
+
+            <template x-if="prontuario.orientacoesPaciente.length > 0">
+                {{-- x-if renderiza só o primeiro elemento filho: manter este wrapper --}}
+                <div>
+                    <div style="border-bottom: 1px solid #eee; padding-bottom: 6px; margin-bottom: 10px;">
+                        <strong>Adicionados</strong>
+                        <span class="badge" style="background: #e7edff; color: #3b5bdb;" x-text="prontuario.orientacoesPaciente.length"></span>
+                    </div>
+                    <template x-for="(item, idx) in prontuario.orientacoesPaciente" :key="item.id">
+                        <div style="margin-bottom: 10px; ">
+                            <div style="border: 1px solid #eee; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: #fff; display: flex; gap: 12px; border: 1px solid #eee;border-radius: 6px; padding: 12px 14px; margin-bottom: 10px;background-color: #fafafa;"
+                                :style="{ borderColor: orientacaoEditandoId == item.id ? '#9fb6f5' : '' }">
+                                <span class="badge" style="background: #f0f0f0; color: #555; height: 20px;" x-text="idx + 1"></span>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+                                        <strong x-text="item.titulo"></strong>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <span class="text-muted" style="font-size: 12px;">Impressão</span>
+                                            <select class="form-control input-sm" style="width: auto;" x-model.number="item.pagina" @change="alterarPaginaOrientacao(item)">
+                                                <template x-for="p in Math.max(prontuario.orientacoesPaciente.length, item.pagina || 1)" :key="p">
+                                                    <option :value="p" x-text="'Página ' + p" :selected="p == item.pagina"></option>
+                                                </template>
+                                            </select>
+                                            <a href="javascript:void(0);" title="Editar" @click="editarOrientacaoPaciente(item)"><i class="fa fa-pencil text-info"></i></a>
+                                            <a href="javascript:void(0);" title="Remover" @click="removerOrientacaoPaciente(item.id)"><i class="fa fa-trash text-danger"></i></a>
+                                        </div>
+                                    </div>
+                                    <div style="max-height: 220px; overflow-y: auto; margin-top: 6px;" x-html="item.conteudo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </form>
+    </div>
+</div>
+
+
+{{-- Mais informações--}}
+<div id="bloco-mais-informacoes" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Mais informações</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-mais-informacoes')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-mais-informacoes" x-on:submit.prevent>
+            @csrf
+
+            {{-- Salvo automaticamente pelo summernote (saveText do bloco) --}}
+            <textarea class="summernote-prontuario" name="mais_informacoes" data-placeholder="Digite o conteúdo..."></textarea>
+            <br>
         </form>
     </div>
 </div>

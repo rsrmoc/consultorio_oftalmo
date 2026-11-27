@@ -946,6 +946,157 @@
             </div>
         </div>
 
+        {{-- ***Orientação ao paciente*** Modal Criar/Editar modelo de orientação --}}
+        <div class="modal fade modal-modelo-orientacao-paciente" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" x-text="modalOrientacaoModo === 'editar' ? 'Editar modelo de orientação' : 'Criar modelo de orientação'"></h4>
+                        <p class="text-muted" style="margin-bottom: 0;">As alterações valem para o modelo na biblioteca, não só para esta consulta.</p>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="control-label">Nome do modelo</label>
+                            <input type="text" class="form-control" maxlength="255" x-model="modalOrientacaoNome">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="control-label">Texto da orientação</label>
+                            <textarea class="summernote-prontuario" name="modelo_orientacao_paciente" data-placeholder="Digite o conteúdo..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" :disabled="modalOrientacaoSalvando" @click="salvarModeloOrientacao()">
+                            <i class="fa fa-spinner fa-spin" x-show="modalOrientacaoSalvando"></i>
+                            <span x-text="modalOrientacaoModo === 'editar' ? 'Salvar alterações' : 'Criar modelo'"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Prescrição medicamentosa*** Modal Carregar protocolos --}}
+        <div class="modal fade modal-carregar-protocolos-prescricao" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" style="text-align: center;">Carregar protocolos</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
+                            <input type="text" class="form-control" autocomplete="off"
+                                x-model="protocolosBusca" @input="buscarProtocolosDebounced()"
+                                placeholder="Pesquise pelo nome do protocolo ou medicamento">
+                        </div>
+
+                        <div style="max-height: 55vh; overflow-y: auto;">
+                            <template x-if="protocolosCarregando && protocolosLista.length <= 0">
+                                <p class="text-muted text-center"><i class="fa fa-spinner fa-spin"></i> Carregando...</p>
+                            </template>
+                            <template x-if="!protocolosCarregando && protocolosLista.length <= 0">
+                                <p class="text-muted text-center">Nenhum protocolo encontrado.</p>
+                            </template>
+
+                            <template x-for="protocolo in protocolosLista" :key="protocolo.id">
+                                <div style="border: 1px solid #e5e5e5; border-radius: 6px; margin-bottom: 8px;"
+                                    :style="{ marginTop: '5px', backgroundColor: protocolosSelecionados.includes(protocolo.id) ? '#eef3ff' : '#f7f7f9', borderColor: protocolosSelecionados.includes(protocolo.id) ? '#9fb6f5' : '' }">
+                                    <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px;">
+                                        <a href="javascript:void(0);" @click="protocolo._aberto = !protocolo._aberto" style="color: #555;" title="Ver medicamentos">
+                                            <i class="fa" :class="protocolo._aberto ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                                        </a>
+                                        <i class="fa text-muted" :class="protocolo.privacidade == 'clinica' ? 'fa-users' : 'fa-lock'"
+                                            :title="protocolo.privacidade == 'clinica' ? 'Compartilhado com a clínica' : 'Privado'"></i>
+                                        <div style="flex: 1; min-width: 0; cursor: pointer;" @click="protocolo._aberto = !protocolo._aberto">
+                                            <div>
+                                                <strong style="text-transform: uppercase;" x-text="protocolo.nome"></strong>
+                                                <span class="text-muted" x-show="protocolo.usuario" x-text="' | ' + (protocolo.usuario ? protocolo.usuario.nm_usuario : '')"></span>
+                                            </div>
+                                            <div class="text-muted" style="font-size: 12px;"
+                                                x-text="protocolo.itens.length + (protocolo.itens.length == 1 ? ' medicamento' : ' medicamentos')"></div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm"
+                                            :class="protocolosSelecionados.includes(protocolo.id) ? 'btn-primary' : 'btn-default'"
+                                            @click="toggleProtocoloSelecionado(protocolo)">
+                                            <i class="fa fa-check" x-show="protocolosSelecionados.includes(protocolo.id)"></i>
+                                            <span x-text="protocolosSelecionados.includes(protocolo.id) ? 'Selecionado' : 'Selecionar'"></span>
+                                        </button>
+                                    </div>
+                                    <div x-show="protocolo._aberto" style="border-top: 1px solid #e5e5e5; padding: 8px 12px 8px 44px; background: #fff; border-radius: 0 0 6px 6px;">
+                                        <template x-for="med in protocolo.itens" :key="med.id">
+                                            <div style="padding: 4px 0;">
+                                                <strong x-text="med.titulo"></strong>
+                                                <div class="text-muted" style="font-size: 12px;"
+                                                    x-text="[med.via, med.olho ? med.olho.toUpperCase() : null, med.dose, med.frequencia, med.duracao, med.quantidade].filter(Boolean).join(' · ')"></div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="text-center" x-show="protocolosRestantes > 0" style="margin-top: 10px;">
+                                <button type="button" class="btn btn-default" :disabled="protocolosCarregando" @click="carregarProtocolos(true)">
+                                    <i class="fa fa-spinner fa-spin" x-show="protocolosCarregando"></i>
+                                    Carregar mais (<span x-text="protocolosRestantes"></span> restantes)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success"
+                            :disabled="protocolosSelecionados.length <= 0 || protocolosAplicando"
+                            @click="aplicarProtocolosSelecionados()">
+                            <i class="fa fa-spinner fa-spin" x-show="protocolosAplicando"></i>
+                            Adicionar protocolos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Prescrição medicamentosa*** Modal Salvar protocolo --}}
+        <div class="modal fade modal-salvar-protocolo-prescricao" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" style=" ">Salvar protocolo</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="control-label">Nome do protocolo</label>
+                            <input type="text" class="form-control" x-model="protocoloPrescricaoNome"
+                                placeholder="Nome do Protocolo" maxlength="255"
+                                @keydown.enter.prevent="salvarProtocoloPrescricao()">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="control-label" style="display: block;">Privacidade</label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
+                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade" value="privado"
+                                    x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
+                                Privado (somente eu vejo)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 0;">
+                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade" value="clinica"
+                                    x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
+                                Compartilhado com a clínica
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success" :disabled="protocoloPrescricaoSalvando"
+                            @click="salvarProtocoloPrescricao()">
+                            <i class="fa fa-spinner fa-spin" x-show="protocoloPrescricaoSalvando"></i> Salvar protocolo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- ***Solicitação de exames*** Modal Pacotes de exames (lista) --}}
         <div class="modal fade modal-pacotes-exames" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
             <div class="modal-dialog modal-lg">
@@ -1309,10 +1460,18 @@
                             }
                         });
 
+                        var root = document.querySelector('[x-data^="appProntuario"]');
+
+                        // Editor com handler próprio (ex.: instruções da receita de óculos, salva em JSON)
+                        var handler = $editor.data('onchange');
+                        if (handler) {
+                            if (root && window.Alpine) Alpine.$data(root)[handler](conteudo);
+                            return;
+                        }
+
                         var bloco = $editor.closest('.panel[id^="bloco-"]');
                         if (!bloco.length) return;
 
-                        var root = document.querySelector('[x-data^="appProntuario"]');
                         if (!root || !window.Alpine) return;
 
                         clearTimeout(saveTimer);
