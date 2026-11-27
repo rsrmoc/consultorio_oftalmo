@@ -1,0 +1,327 @@
+/* Write your custom CSS here */
+
+label.control-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.textarea-box textarea {
+    min-width: 438px;
+    min-height: 71px;
+    max-width: 438px;
+    max-height: 71px;    
+}
+
+.textarea-box label {
+    vertical-align: top;
+    float: left;
+}
+
+.textarea-box {
+    margin-top: 21px;
+    margin-bottom: 21px;
+    text-align: left;
+}
+
+.textarea-content {
+    width: 85%;
+    margin-left: auto;
+}
+
+.bg-block {
+    position: relative;
+    background-image: url('../images/01.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;    
+}
+
+.bg-block::before, .bg-block::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px; /* largura das linhas do X */
+    height: 2px; /* altura das linhas do X */
+    background-color: black; /* cor das linhas do X */
+}
+
+.bg-block::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bg-block::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .bg-block::before, .bg-block::after {
+        width: 40px; /* ajuste para telas menores */
+    }
+}
+
+@media (max-width: 576px) {
+    .bg-block::before, .bg-block::after {
+        width: 30px; /* ajuste para telas menores ainda */
+    }
+}
+
+/*  */
+
+.bg-block-oldgame {
+    position: relative;
+    background-image: url('../images/05.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+}
+
+.bg-block-oldgame::before, .bg-block-oldgame::after {
+    /* content: ''; */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px; /* largura das linhas do X */
+    height: 2px; /* altura das linhas do X */
+    background-color: black; /* cor das linhas do X */
+    z-index: 0;
+}
+
+.bg-block-oldgame::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bg-block-oldgame::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.bg-block-oldgame .select2-container {
+    width: 40px!important;
+    margin-left: 1.5vw;
+    margin-right: 1.5vw;
+    margin-bottom: 2vh;
+    margin-top: 2vh;
+}
+
+@media (max-width: 768px) {
+    .bg-block-oldgame::before, .bg-block-oldgame::after {
+        width: 40px; /* ajuste para telas menores */
+    }
+}
+
+@media (max-width: 576px) {
+    .bg-block-oldgame::before, .bg-block-oldgame::after {
+        width: 30px; /* ajuste para telas menores ainda */
+    }
+}
+
+/*  */
+
+.bg-block-oldgame-plus {
+    position: absolute;
+    width: 90%;
+    height: 78%;
+}
+
+.bg-block-oldgame-plus::before,
+.bg-block-oldgame-plus::after {
+    /* content: ''; */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px; /* largura das linhas verticais */
+    height: 60%; /* altura das linhas verticais */
+    background-color: black; /* cor das linhas verticais */
+    transform-origin: center;
+}
+
+.bg-block-oldgame-plus::before {
+    transform: translate(-50%, -50%);
+}
+
+.bg-block-oldgame-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.bg-block-oldgame-plus .select2-container {
+    width: 40px !important;
+    margin-left: 1.5vw;
+    margin-right: 1.5vw;
+    margin-bottom: 2vh;
+    margin-top: 2vh;
+}
+
+@media (max-width: 768px) {
+    .bg-block-oldgame-plus::before,
+    .bg-block-oldgame-plus::after {
+        width: 1px; /* ajuste para telas menores */
+    }
+}
+
+@media (max-width: 576px) {
+    .bg-block-oldgame-plus::before,
+    .bg-block-oldgame-plus::after {
+        width: 1px; /* ajuste para telas menores ainda */
+    }
+}
+
+/*  */
+
+.bg-block-oldgame .form-control {
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 1;
+    position: relative;
+}
+
+/*  */
+
+.bg-block-others {
+    background-image: url('../images/04.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;    
+}
+
+.bg-block-others-plus {
+    position: absolute;
+    width: 90%;
+    height: 78%;
+}
+
+.bg-block-others-plus::before,
+.bg-block-others-plus::after {
+    /* content: ''; */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px; /* largura das linhas verticais */
+    height: 60%; /* altura das linhas verticais */
+    background-color: black; /* cor das linhas verticais */
+    transform-origin: center;
+}
+
+.bg-block-others-plus::before {
+    transform: translate(-50%, -50%);
+}
+
+.bg-block-others-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.bg-block-others-plus .select2-container {
+    width: 40px !important;
+    margin-left: 1.5vw;
+    margin-right: 1.5vw;
+    margin-bottom: 2vh;
+    margin-top: 2vh;
+}
+
+@media (max-width: 768px) {
+    .bg-block-others-plus::before,
+    .bg-block-others-plus::after {
+        width: 1px; /* ajuste para telas menores */
+    }
+}
+
+@media (max-width: 576px) {
+    .bg-block-others-plus::before,
+    .bg-block-others-plus::after {
+        width: 1px; /* ajuste para telas menores ainda */
+    }
+}
+
+/*  */
+
+.bg-block-others .form-control {
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 1;
+    position: relative;
+}
+
+/*  */
+
+/*  */
+
+.bg-block-bin {
+    background-image: url('../images/03.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 35%;    
+}
+
+/*  */
+
+.bg-block-bin .form-control {
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 1;
+    position: relative;
+}
+
+
+.bg-block-bin .select2-hidden-accessible {
+    display: none;
+}
+
+.bg-block-bin .select2-container {
+    width: 60px!important;
+}
+
+/*  */
+
+
+
+/*  */
+
+.label-textarea {
+    vertical-align: top; 
+    float: left;
+    transform: translate(-14px, 7px);
+}
+
+.form-content label.control-label {
+    padding-bottom: 21px;
+}
+
+/*  */
+
+.bg-block-plus::before, .bg-block-plus::after {
+    /* content: ''; */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px;
+    height: 4px;
+    background-color: black;
+}
+
+.bg-block-plus::before {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.bg-block-plus::after {
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/*  */
+
+.form-control-double {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+
+label.title-block-plus {
+    position: absolute;
+    transform: translate(-180px, 4px);
+}
+
+.bg-block-plus {
+    transform: translateY(35px);
+    background-image: url(assets/images/02.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+}

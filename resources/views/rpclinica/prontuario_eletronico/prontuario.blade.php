@@ -1,0 +1,1357 @@
+@extends('rpclinica.layout.layout')
+
+@section('content')
+    <link href="{{ asset('assets/plugins/checkoutconcepts/css/checkout-cornerflat.css') }}" rel="stylesheet" type="text/css" />
+
+    <style>
+        .input-group-addon {
+            border-radius: 0 !important;
+            background: #eef5f5;
+            border-color: #dce1e4;
+            font-weight: 600;
+        }
+        .form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
+            background-color: #eef5f5;
+            opacity: 1;
+        }
+        .prontuario-header {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .prontuario-header-paciente {
+            display: flex;
+            align-items: center;
+        }
+
+        .prontuario-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #888;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .prontuario-header-paciente h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .prontuario-header-paciente small {
+            color: #888;
+        }
+
+        .prontuario-chat {
+            margin-left: 15px;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .prontuario-timer {
+            background: #f1f1f1;
+            color: #555;
+            font-weight: 600;
+            padding: 6px 10px;
+            margin-right: 10px;
+        }
+
+        .prontuario-sidebar .panel-body {
+            padding-top: 12px;
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .prontuario-sidebar {
+            position: fixed;
+            top: calc(60px + var(--prontuario-title-h, 125px));
+            left: 65px;
+            z-index: 400;
+            overflow: hidden;
+            height: calc(100vh - 60px - var(--prontuario-title-h, 125px));
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prontuario-historico {
+            position: fixed;
+            top: calc(60px + var(--prontuario-title-h, 125px));
+            right: 0;
+            z-index: 400;
+            overflow: hidden;
+            height: calc(100vh - 60px - var(--prontuario-title-h, 125px));
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prontuario-historico .panel-body {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .prontuario-conteudo {
+            position: fixed;
+            top: calc(60px + var(--prontuario-title-h, 125px));
+            z-index: 300;
+            max-height: calc(100vh - 60px - var(--prontuario-title-h, 125px));
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 3px;
+            scrollbar-width: none;
+        }
+
+        .prontuario-conteudo .panel {
+            margin-left: 10px;
+        }
+
+        .prontuario-conteudo::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        .prontuario-nav {
+            list-style: none;
+            margin: 15px 0 0;
+            padding: 0;
+            max-height: calc(100vh - 180px - var(--prontuario-title-h, 125px));
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+        }
+
+        .prontuario-nav::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        .prontuario-nav-group {
+            margin-bottom: 10px;
+        }
+
+        .prontuario-nav-group-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 6px 4px;
+            cursor: pointer;
+        }
+
+        .prontuario-nav-group-title .badge {
+            background: #f1f1f1;
+            color: #555;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .prontuario-nav-group>ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .prontuario-nav-group.collapsed>ul {
+            max-height: 0;
+        }
+
+        .prontuario-nav-group-caret {
+            transition: transform 0.2s ease;
+        }
+
+        .prontuario-nav-group.collapsed .prontuario-nav-group-caret {
+            transform: rotate(-90deg);
+        }
+
+        .prontuario-nav-group>ul>li {
+            padding: 6px 8px 6px 4px;
+            font-size: 13px;
+            color: #555;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .prontuario-nav-group>ul>li:hover {
+            background: #f7f7f7;
+        }
+
+        .prontuario-nav-group>ul>li i {
+            width: 18px;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+
+        .prontuario-nav-label {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .prontuario-nav-group>ul>li.done i {
+            color: #22baa0;
+        }
+
+        .prontuario-nav-group>ul>li.active {
+            background: #eaf8f5;
+            color: #1b9c87;
+            font-weight: 600;
+        }
+
+        .prontuario-tabs {
+            margin-bottom: 15px;
+        }
+
+        .prontuario-tabs .btn+.btn {
+            margin-left: 6px;
+        }
+
+        .prontuario-section-title {
+            margin: 25px 0 15px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .prontuario-chip-group .btn {
+            border-radius: 20px;
+            margin: 0 6px 6px 0;
+        }
+
+        .prontuario-chip-group .btn.active {
+            background: #eaf8f5;
+            border-color: #22baa0;
+            color: #1b9c87;
+        }
+
+        .prontuario-antecedente-dropdown {
+            position: absolute;
+            z-index: 50;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 220px;
+            overflow-y: auto;
+            margin: 2px 0 0;
+            padding: 4px 0;
+            list-style: none;
+            background: #fff;
+            border: 1px solid #e2e2e2;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .prontuario-antecedente-dropdown li {
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .prontuario-antecedente-dropdown li:hover {
+            background: #f5f5f5;
+        }
+
+        .prontuario-antecedente-add {
+            color: #1b9c87;
+            font-weight: 600;
+        }
+
+        .prontuario-antecedente-add:hover {
+            background: #eaf8f5 !important;
+        }
+
+        .prontuario-acuidade-wrapper {
+            position: relative;
+        }
+
+        .prontuario-acuidade-dropdown {
+            position: absolute;
+            z-index: 50;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin: 2px 0 0;
+            padding: 10px 12px;
+            background: #fff;
+            border: 1px solid #e2e2e2;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .prontuario-acuidade-linha {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .prontuario-acuidade-linha+.prontuario-acuidade-linha {
+            margin-top: 6px;
+        }
+
+        .prontuario-acuidade-opcao {
+            flex: 1;
+            text-align: center;
+            padding: 6px 4px;
+            font-size: 13px;
+            color: #4a4a4a;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .prontuario-acuidade-opcao:hover {
+            background: #eaf8f5;
+            color: #1b9c87;
+        }
+
+        .prontuario-acuidade-opcao.selecionado {
+            background: #1b9c87;
+            color: #fff;
+        }
+
+        .prontuario-refracao-dropdown {
+            width: 260px;
+            right: auto;
+        }
+
+        .prontuario-dropdown-direita {
+            left: auto;
+            right: 0;
+        }
+
+        .prontuario-eixo-dropdown {
+            width: 300px;
+        }
+
+        .prontuario-av-dropdown {
+            width: 300px;
+        }
+
+        .prontuario-switch-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .prontuario-switch {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            width: 36px;
+            height: 16px;
+            flex-shrink: 0;
+            border-radius: 9999px;
+            background: #d9d9e3;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .prontuario-switch[aria-checked="true"] {
+            background: #22BAA0;
+        }
+
+        .prontuario-switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s ease;
+        }
+
+        .prontuario-switch[aria-checked="true"] .prontuario-switch-thumb {
+            transform: translateX(20px);
+        }
+
+        .prontuario-av-dropdown .prontuario-acuidade-linha {
+            gap: 2px;
+        }
+
+        .prontuario-av-dropdown .prontuario-acuidade-opcao {
+            font-size: 11px;
+            padding: 6px 2px;
+        }
+
+        .prontuario-refracao-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .prontuario-refracao-botoes {
+            display: flex;
+            gap: 4px;
+        }
+
+        .prontuario-refracao-botoes .btn.active {
+            background: #1b9c87;
+            color: #fff;
+            border-color: #1b9c87;
+        }
+
+        .prontuario-refracao-dica {
+            font-size: 11px;
+            color: #9a9a9a;
+            white-space: nowrap;
+        }
+
+        .prontuario-chip-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            margin: 0 0 15px;
+        }
+
+        .prontuario-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
+            padding: 4px 6px 4px 12px;
+            border-radius: 999px;
+            background-color: #f3f9f8;
+            border: 1px solid #b7e4d8;
+            color: #1b9c87;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .prontuario-chip-situacao {
+            color: #7e837e;
+        }
+
+        .prontuario-chip-remove {
+            display: grid;
+            place-items: center;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            border-radius: 50%;
+            color: #1b9c87;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .prontuario-chip-remove:hover {
+            background-color: rgba(27, 156, 135, 0.15);
+        }
+
+        .prontuario-chip-remove svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .prontuario-chip-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: none;
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .prontuario-chip-status svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .prontuario-chip-status.em-uso {
+            background-color: rgba(34, 186, 160, 0.15);
+            color: #1b9c87;
+        }
+
+        .prontuario-chip-status.cessado {
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #9a9a9a;
+        }
+
+        .prontuario-scroll-target {
+            scroll-margin-top: 80px;
+        }
+
+        .prontuario-bloco-ativo {
+            border: 1px solid #22baa0;
+            --tw-shadow: 0 0 10px 2px rgb(0 0 0 / .2);
+            --tw-shadow-colored: 0 0 10px 2px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        }
+
+        .panel-white {
+            --tw-shadow: 0 0 10px 2px rgb(0 0 0 / .2);
+            --tw-shadow-colored: 0 0 10px 2px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+
+        }
+
+        html,
+        body {
+            overflow: hidden;
+        }
+
+        .prontuario-page-title {
+            position: fixed;
+            top: 60px;
+            left: 65px;
+            right: 0;
+            z-index: 500;
+            margin: 0;
+        }
+
+        .checkout {
+            position: fixed;
+            top: 60px;
+            right: 0;
+            z-index: 600;
+        }
+
+        .checkout .checkout__text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .checkout .glyphicon-check {
+            font-size: 2.5em !important;
+        }
+
+        .prontuario-checkout-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid #e2e2e2;
+            background-color: transparent;
+            transition: background-color 0.2s ease;
+        }
+
+        .prontuario-checkout-btn:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .prontuario-status-btn {
+            right: 84px;
+        }
+
+        .prontuario-checkout-icon {
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .prontuario-checkout-icon path {
+            fill: #8c8c8c;
+        }
+
+        #prontuarioEletronico {
+            margin-top: var(--prontuario-title-h, 125px);
+            height: calc(100vh - 60px - var(--prontuario-title-h, 125px));
+            overflow: hidden;
+            position: relative;
+        }
+
+        .prontuario-loading-overlay {
+            position: fixed;
+            top: calc(60px + var(--prontuario-title-h, 125px));
+            left: 65px;
+            right: 0;
+            bottom: 0;
+            z-index: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .prontuario-loading-overlay i {
+            font-size: 2.5em;
+            color: #22baa0;
+        }
+
+        .prontuario-loading-overlay span {
+            margin-top: 10px;
+            color: #8c8c8c;
+            font-size: 13px;
+        }
+
+        .panel .panel-heading+.panel-body {
+            padding: 0 10px 10px;
+        }
+
+        .summernote-prontuario+.note-editor .note-editable,
+        .summernote-prontuario+.note-editor .note-editable * {
+            font-family: 'Open Sans', sans-serif !important;
+        }
+
+        .summernote-prontuario+.note-editor .note-editable {
+            line-height: 1.2;
+        }
+
+        a:focus,
+        a:hover {
+            text-decoration: none;
+            outline: none;
+            color: inherit;
+        }
+    </style>
+
+    <div x-data="appProntuario({{ $agendamento }})">
+
+        <div class="checkout">
+            <a class="checkout__button" href="#">
+                <span class="checkout__text">
+                    <span class="glyphicon glyphicon-check" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
+                </span>
+            </a>
+            <div class="checkout__order">
+                <div class="checkout__order-inner">
+                    <table class="checkout__summary">
+                        <thead>
+                            <tr>
+                                <th>Prontuário </th>
+                                <th>23565</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Paciente:</span> xxxx</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Atendimento:</span> xxxx</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Profissional:</span> xxxx</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Data Atend.:</span> xxxx</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <a href="javascript:void(0);" class="btn btn-default checkout__cancel"><i class="fa fa-print"></i> Imprimir</a>
+                    <a href="javascript:void(0);" class="btn btn-success"><i class="fa fa-check"></i> Finalizar</a>
+                    <a href="javascript:void(0);" class="checkout__close checkout__cancel"><i
+                            class="icon fa fa-times"></i>Close</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-title prontuario-page-title">
+            <h3 x-html="dadosAgendamento.paciente.nm_paciente"></h3>
+            <div class="page-breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a href="#" x-text="(dadosAgendamento.paciente.idade_paciente ?? '') + ' ' + '·' + ' ' + (dadosAgendamento.paciente.sexo === 'H' ? 'Masculino' : (dadosAgendamento.paciente.sexo === 'M' ? 'Feminino' : '')) + ' ' + '·' + ' Prontuário: ' + (dadosAgendamento.paciente.cd_paciente ?? '')"></a></li>
+                </ol>
+            </div>
+
+
+
+            <a class="prontuario-checkout-btn prontuario-status-btn" href="#" title="Status" style="border-left: none;">
+                <template x-if="loading === 'neutro'">
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
+                </template>
+                <template x-if="loading === 'salvando'">
+                    <i class="fa fa-circle-o-notch fa-spin" style="--fa-animation-duration: 3s; font-size: 2.5em; color: #22baa0; "></i>
+                </template>
+                <template x-if="loading === 'salvo'">
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #22baa0;"></span>
+                </template>
+                <template x-if="loading === 'erro'">
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #f57878;"></span>
+                </template>
+            </a>
+
+
+            <a class="prontuario-checkout-btn" href="#" title="Finalizar atendimento">
+                <span class="glyphicon glyphicon-check" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
+            </a>
+
+        </div>
+        <div id="prontuarioEletronico">
+
+            <div class="prontuario-loading-overlay" x-show="carregandoPagina" style="display: none;">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i>
+
+            </div>
+
+            {{-- Cabeçalho do paciente --}}
+
+            <div class="row">
+
+                {{-- Sidebar --}}
+                <div class="col-md-2 col-sm-3 prontuario-sidebar-col">
+                    <div class="panel panel-white prontuario-sidebar">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Consulta</h3>
+                        </div>
+                        <div class="panel-body">
+                            <select class="form-control" style="width: 100%;">
+                                <option>Personalizada</option>
+                            </select>
+
+
+                            <ul class="prontuario-nav">
+
+                                <template x-for="item in menu_prontuario" >
+                                    <li class="prontuario-nav-group">
+                                        <div class="prontuario-nav-group-title">
+                                            <span x-html="item.menu"> </span>
+                                            <span>
+                                                <i class="fa fa-eye-slash text-muted prontuario-nav-group-visibility"></i>
+                                                <i class="fa fa-chevron-down prontuario-nav-group-caret"></i>
+                                            </span>
+                                        </div>
+                                        <ul>
+                                            <template x-for="subitem in item.itens"  >
+                                                <li class="done" x-bind:data-target="subitem.div_id"
+                                                    x-bind:title="subitem.title" ><i
+                                                        class="fa fa-check"></i>
+                                                    <span class="prontuario-nav-label" x-html="subitem.itens"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </li>
+                                </template>
+
+                                {{-- <li class="prontuario-nav-group">
+                                    <div class="prontuario-nav-group-title">
+                                        <span>Anamnese oftalmológica </span>
+                                        <span>
+                                            <i class="fa fa-eye-slash text-muted prontuario-nav-group-visibility"></i>
+                                            <i class="fa fa-chevron-down prontuario-nav-group-caret"></i>
+                                        </span>
+                                    </div>
+                                    <ul>
+
+                                        <li class="done" data-target="#bloco-historia-doenca-atual"
+                                            title="História da doença atual"><i class="fa fa-check"></i>
+                                            <span class="prontuario-nav-label">História da doença atual</span>
+                                        </li>
+
+                                        <li data-target="#bloco-anamnese" title="Anamnese"><i class="fa fa-plus"></i> <span
+                                                class="prontuario-nav-label">Anamnese</span></li>
+
+                                        <li class="done" data-target="#bloco-antecedentes-oftalmologicos"
+                                            title="Antecedentes oftalmológicos"><i class="fa fa-check"></i> <span
+                                                class="prontuario-nav-label">Antecedentes oftalmológicos</span></li>
+
+                                        <li data-target="#bloco-cirurgias-oftalmologicas-anteriores"
+                                            title="Cirurgias oftalmológicas anteriores"><i class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Cirurgias oftalmológicas anteriores</span>
+                                        </li>
+                                        <li data-target="#bloco-habitos-de-vida" title="Hábitos de vida"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Hábitos de vida</span>
+                                        </li>
+                                        <li data-target="#bloco-outros-medicamentos-em-uso" title="Outros medicamentos em uso">
+                                            <i class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Outros medicamentos em uso</span>
+                                        </li>
+                                        <li data-target="#bloco-alergias" title="Alergias"><i class="fa fa-plus"></i> <span
+                                                class="prontuario-nav-label">Alergias</span></li>
+
+                                    </ul>
+                                </li>
+                                <li class="prontuario-nav-group">
+                                    <div class="prontuario-nav-group-title">
+                                        <span>Exames oftalmológicos </span>
+                                        <span>
+                                            <i class="fa fa-eye-slash text-muted prontuario-nav-group-visibility"></i>
+                                                <i class="fa fa-chevron-down prontuario-nav-group-caret"></i>
+                                        </span>
+                                    </div>
+                                    <ul>
+                                        <li data-target="#bloco-exame-fisico" title="Exame físico"><i class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Exame físico</span>
+                                        </li>
+                                        <li data-target="#bloco-ectoscopia" title="Ectoscopia"><i class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Ectoscopia</span>
+                                        </li>
+                                        <li data-target="#bloco-avsc" title="AVSC - Acuidade visual sem correção"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">AVSC - Acuidade visual sem correção</span>
+                                        </li>
+                                        <li data-target="#bloco-avcc" title="AVCC - Acuidade visual com correção"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">AVCC - Acuidade visual com correção</span>
+                                        </li>
+                                        <li data-target="#bloco-avppsc"
+                                            title="AVPPSC - Acuidade visual para perto sem correção"><i class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">AVPPSC - Acuidade visual para perto sem
+                                                correção</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                        <li data-target="#bloco-refracao-dinamica" title="Refração dinâmica"><i
+                                                class="fa fa-plus"></i>
+                                            <span class="prontuario-nav-label">Refração dinâmica</span>
+                                        </li>
+                                    </ul>
+                                </li> --}}
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+                {{-- Conteúdo --}}
+                <div class="col-md-8 col-sm-7 prontuario-conteudo-col">
+                    <div class="prontuario-conteudo">
+
+                        {{-- BLOCO Anamnese oftalmológica --}}
+                        @include('rpclinica.prontuario_eletronico.anamnese_oftalmologica.bloco_anamnese_oftalmologica')
+
+                        {{-- BLOCO Exames oftalmológicos --}}
+                        @include('rpclinica.prontuario_eletronico.exames_oftalmologica.bloco_exames_oftalmologica')
+
+                        {{-- BLOCO Exames complementares --}}
+                        @include('rpclinica.prontuario_eletronico.exames_complementares.bloco_exames_complementares')
+
+                        {{-- BLOCO Dados da cirurgia --}}
+                        @include('rpclinica.prontuario_eletronico.dados_cirurgia.bloco_informacoes_cirurgicas')
+
+                        {{-- BLOCO Dados da cirurgia --}}
+                        @include('rpclinica.prontuario_eletronico.diagnostico.bloco_diagnostico')
+
+                        {{-- BLOCO Conduta --}}
+                        @include('rpclinica.prontuario_eletronico.conduta.bloco_conduta')
+
+
+
+
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-3 prontuario-sidebar-historico">
+                    <div class="panel panel-white prontuario-historico">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Historico</h3>
+                        </div>
+                        <div class="panel-body">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        {{-- modal Historico --}}
+        <div class="modal fade modal-historico" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+            aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" id="myLargeModalLabel" x-html="historicoModalTitle"></h4>
+                    </div>
+                    <div class="modal-body">
+                        <template x-if="historicoModalHtml">
+                            <div x-html="historicoModalHtml"></div>
+                        </template>
+                        <template x-if="!historicoModalHtml">
+                            <div class="text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 0;">
+                                <img src="/assets/images/vazio.png" alt="Sem histórico" style="margin: 0 auto;">
+                                <div style="font-style: italic;">Sem histórico disponível.</div>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Anotação cirúrgica*** Modal Criar/Editar modelo de anotação cirúrgica --}}
+        <div class="modal fade modal-template-anotacao-cirurgica" tabindex="-1" role="dialog" aria-hidden="true" style="display: none; z-index: 100000;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px;padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" x-text="modalTemplateCirurModo === 'editar' ? 'Editar modelo de anotação cirúrgica' : 'Criar modelo de anotação cirúrgica'"></h4>
+                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na biblioteca e já é aplicado ao campo.</p>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group" style="margin-top: 10px;     margin-bottom:5px;">
+                            <label class="control-label">Nome do modelo</label>
+                            <input type="text" class="form-control" x-model="modalTemplateCirurNome">
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Anotação</label>
+                            <textarea class="summernote-prontuario" name="modelo_anotacao_cirurgica" data-placeholder="Digite o conteúdo..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success" @click="salvarModalTemplate()"><i class="fa fa-check"></i> Salvar modelo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Solicitação de exames*** Modal Pacotes de exames (lista) --}}
+        <div class="modal fade modal-pacotes-exames" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <template x-if="pacotesExamesModalView !== 'editor'">
+                        <div>
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                                <h4 class="modal-title">Pacotes de exames</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" x-model="pacotesExamesModalBusca" placeholder="Buscar pacote pelo nome">
+                                </div>
+                                <template x-if="pacotesExamesFiltrados().length <= 0">
+                                    <p class="text-muted">Nenhum pacote cadastrado.</p>
+                                </template>
+                                <template x-for="pacote in pacotesExamesFiltrados()" :key="pacote.id">
+                                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                        <input type="checkbox" :checked="pacotesExamesSelecionados.includes(pacote.id)" @change="toggleSelecaoPacoteExame(pacote.id)">
+                                        <span style="flex: 1;" x-text="pacote.nome + ' (' + (pacote.itens ? pacote.itens.length : 0) + ')'"></span>
+                                        <a href="javascript:void(0);" title="Editar" @click="abrirModalEditarPacoteExame(pacote)"><i class="fa fa-pencil"></i></a>
+                                        <a href="javascript:void(0);" title="Excluir" @click="excluirPacoteExame(pacote.id)"><i class="fa fa-trash text-danger"></i></a>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="modal-footer" style=" ">
+                                <button type="button" class="btn btn-default" @click="abrirModalCriarPacoteExame()"><i class="fa fa-plus"></i> Criar pacote</button>
+                                <button type="button" class="btn btn-success" @click="usarPacotesNaConsulta()"><i class="fa fa-check"></i> Usar na consulta</button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template x-if="pacotesExamesModalView === 'editor'">
+                        <div>
+                            <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                                <h4 class="modal-title">Pacote de exames</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label class="control-label">Nome do pacote</label>
+                                    <input type="text" class="form-control" maxlength="70" x-model="modalPacoteExameNome">
+                                    <small class="text-muted" x-text="(modalPacoteExameNome ? modalPacoteExameNome.length : 0) + '/70 caracteres'"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label">Observação</label>
+                                    <textarea class="form-control" rows="2" maxlength="16000" x-model="modalPacoteExameObservacao" placeholder="Observação do pacote (opcional)"></textarea>
+                                    <small class="text-muted" x-text="(modalPacoteExameObservacao ? modalPacoteExameObservacao.length : 0) + '/16.000 caracteres'"></small>
+                                </div>
+                                <div class="form-group" style="position: relative;">
+                                    <label class="control-label">Exames</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" autocomplete="off"
+                                            x-model="modalPacoteExameExameBusca" @focus="modalPacoteExameExameAberto = true"
+                                            @input="modalPacoteExameExameAberto = true"
+                                            @click.outside="modalPacoteExameExameAberto = false" placeholder="Adicionar exame">
+                                        <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
+                                    </div>
+                                    <ul class="prontuario-antecedente-dropdown" x-show="modalPacoteExameExameAberto" style="display: none;">
+                                        <template x-for="item in modalPacoteExameExameFiltrados()" :key="item.id">
+                                            <li @click="adicionarExameAoPacote(item)" x-text="item.nm_exame"></li>
+                                        </template>
+                                        <template x-if="modalPacoteExameExameFiltrados().length <= 0">
+                                            <li class="text-muted" style="cursor: default;">Nenhum exame encontrado.</li>
+                                        </template>
+                                    </ul>
+                                </div>
+
+                                <table class="table" x-show="modalPacoteExameItens.length > 0">
+                                    <thead>
+                                        <tr>
+                                            <th>Exame</th>
+                                            <th style="width: 180px;">Lateralidade</th>
+                                            <th>Comentário</th>
+                                            <th style="width: 40px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template x-for="(item, index) in modalPacoteExameItens" :key="index">
+                                            <tr>
+                                                <td x-text="item.exame"></td>
+                                                <td>
+                                                    <select class="form-control" x-model="item.lateralidade">
+                                                        <option value="">—</option>
+                                                        <option value="od">Olho Direito</option>
+                                                        <option value="oe">Olho Esquerdo</option>
+                                                        <option value="ambos">Ambos os Olhos</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" x-model="item.comentario" placeholder="Comentário">
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" title="Remover" @click="removerExameDoPacote(index)">
+                                                        <i class="fa fa-trash text-danger"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" @click="fecharModalPacoteExame()">Voltar</button>
+                                <button type="button" class="btn btn-success" @click="salvarPacoteExame()">
+                                    <i class="fa fa-check"></i> <span x-text="modalPacoteExameModo === 'editar' ? 'Atualizar pacote' : 'Salvar pacote'"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Solicitação de tratamento*** Modal Criar/Editar modelo (Outras informações) --}}
+        <div class="modal fade modal-template-tratamento" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" x-text="modalTemplateTratamentoModo === 'editar' ? 'Editar modelo' : 'Criar modelo'"></h4>
+                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na biblioteca e já é aplicado ao tratamento.</p>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="control-label">Nome do modelo</label>
+                            <input type="text" class="form-control" maxlength="150" x-model="modalTemplateTratamentoNome">
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Conteúdo</label>
+                            <textarea class="form-control" rows="4" x-model="modalTemplateTratamentoConteudo" placeholder="Digite o conteúdo..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success" @click="salvarModalTemplateTratamento()"><i class="fa fa-check"></i> Salvar modelo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        (function() {
+            var titulo = document.querySelector('.prontuario-page-title');
+
+            function ajustarAlturaTitulo() {
+                if (!titulo) return;
+                document.documentElement.style.setProperty('--prontuario-title-h', titulo.offsetHeight + 'px');
+            }
+
+            ajustarAlturaTitulo();
+            window.addEventListener('load', ajustarAlturaTitulo);
+            window.addEventListener('resize', ajustarAlturaTitulo);
+        })();
+
+        (function() {
+            var col = document.querySelector('.prontuario-sidebar-col');
+            var painel = document.querySelector('.prontuario-sidebar');
+
+            function ajustarSidebar() {
+                if (!col || !painel) return;
+                var rect = col.getBoundingClientRect();
+                var largura = rect.width - 10;
+                painel.style.width = largura + 'px';
+                painel.style.maxWidth = largura + 'px';
+            }
+
+            ajustarSidebar();
+            window.addEventListener('load', ajustarSidebar);
+            window.addEventListener('resize', ajustarSidebar);
+        })();
+
+        (function() {
+            var col = document.querySelector('.prontuario-sidebar-historico');
+            var painel = document.querySelector('.prontuario-historico');
+
+            function ajustarHistorico() {
+                if (!col || !painel) return;
+                var rect = col.getBoundingClientRect();
+                painel.style.width = (rect.width - 5) + 'px';
+                painel.style.maxWidth = (rect.width - 5) + 'px';
+                painel.style.right = (document.documentElement.clientWidth - rect.right) + 'px';
+            }
+
+            ajustarHistorico();
+            window.addEventListener('load', ajustarHistorico);
+            window.addEventListener('resize', ajustarHistorico);
+        })();
+
+        (function() {
+            var col = document.querySelector('.prontuario-conteudo-col');
+            var painel = document.querySelector('.prontuario-conteudo');
+
+            function ajustarConteudo() {
+                if (!col || !painel) return;
+                var rect = col.getBoundingClientRect();
+                painel.style.left = rect.left + 'px';
+                painel.style.width = rect.width + 'px';
+                painel.style.maxWidth = rect.width + 'px';
+            }
+
+            ajustarConteudo();
+            window.addEventListener('load', ajustarConteudo);
+            window.addEventListener('resize', ajustarConteudo);
+        })();
+
+        (function() {
+            var titulos = document.querySelectorAll('.prontuario-nav-group-title');
+            titulos.forEach(function(titulo) {
+                titulo.addEventListener('click', function() {
+                    titulo.closest('.prontuario-nav-group').classList.toggle('collapsed');
+                });
+            });
+
+            var visibilidades = document.querySelectorAll('.prontuario-nav-group-visibility');
+            visibilidades.forEach(function(icone) {
+                icone.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    alert('Teste');
+                });
+            });
+        })();
+
+        (function() {
+            var btnSalvar = document.querySelector('.prontuario-save-btn');
+            if (btnSalvar) {
+                btnSalvar.addEventListener('click', function(ev) {
+                    ev.preventDefault();
+                    alert('Teste');
+                });
+            }
+        })();
+
+        (function() {
+            document.querySelectorAll('.prontuario-chip-remove').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var li = btn.closest('li');
+                    if (li) li.remove();
+
+                    var root = document.querySelector('[x-data^="appProntuario"]');
+                    if (root && window.Alpine) {
+                        Alpine.$data(root).antecedenteAberto = false;
+                    }
+                });
+            });
+        })();
+
+        (function() {
+            document.querySelectorAll('.checkout').forEach(function(el) {
+                var openCtrl = el.querySelector('.checkout__button');
+                var closeCtrls = el.querySelectorAll('.checkout__cancel');
+
+                if (openCtrl) {
+                    openCtrl.addEventListener('click', function(ev) {
+                        ev.preventDefault();
+                        el.classList.add('checkout--active');
+                    });
+                }
+
+                closeCtrls.forEach(function(ctrl) {
+                    ctrl.addEventListener('click', function() {
+                        el.classList.remove('checkout--active');
+                    });
+                });
+            });
+        })();
+
+        (function() {
+            var nav = document.querySelector('.prontuario-nav');
+            var ultimoCliqueEm = 0;
+
+            function itemDoBloco(alvo) {
+                if (!alvo || !alvo.id) return null;
+                return document.querySelector('.prontuario-nav li[data-target="#' + alvo.id + '"]');
+            }
+
+            function ativar(item, alvo) {
+                document.querySelectorAll('.prontuario-nav li[data-target]').forEach(function(li) {
+                    li.classList.remove('active');
+                });
+                document.querySelectorAll('.prontuario-scroll-target').forEach(function(b) {
+                    b.classList.remove('prontuario-bloco-ativo');
+                });
+                if (item) item.classList.add('active');
+                if (alvo) alvo.classList.add('prontuario-bloco-ativo');
+            }
+
+            if (nav) {
+                nav.addEventListener('click', function(ev) {
+                    var item = ev.target.closest('li[data-target]');
+                    if (!item || !nav.contains(item)) return;
+                    var alvo = document.querySelector(item.getAttribute('data-target'));
+                    if (!alvo) return;
+                    ultimoCliqueEm = Date.now();
+                    ativar(item, alvo);
+                    alvo.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+
+            var blocos = document.querySelectorAll('.prontuario-scroll-target');
+
+            blocos.forEach(function(alvo) {
+                alvo.addEventListener('click', function() {
+                    ultimoCliqueEm = Date.now();
+                    ativar(itemDoBloco(alvo), alvo);
+                });
+            });
+
+            if (!blocos.length || !('IntersectionObserver' in window)) return;
+
+            var observer = new IntersectionObserver(function(entries) {
+                if (Date.now() - ultimoCliqueEm < 700) return;
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        ativar(itemDoBloco(entry.target), entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '-90px 0px -70% 0px',
+                threshold: 0
+            });
+
+            blocos.forEach(function(bloco) {
+                observer.observe(bloco);
+            });
+        })();
+    </script>
+@endsection
+
+@section('scripts')
+    <script>
+        $(function() {
+            $('.summernote-prontuario').each(function() {
+                var $editor = $(this);
+                var saveTimer = null;
+                $editor.summernote({
+                    height: 100,
+                    placeholder: $editor.data('placeholder') || '',
+                    fontNames: ['Open Sans'],
+                    fontNamesIgnoreCheck: ['Open Sans'],
+                    defaultFontName: 'Open Sans',
+                    toolbar: [
+                        ['style', ['style']],
+                        ['font', ['bold', 'italic', 'underline', 'clear']],
+                        ['color', ['color']],
+                        ['para', ['ul', 'ol', 'paragraph']],
+                        ['height', ['height']],
+                        ['table', ['table']],
+                        ['insert', ['hr']],
+                        ['view', ['fullscreen']]
+                    ],
+                    onChange: function(conteudo) {
+                        $editor.next('.note-editor').find('.note-editable').children().each(function() {
+                            if (!this.style.lineHeight) {
+                                this.style.lineHeight = '1.2';
+                            }
+                        });
+
+                        var bloco = $editor.closest('.panel[id^="bloco-"]');
+                        if (!bloco.length) return;
+
+                        var root = document.querySelector('[x-data^="appProntuario"]');
+                        if (!root || !window.Alpine) return;
+
+                        clearTimeout(saveTimer);
+                        saveTimer = setTimeout(function() {
+                            Alpine.$data(root).saveText(bloco.attr('id'), conteudo);
+                        }, 1500);
+                    },
+                    onpaste: function(e) {
+                        e.preventDefault();
+                        var clipboardData = e.originalEvent.clipboardData || window.clipboardData;
+                        var html = clipboardData ? clipboardData.getData('text/html') : '';
+
+                        if (!html) {
+                            var texto = clipboardData ? clipboardData.getData('text/plain') : '';
+                            document.execCommand('insertText', false, texto);
+                            return;
+                        }
+
+                        var tmp = document.createElement('div');
+                        tmp.innerHTML = html;
+
+                        tmp.querySelectorAll('[style]').forEach(function(el) {
+                            el.style.removeProperty('font-family');
+                        });
+                        tmp.querySelectorAll('font').forEach(function(el) {
+                            el.removeAttribute('face');
+                        });
+
+                        document.execCommand('insertHTML', false, tmp.innerHTML);
+                    }
+                });
+
+                $editor.next('.note-editor').find('.note-recent-color')
+                    .attr('data-value', '{"backColor":"#FFFFFF"}')
+                    .find('i').css('background-color', '#FFFFFF');
+
+                $editor.next('.note-editor').find('.note-editable').css('line-height', '1.2');
+            });
+        });
+    </script>
+    <script src="{{ asset('/js/rpclinica/prontuario-eletronico_blocos.js') }}?v={{ file_exists(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) ? filemtime(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) : time() }}"></script>
+@endsection
