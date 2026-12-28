@@ -2,11 +2,89 @@ import axios from 'axios';
 import moment from 'moment';
 import Chart from 'chart.js/auto';
 
+// "Excluir" do formulário (excluirFormulario): variáveis da tela que cada bloco usa, para voltarem ao valor inicial.
+// "prontuario.x" são listas: esvaziadas, ou, nas do paciente (LISTAS_DO_PACIENTE), sem os itens deste atendimento.
+// Editores de texto (summernote) do bloco são limpos à parte.
+const ESTADO_DOS_BLOCOS = {
+    'bloco-antecedentes-oftalmologicos': ['prontuario.antecedentes'],
+    'bloco-cirurgias-oftalmologicas-anteriores': ['prontuario.cirurgias'],
+    'bloco-habitos-de-vida': ['prontuario.habitos'],
+    'bloco-outros-medicamentos-em-uso': ['prontuario.outrosMedicamentos'],
+    'bloco-alergias': ['prontuario.alergias'],
+    'bloco-avsc': ['avsc'],
+    'bloco-avcc': ['avcc'],
+    'bloco-tonometria': ['tonometria'],
+    'bloco-refracao-dinamica': ['refracao'],
+    'bloco-refracao-estatica': ['refracaoEstatica'],
+    'bloco-refracao-dinamica-sugestiva': ['refracaoSugestiva'],
+    'bloco-refracao-estatica-sugestiva': ['refracaoEstaticaSugestiva'],
+    'bloco-biomicroscopia': ['biomicroscopia'],
+    'bloco-pressao-intraocular': ['pressaoIntraocular'],
+    'bloco-curva-tensional': ['curvaTensional'],
+    'bloco-gonioscopia': ['gonioscopia'],
+    'bloco-esquiascopia': ['esquiascopia'],
+    'bloco-mapeamento-retina': ['mapeamentoRetina'],
+    'bloco-motilidade-ocular-extrinseca': ['motilidadeOcularExtrinseca'],
+    'bloco-cover-test': ['coverTest'],
+    'bloco-reflexos': ['reflexos'],
+    'bloco-informacoes-adicionais': ['informacoesAdicionais'],
+    'bloco-campo-confrontacao': ['campoConfrontacao'],
+    'bloco-teste-sensibilidade-mimica-facial': ['testeSensibilidadeMimicaFacial'],
+    'bloco-biometria': ['biometria'],
+    'bloco-retinografia': ['retinografia'],
+    'bloco-paquimetria': ['paquimetria'],
+    'bloco-campo-visual': ['campoVisual'],
+    'bloco-oct-macula': ['octMacula'],
+    'bloco-oct-nervo-optico': ['octNervoOptico'],
+    'bloco-oct-segmento-anterior': ['octSegmentoAnterior'],
+    'bloco-oct-a': ['octA'],
+    'bloco-topografia': ['topografia'],
+    'bloco-tomografia-corneana_pentacam': ['tomografiaCorneanaPentacam'],
+    'bloco-tomografia-corneana_galilei': ['tomografiaCorneanaGalilei'],
+    'bloco-microscopia-especular-corneana': ['microscopiaEspecularCorneana'],
+    'form-microscopia-especular-corneana': ['microscopiaEspecularCorneana'],
+    'bloco-indocianinografia-icg': ['indocianinografiaIcg'],
+    'bloco-angiofluoresceinografia-afg': ['angiofluoresceinografiaAfg'],
+    'bloco-usg-ocular': ['usgOcular'],
+    'bloco-eletrorretinograma-erg-campo-total': ['eletrorretinogramaErgCampoTotal'],
+    'bloco-eletrorretinograma-erg-multifocal': ['eletrorretinogramaErgMultifocal'],
+    'bloco-potencial-visual-evocado-pve': ['potencialVisualEvocadoPve'],
+    'bloco-pve-de-varredura': ['pveVarredura'],
+    'bloco-potencial-acuidade-macular': ['potencialAcuidadeMacular'],
+    'bloco-ceratometria': ['ceratometria'],
+    'bloco-dados-cirurgia': ['prontuario.dadosCirurgia'],
+    'bloco-anestesia': ['prontuario.dadosAnestesia'],
+    'bloco-produtos-utilizados': ['prontuario.produtosUtilizados'],
+    'bloco-patologia-tratada': ['prontuario.patologiaTratada'],
+    'bloco-anotacao-cirurgica': ['prontuario.anotacaoCirurgica'],
+    'bloco-intercorrencias': ['prontuario.intercorrencias'],
+    'bloco-hipotese-diagnostica': ['prontuario.diagnosticos'],
+    'bloco-cid': ['prontuario.cids'],
+    'bloco-solicitacao-exames': ['prontuario.solicitacaoExames', 'solicitacaoExamesObservacao'],
+    'bloco-solicitacao-tratamento': ['prontuario.tratamentos'],
+    'bloco-solicitacao-cirurgia': ['prontuario.solicitacaoCirurgia'],
+    'bloco-apa': ['prontuario.apa'],
+    'bloco-encaminhamento': ['prontuario.encaminhamento'],
+    'bloco-prescricao-medicamentosa': ['prontuario.prescricoes'],
+    'bloco-receita-oculos': ['oculos'],
+    'bloco-lentes-contato': ['lentesContato', 'lenteGelatinosa', 'lenteRigida'],
+    'bloco-orientacao-paciente': ['prontuario.orientacoesPaciente'],
+    'bloco-retorno': ['retornoData'],
+    'bloco-atestados-declaracoes': ['atestados', 'atestadoCidBusca'],
+    'bloco-laudos': ['prontuario.laudos'],
+    'bloco-complemento-glaucoma': ['complementoGlaucoma'],
+};
+// Listas que a tela mostra por paciente (todas as consultas): a exclusão só tira os itens deste atendimento
+const LISTAS_DO_PACIENTE = ['antecedentes', 'cirurgias', 'habitos', 'outrosMedicamentos', 'alergias'];
+
 Alpine.data('appProntuario', (agendamento) => ({
 
 
     loading: 'neutro',
     menu_prontuario: [],
+    // Modal "Impressão de documentos": [{ tipo, titulo, selecionado }]
+    documentosImpressao: [],
+    carregandoDocumentosImpressao: false,
     dadosAgendamento: agendamento,
     Agendamento: agendamento.cd_agendamento,
     Paciente: agendamento.cd_paciente,
@@ -19,6 +97,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         produtosOlho: [],
         templatesAnotacaoCirurgica: [],
         modelosOrientacaoPaciente: [],
+        modelosLaudo: [],
         alergias: [],
         aparelhoOlho: [],
         aparelhoCeratometria: [],
@@ -28,7 +107,9 @@ Alpine.data('appProntuario', (agendamento) => ({
         procedimentosOlho: [],
         templatesTratamento: [],
         especialistas: [],
+        perfilPersonalizado: [],
     },
+    perfilSelecionado: '',
     antecedenteBusca: '',
     antecedenteAberto: false,
     antecedenteId: null,
@@ -178,6 +259,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         patologiaTratada: [],
         anotacaoCirurgica: [],
         orientacoesPaciente: [],
+        laudos: [],
         intercorrencias: [],
         diagnosticos: [],
         cids: [],
@@ -218,8 +300,13 @@ Alpine.data('appProntuario', (agendamento) => ({
         olho_esquerdo: ''
     },
 
+    // Cópia das variáveis dos blocos antes de carregar os dados: o "Excluir" do formulário volta a elas
+    estadoInicialBlocos: {},
+
     init() {
       this.carregandoPagina = true;
+      new Set(Object.values(ESTADO_DOS_BLOCOS).flat().filter((chave) => !chave.startsWith('prontuario.')))
+        .forEach((chave) => { this.estadoInicialBlocos[chave] = JSON.parse(JSON.stringify(this[chave])); });
       this.carregar();
     },
 
@@ -718,7 +805,22 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    removerIntercorrencia(id) {
+    // Confirmação padrão (SweetAlert) antes de excluir; resolve true quando o usuário clica em Sim
+    confirmarExclusao(texto) {
+        return Swal.fire({
+            title: 'Confirmação',
+            text: texto,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim'
+        }).then((result) => !!result.isConfirmed);
+    },
+
+    async removerIntercorrencia(id) {
+        if (!(await this.confirmarExclusao('Excluir esta intercorrência?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-intercorrencia/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Intercorrência excluída com sucesso!');
@@ -751,7 +853,8 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    removerDiagnostico(id) {
+    async removerDiagnostico(id) {
+        if (!(await this.confirmarExclusao('Excluir esta hipótese diagnóstica?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-diagnostico/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Item excluído com sucesso!');
@@ -778,11 +881,32 @@ Alpine.data('appProntuario', (agendamento) => ({
                 });
         }, 300);
     },
+    // Atualiza a lista de CIDs e mantém o CID do atestado acompanhando o predominante
+    definirCids(lista) {
+        var predominanteAnterior = this.cidPredominante();
+        this.prontuario.cids = lista ?? [];
+        this.sincronizarCidAtestado(predominanteAnterior);
+    },
+
+    // O atestado segue o CID predominante, a menos que o médico tenha escolhido outro CID manualmente
+    sincronizarCidAtestado(predominanteAnterior) {
+        var af = this.atestados.afastamento;
+        var seguiaPredominante = !af.cd_cid || (predominanteAnterior && af.cd_cid === predominanteAnterior.cd_cid);
+        if (!seguiaPredominante) return;
+        var atual = this.cidPredominante();
+        var novoCd = atual ? atual.cd_cid : '';
+        if (novoCd === af.cd_cid) return;
+        af.cd_cid = novoCd;
+        af.ds_cid = atual ? atual.ds_cid : '';
+        this.atestadoCidBusca = this._textoCidAtestado();
+        if (af.ativo) this.salvarAtestados();
+    },
+
     adicionarCid(item) {
         axios.post(`/rpclinica/json/store-prontuario-cid/${this.Agendamento}`, { cd_cid: item.cd_cid, ds_cid: item.ds_cid })
             .then((res) => {
                 toastr['success']('CID adicionado com sucesso!');
-                this.prontuario.cids = res.data.retorno ?? [];
+                this.definirCids(res.data.retorno);
                 this.cidBusca = '';
                 this.cidResultados = [];
                 this.cidBuscaAberto = false;
@@ -794,7 +918,7 @@ Alpine.data('appProntuario', (agendamento) => ({
     tornarPredominanteCid(id) {
         axios.post(`/rpclinica/json/update-prontuario-cid-predominante/${this.Agendamento}/${id}`)
             .then((res) => {
-                this.prontuario.cids = res.data.retorno ?? [];
+                this.definirCids(res.data.retorno);
             })
             .catch((err) => {
                 toastr['error'](err.response.data.message, 'Erro');
@@ -804,7 +928,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         axios.post(`/rpclinica/json/delete-prontuario-cid/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('CID removido com sucesso!');
-                this.prontuario.cids = res.data.retorno ?? [];
+                this.definirCids(res.data.retorno);
             })
             .catch((err) => {
                 toastr['error'](err.response.data.message, 'Erro');
@@ -998,10 +1122,11 @@ Alpine.data('appProntuario', (agendamento) => ({
         distVertice: false,
         prismaticas: false,
         materiaPrima: '',
-        tratamento: '',
+        tratamento: [], // multisseleção; gravado no banco separado por vírgula
         tipoLente: '',
         instrucoes: ''
     },
+    oculosTratamentoAberto: false,
     oculosBases: ['Baixo', 'Cima', 'Direita', 'Esquerda'],
     oculosMateriasPrimas: ['Resina', 'Policarbonato', 'Alto Índice', 'Trivex'],
     oculosTratamentos: ['Antirreflexo', 'Antirrisco', 'Filtro de luz azul', 'Fotossensível', 'Proteção UV', 'Antiembaçante', 'Antiengordurante', 'Antivírus'],
@@ -1018,6 +1143,16 @@ Alpine.data('appProntuario', (agendamento) => ({
 
     salvarOculos() {
         this.salvarRefracao('oculos');
+    },
+
+    // Tratamento da lente: marca/desmarca uma opção, mantendo a ordem da lista de opções
+    alternarOculosTratamento(op) {
+        var selecionados = this.oculos.tratamento.includes(op)
+            ? this.oculos.tratamento.filter((t) => t !== op)
+            : this.oculos.tratamento.concat(op);
+        this.oculos.tratamento = this.oculosTratamentos.filter((t) => selecionados.includes(t))
+            .concat(selecionados.filter((t) => !this.oculosTratamentos.includes(t)));
+        this.salvarOculos();
     },
 
     onOculosInstrucoesChange(html) {
@@ -1167,7 +1302,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         this.oculos.distVertice = !!dados.sn_dist_vertice;
         this.oculos.prismaticas = !!dados.sn_prismaticas;
         this.oculos.materiaPrima = dados.materia_prima ?? '';
-        this.oculos.tratamento = dados.tratamento ?? '';
+        this.oculos.tratamento = String(dados.tratamento ?? '').split(',').map((t) => t.trim()).filter(Boolean);
         this.oculos.tipoLente = dados.tipo_lente ?? '';
         this.oculos.instrucoes = dados.instrucoes ?? '';
         this.$nextTick(() => {
@@ -1911,7 +2046,8 @@ Alpine.data('appProntuario', (agendamento) => ({
         });
     },
 
-    deleteSolicitacaoCirurgia(id) {
+    async deleteSolicitacaoCirurgia(id) {
+        if (!(await this.confirmarExclusao('Excluir esta solicitação de cirurgia?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-solicitacao-cirurgia/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Item excluído com sucesso!');
@@ -2047,7 +2183,8 @@ Alpine.data('appProntuario', (agendamento) => ({
         });
     },
 
-    deleteEncaminhamento(id) {
+    async deleteEncaminhamento(id) {
+        if (!(await this.confirmarExclusao('Excluir este encaminhamento?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-encaminhamento/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Item excluído com sucesso!');
@@ -2382,7 +2519,8 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    deletePrescricao(id) {
+    async deletePrescricao(id) {
+        if (!(await this.confirmarExclusao('Excluir este medicamento da prescrição?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-prescricao/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Item excluído com sucesso!');
@@ -3176,7 +3314,8 @@ Alpine.data('appProntuario', (agendamento) => ({
         this.produtoUtilizadoAberto = false;
     },
 
-    deleteProdutoUtilizado(id) {
+    async deleteProdutoUtilizado(id) {
+        if (!(await this.confirmarExclusao('Excluir este produto utilizado?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-produto-utilizado/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Produto excluído com sucesso!');
@@ -3295,7 +3434,8 @@ Alpine.data('appProntuario', (agendamento) => ({
         this.patologiaAberto = false;
     },
 
-    deletePatologiaTratada(id) {
+    async deletePatologiaTratada(id) {
+        if (!(await this.confirmarExclusao('Excluir esta patologia?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-patologia-tratada/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Patologia excluída com sucesso!');
@@ -3310,6 +3450,244 @@ Alpine.data('appProntuario', (agendamento) => ({
     },
 
     // Anotação cirúrgica
+    // ---------- Retorno ----------
+    retornoData: '',
+    retornoPeriodos: [
+        { label: '1 semana', dias: 7 },
+        { label: '1 mês', meses: 1 },
+        { label: '3 meses', meses: 3 },
+        { label: '6 meses', meses: 6 },
+        { label: '1 ano', meses: 12 }
+    ],
+
+    // Data (Y-m-d, horário local) a partir de hoje somando o período
+    calcularDataRetorno(periodo) {
+        var d = new Date();
+        d.setHours(0, 0, 0, 0);
+        if (periodo.dias) d.setDate(d.getDate() + periodo.dias);
+        if (periodo.meses) {
+            var dia = d.getDate();
+            d.setDate(1);
+            d.setMonth(d.getMonth() + periodo.meses);
+            // Evita estourar para o mês seguinte (ex.: 31/01 + 1 mês = 28/02)
+            var ultimoDia = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+            d.setDate(Math.min(dia, ultimoDia));
+        }
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + mm + '-' + dd;
+    },
+
+    definirRetornoPeriodo(periodo) {
+        this.retornoData = this.calcularDataRetorno(periodo);
+        this.salvarRetorno();
+    },
+
+    salvarRetorno() {
+        this.saveText('bloco-retorno', this.retornoData || '');
+    },
+
+    // ---------- Atestados / Declarações ----------
+    pacienteCpf: '',
+    atestadoLocais: ['Curso', 'Escola', 'Faculdade', 'Trabalho'],
+    atestados: {
+        afastamento: { ativo: false, data: '', cpf: '', periodo: '', cd_cid: '', ds_cid: '', locais: [] },
+        comparecimento: { ativo: false, data: '', chegada: '', saida: '' },
+        acompanhante: { ativo: false, nome: '', cpf: '' }, // data = comparecimento.data
+        maisInformacoes: ''
+    },
+
+    _hojeISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    },
+
+    _horaAtual(offsetMin) {
+        var d = new Date(Date.now() + (offsetMin || 0) * 60000);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    },
+
+    mascaraCpf(valor) {
+        var n = String(valor || '').replace(/\D/g, '').slice(0, 11);
+        return n.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    },
+
+    cidPredominante() {
+        return (this.prontuario.cids || []).find((c) => c.predominante) || (this.prontuario.cids || [])[0] || null;
+    },
+
+    // Campo CID do atestado: busca igual ao "Informe o CID" do bloco CID
+    atestadoCidBusca: '',
+    atestadoCidResultados: [],
+    atestadoCidAberto: false,
+
+    _textoCidAtestado() {
+        var af = this.atestados.afastamento;
+        return af.cd_cid ? af.cd_cid + ' - ' + (af.ds_cid || '') : '';
+    },
+
+    // Campo vazio (ou mostrando o CID escolhido): sugere os CIDs do diagnóstico; digitando: busca geral
+    atestadoCidMostrandoDiagnostico() {
+        var termo = (this.atestadoCidBusca || '').trim();
+        return !termo || termo === this._textoCidAtestado();
+    },
+
+    atestadoCidSugestoes() {
+        if (this.atestadoCidMostrandoDiagnostico()) {
+            return (this.prontuario.cids || []).map((c) => ({ cd_cid: c.cd_cid, ds_cid: c.ds_cid, predominante: !!c.predominante }));
+        }
+        return this.atestadoCidResultados;
+    },
+
+    buscarCidAtestado() {
+        this.atestadoCidAberto = true;
+        clearTimeout(this._atestadoCidBuscaTimer);
+        if (this.atestadoCidMostrandoDiagnostico()) { this.atestadoCidResultados = []; return; }
+        var termo = this.atestadoCidBusca;
+        this._atestadoCidBuscaTimer = setTimeout(() => {
+            axios.get(`/rpclinica/json/buscar-cid`, { params: { termo: termo } })
+                .then((res) => {
+                    if (termo === this.atestadoCidBusca) this.atestadoCidResultados = res.data.retorno ?? [];
+                })
+                .catch((err) => {
+                    toastr['error'](err.response?.data?.message ?? 'Erro ao buscar CID.', 'Erro');
+                });
+        }, 300);
+    },
+
+    // Fecha o dropdown e volta o texto para o CID escolhido (descarta o que foi digitado sem selecionar)
+    fecharBuscaCidAtestado() {
+        this.atestadoCidAberto = false;
+        this.atestadoCidBusca = this._textoCidAtestado();
+    },
+
+    selecionarCidAtestado(cid) {
+        this.atestados.afastamento.cd_cid = cid ? cid.cd_cid : '';
+        this.atestados.afastamento.ds_cid = cid ? cid.ds_cid : '';
+        this.atestadoCidBusca = this._textoCidAtestado();
+        this.atestadoCidResultados = [];
+        this.atestadoCidAberto = false;
+        this.salvarAtestados();
+    },
+
+    // Ao marcar uma seção, preenche os padrões (data de hoje, CPF, CID predominante, horários)
+    toggleAtestado(secao, ativo) {
+        var s = this.atestados[secao];
+        s.ativo = (ativo === undefined) ? !s.ativo : !!ativo;
+        if (s.ativo) {
+            if (!s.data) s.data = this._hojeISO();
+            if (secao === 'afastamento') {
+                if (!s.cpf) s.cpf = this.mascaraCpf(this.pacienteCpf);
+                if (!s.cd_cid) {
+                    var cid = this.cidPredominante();
+                    if (cid) { s.cd_cid = cid.cd_cid; s.ds_cid = cid.ds_cid; this.atestadoCidBusca = this._textoCidAtestado(); }
+                }
+            }
+            if (secao === 'comparecimento' || secao === 'acompanhante') {
+                var co = this.atestados.comparecimento;
+                if (!co.data) co.data = this._hojeISO();
+                if (!co.chegada) co.chegada = this._horaAtual(-60);
+                if (!co.saida) co.saida = this._horaAtual(0);
+            }
+        }
+        this.salvarAtestados();
+    },
+
+    toggleLocalAfastamento(local) {
+        var locais = this.atestados.afastamento.locais;
+        var idx = locais.indexOf(local);
+        if (idx === -1) locais.push(local); else locais.splice(idx, 1);
+        this.salvarAtestados();
+    },
+
+    salvarAtestados() {
+        clearTimeout(this._atestadosSaveTimer);
+        this._atestadosSaveTimer = setTimeout(() => {
+            this.saveText('bloco-atestados-declaracoes', JSON.stringify(this.atestados));
+        }, 800);
+    },
+
+    // ---------- Complemento de glaucoma ----------
+    glaucomaMedicamentosOpcoes: [
+        'Bimatoprost 0,03% 3ml',
+        'Brimonidina tartarato 2 mg/ml',
+        'Brinzolamida',
+        'Cloridrato de dorzolamida 2%',
+        'Latanoprost 0,005% 2,5ml',
+        'Timolol 0,5%',
+        'Travaprost 0,004% 2,5ml',
+    ],
+    complementoGlaucoma: {
+        medicamentos: [0, 1, 2, 3].map(() => ({ medicamento: '', mes1: '', mes2: '', mes3: '', posologia: '', olho: '' })),
+        anamnese: '',
+        tratamentoPrevio: null,
+        relato: '',
+        incapaz: null,
+    },
+
+    _linhaGlaucomaVazia() {
+        return { medicamento: '', mes1: '', mes2: '', mes3: '', posologia: '', olho: '' };
+    },
+
+    salvarComplementoGlaucoma() {
+        clearTimeout(this._glaucomaSaveTimer);
+        this._glaucomaSaveTimer = setTimeout(() => {
+            this.saveText('bloco-complemento-glaucoma', JSON.stringify(this.complementoGlaucoma));
+        }, 800);
+    },
+
+    // Clicar de novo na opção marcada desmarca a resposta
+    definirSimNaoGlaucoma(campo, valor) {
+        var cg = this.complementoGlaucoma;
+        cg[campo] = cg[campo] === valor ? null : valor;
+        if (campo === 'tratamentoPrevio' && cg.tratamentoPrevio !== true) cg.relato = '';
+        this.salvarComplementoGlaucoma();
+    },
+
+    carregarComplementoGlaucoma(dados) {
+        dados = dados || {};
+        var salvos = Array.isArray(dados.medicamentos) ? dados.medicamentos : [];
+        var linhas = [];
+        for (var i = 0; i < 4; i++) {
+            linhas.push(Object.assign(this._linhaGlaucomaVazia(), salvos[i] || {}));
+            // null vindo do banco vira '' para os inputs/selects
+            Object.keys(linhas[i]).forEach((k) => { if (linhas[i][k] == null) linhas[i][k] = ''; });
+        }
+        this.complementoGlaucoma = {
+            medicamentos: linhas,
+            anamnese: dados.anamnese || '',
+            tratamentoPrevio: dados.sn_tratamento_previo ?? null,
+            relato: dados.relato_tratamento || '',
+            incapaz: dados.sn_incapaz ?? null,
+        };
+    },
+
+    carregarAtestados(dados, pacienteCpf) {
+        this.pacienteCpf = pacienteCpf || '';
+        var hoje = this._hojeISO();
+        var af = this.atestados.afastamento, co = this.atestados.comparecimento, ac = this.atestados.acompanhante;
+        // Sem registro: datas já vêm com hoje e o CPF do cadastro
+        af.data = co.data = hoje;
+        af.cpf = this.mascaraCpf(this.pacienteCpf);
+        if (!dados) return;
+        af.ativo = !!dados.sn_afastamento;
+        af.data = dados.afast_data || hoje;
+        af.cpf = dados.afast_cpf || this.mascaraCpf(this.pacienteCpf);
+        af.periodo = dados.afast_periodo || '';
+        af.cd_cid = dados.afast_cd_cid || '';
+        af.ds_cid = dados.afast_ds_cid || '';
+        this.atestadoCidBusca = this._textoCidAtestado();
+        af.locais = Array.isArray(dados.afast_locais) ? dados.afast_locais : [];
+        co.ativo = !!dados.sn_comparecimento;
+        co.data = dados.comp_data || dados.acomp_data || hoje;
+        co.chegada = dados.comp_chegada || '';
+        co.saida = dados.comp_saida || '';
+        ac.ativo = !!dados.sn_acompanhante;
+        ac.nome = dados.acomp_nome || '';
+        ac.cpf = dados.acomp_cpf || '';
+        this.atestados.maisInformacoes = dados.mais_informacoes || '';
+    },
+
     // ---------- Orientação ao paciente ----------
     orientacaoBusca: '',
     orientacaoAberto: false,
@@ -3408,7 +3786,8 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    removerOrientacaoPaciente(id) {
+    async removerOrientacaoPaciente(id) {
+        if (!(await this.confirmarExclusao('Remover esta orientação ao paciente?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-orientacao-paciente/${this.Agendamento}/${id}`)
             .then((res) => {
                 this.prontuario.orientacoesPaciente = res.data.retorno ?? [];
@@ -3462,15 +3841,194 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    excluirModeloOrientacao() {
+    async excluirModeloOrientacao() {
         var modelo = this.modeloOrientacaoSelecionado();
         if (!modelo || modelo.sistema) return;
-        if (!confirm('Excluir o modelo "' + modelo.name + '" da biblioteca?')) return;
+        if (!(await this.confirmarExclusao('Excluir o modelo "' + modelo.name + '" da biblioteca?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-modelo-orientacao-paciente/${modelo.id}`)
             .then(() => {
                 this.tabelas.modelosOrientacaoPaciente = this.tabelas.modelosOrientacaoPaciente.filter((m) => m.id != modelo.id);
                 this.orientacaoModeloId = null;
                 this.orientacaoBusca = '';
+                toastr['success']('Modelo excluído!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao excluir modelo.', 'Erro');
+            });
+    },
+
+    // ---------- Laudos ----------
+    laudoBusca: '',
+    laudoAberto: false,
+    laudoModeloId: null,
+    laudoEditandoId: null,
+    laudoSalvando: false,
+    laudoTemConteudo: false,
+    laudoObservacao: '',
+    laudoExibirNome: false,
+    modalLaudoModo: 'criar',
+    modalLaudoId: null,
+    modalLaudoNome: '',
+    modalLaudoSalvando: false,
+
+    _laudoEditor() {
+        return $('textarea[name="laudo_descricao"]').next('.note-editor').find('.note-editable');
+    },
+
+    _laudoModalEditor() {
+        return $('textarea[name="modelo_laudo"]').next('.note-editor').find('.note-editable');
+    },
+
+    // A descrição só é gravada ao clicar em Adicionar; aqui só atualiza o estado do botão
+    onLaudoDescricaoChange(html) {
+        this.laudoTemConteudo = this._htmlTemTexto(html);
+    },
+
+    modeloLaudoSelecionado() {
+        return this.tabelas.modelosLaudo.find((m) => m.id == this.laudoModeloId) || null;
+    },
+
+    modelosLaudoFiltrados() {
+        var termo = (this.laudoBusca || '').toLowerCase().trim();
+        var lista = this.tabelas.modelosLaudo;
+        if (!termo || (this.laudoModeloId && this.modeloLaudoSelecionado()?.nm_laudo === this.laudoBusca)) return lista;
+        return lista.filter((m) => (m.nm_laudo || '').toLowerCase().indexOf(termo) !== -1);
+    },
+
+    selecionarModeloLaudo(modelo) {
+        this.laudoModeloId = modelo.id;
+        this.laudoBusca = modelo.nm_laudo;
+        this.laudoAberto = false;
+        this._laudoEditor().html(modelo.template || '');
+        this.laudoTemConteudo = this._htmlTemTexto(modelo.template);
+    },
+
+    limparFormLaudo() {
+        this.laudoBusca = '';
+        this.laudoModeloId = null;
+        this.laudoEditandoId = null;
+        this.laudoTemConteudo = false;
+        this.laudoObservacao = '';
+        this.laudoExibirNome = false;
+        this._laudoEditor().html('');
+    },
+
+    adicionarLaudo() {
+        var conteudo = this._laudoEditor().html() || '';
+        if (!this._htmlTemTexto(conteudo) || this.laudoSalvando) return;
+        var modelo = this.modeloLaudoSelecionado();
+        var editando = this.laudoEditandoId;
+        var titulo = modelo ? modelo.nm_laudo : ((this.laudoBusca || '').trim() || 'Laudo');
+        var url = editando
+            ? `/rpclinica/json/update-prontuario-laudo/${this.Agendamento}/${editando}`
+            : `/rpclinica/json/store-prontuario-laudo/${this.Agendamento}`;
+        this.laudoSalvando = true;
+        axios.post(url, {
+            titulo: titulo,
+            conteudo: conteudo,
+            observacao: this.laudoObservacao,
+            sn_exibir_nome: this.laudoExibirNome ? 1 : 0,
+            id_modelo: modelo ? modelo.id : null,
+        })
+            .then((res) => {
+                this.prontuario.laudos = res.data.retorno ?? [];
+                toastr['success'](editando ? 'Laudo atualizado!' : 'Laudo adicionado!');
+                this.limparFormLaudo();
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar laudo.', 'Erro');
+            })
+            .finally(() => {
+                this.laudoSalvando = false;
+            });
+    },
+
+    editarLaudo(item) {
+        this.laudoEditandoId = item.id;
+        this.laudoModeloId = item.id_modelo && this.tabelas.modelosLaudo.some((m) => m.id == item.id_modelo) ? item.id_modelo : null;
+        this.laudoBusca = item.titulo;
+        this.laudoObservacao = item.observacao || '';
+        this.laudoExibirNome = !!item.sn_exibir_nome;
+        this._laudoEditor().html(item.conteudo || '');
+        this.laudoTemConteudo = this._htmlTemTexto(item.conteudo);
+        document.getElementById('bloco-laudos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    removerLaudo(id) {
+        Swal.fire({
+            title: 'Confirmação',
+            text: 'Remover este laudo do atendimento?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim'
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+            axios.post(`/rpclinica/json/delete-prontuario-laudo/${this.Agendamento}/${id}`)
+                .then((res) => {
+                    this.prontuario.laudos = res.data.retorno ?? [];
+                    if (this.laudoEditandoId == id) this.limparFormLaudo();
+                    toastr['success']('Laudo removido!');
+                })
+                .catch((err) => {
+                    toastr['error'](err.response?.data?.message ?? 'Erro ao remover laudo.', 'Erro');
+                });
+        });
+    },
+
+    abrirModalModeloLaudo(modo) {
+        var modelo = this.modeloLaudoSelecionado();
+        if (modo === 'editar' && !modelo) return;
+        this.modalLaudoModo = modo;
+        this.modalLaudoId = modo === 'editar' ? modelo.id : null;
+        this.modalLaudoNome = modo === 'editar' ? modelo.nm_laudo : '';
+        // Ao criar, já sugere o texto que está na descrição
+        var texto = modo === 'editar' ? (modelo.template || '') : (this._laudoEditor().html() || '');
+        $('.modal-modelo-laudo').modal('show');
+        this._laudoModalEditor().html(texto);
+    },
+
+    salvarModeloLaudo() {
+        var nome = (this.modalLaudoNome || '').trim();
+        var template = this._laudoModalEditor().html() || '';
+        if (!nome) { toastr['error']('Informe o nome do modelo.', 'Erro'); return; }
+        if (!this._htmlTemTexto(template)) { toastr['error']('Informe o texto do laudo.', 'Erro'); return; }
+        if (this.modalLaudoSalvando) return;
+        var editar = this.modalLaudoModo === 'editar';
+        var url = editar
+            ? `/rpclinica/json/update-prontuario-modelo-laudo/${this.modalLaudoId}`
+            : `/rpclinica/json/store-prontuario-modelo-laudo`;
+        this.modalLaudoSalvando = true;
+        axios.post(url, { nm_laudo: nome, template: template })
+            .then((res) => {
+                var item = res.data.retorno;
+                var lista = this.tabelas.modelosLaudo.filter((m) => m.id != item.id);
+                lista.push(item);
+                lista.sort((a, b) => (a.nm_laudo || '').localeCompare(b.nm_laudo || '', 'pt-BR'));
+                this.tabelas.modelosLaudo = lista;
+                this.selecionarModeloLaudo(item);
+                $('.modal-modelo-laudo').modal('hide');
+                toastr['success'](editar ? 'Modelo atualizado!' : 'Modelo criado!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar modelo.', 'Erro');
+            })
+            .finally(() => {
+                this.modalLaudoSalvando = false;
+            });
+    },
+
+    async excluirModeloLaudo() {
+        var modelo = this.modeloLaudoSelecionado();
+        if (!modelo) return;
+        if (!(await this.confirmarExclusao('Excluir o modelo "' + modelo.nm_laudo + '" da biblioteca?'))) return;
+        axios.post(`/rpclinica/json/delete-prontuario-modelo-laudo/${modelo.id}`)
+            .then(() => {
+                this.tabelas.modelosLaudo = this.tabelas.modelosLaudo.filter((m) => m.id != modelo.id);
+                this.laudoModeloId = null;
+                this.laudoBusca = '';
                 toastr['success']('Modelo excluído!');
             })
             .catch((err) => {
@@ -3517,7 +4075,8 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
-    removerAnotacaoCirurgica(id) {
+    async removerAnotacaoCirurgica(id) {
+        if (!(await this.confirmarExclusao('Excluir esta anotação cirúrgica?'))) return;
         axios.post(`/rpclinica/json/delete-prontuario-anotacao-cirurgica/${this.Agendamento}/${id}`)
             .then((res) => {
                 toastr['success']('Anotação excluída com sucesso!');
@@ -3596,10 +4155,48 @@ Alpine.data('appProntuario', (agendamento) => ({
             });
     },
 
+    // ---------- Perfil de consulta (select da barra lateral) ----------
+
+    // O perfil escolhido tem itens? Sem itens (ou sem perfil), nenhum bloco é escondido.
+    get temPerfil() {
+        return this.menu_prontuario.some((grupo) => (grupo.itens ?? []).some((subitem) => subitem.itens_perfil && subitem.itens_perfil.id_menu_item));
+    },
+
+    // Bloco visível: está no perfil escolhido ou já foi preenchido neste atendimento (subitem.preenchido, do backend)
+    itemVisivelNoPerfil(subitem) {
+        return !this.temPerfil || !!(subitem.itens_perfil && subitem.itens_perfil.id_menu_item) || !!subitem.preenchido;
+    },
+
+    // Troca de perfil: marca em cada item do menu se ele faz parte do perfil e mostra/esconde os blocos
+    aplicarPerfilSelecionado() {
+        const perfil = this.tabelas.perfilPersonalizado
+            .find((p) => String(p.cd_pronturario_perfil) === String(this.perfilSelecionado));
+        const itensPerfil = new Set((perfil?.itens ?? []).map((item) => String(item.id_menu_item)));
+        this.menu_prontuario.forEach((grupo) => (grupo.itens ?? []).forEach((subitem) => {
+            subitem.itens_perfil = itensPerfil.has(String(subitem.id)) ? { id_menu_item: subitem.id } : null;
+        }));
+        // data-target do item do menu => bloco visível? (calculado aqui, sem esperar o Alpine atualizar o DOM)
+        const visiveis = {};
+        this.menu_prontuario.forEach((grupo) => (grupo.itens ?? []).forEach((subitem) => {
+            visiveis[subitem.div_id] = this.itemVisivelNoPerfil(subitem);
+        }));
+        this.$nextTick(() => {
+            if (window.prontuarioAplicarPerfilMenu) window.prontuarioAplicarPerfilMenu(visiveis);
+        });
+    },
+
     carregar() {
         var inicioCarregamento = Date.now();
         axios.get(`/rpclinica/json/json-prontuario-eletronico/${this.Agendamento}`)
             .then((res) => {
+                this.tabelas.perfilPersonalizado = res.data.perfil_personalizado ?? [];
+                // Seleciona o perfil padrão (sn_padrao = 'S') depois que as opções do select forem criadas
+                const perfilPadrao = this.tabelas.perfilPersonalizado.find((perfil) => perfil.sn_padrao == 'S')
+                    ?? this.tabelas.perfilPersonalizado[0];
+                this.$nextTick(() => {
+                    this.perfilSelecionado = perfilPadrao ? String(perfilPadrao.cd_pronturario_perfil) : '';
+                    this.aplicarPerfilSelecionado();
+                });
                 this.tabelas.antecedentes = res.data.antecedentes ?? [];
                 this.tabelas.cirurgias = res.data.cirurgias ?? [];
                 this.tabelas.anestesias = res.data.anestesias ?? [];
@@ -3607,7 +4204,12 @@ Alpine.data('appProntuario', (agendamento) => ({
                 this.tabelas.templatesAnotacaoCirurgica = res.data.templates_anotacao_cirurgica ?? [];
                 this.tabelas.modelosOrientacaoPaciente = res.data.modelos_orientacao_paciente ?? [];
                 this.prontuario.orientacoesPaciente = res.data.orientacoes_paciente ?? [];
+                this.tabelas.modelosLaudo = res.data.modelos_laudo ?? [];
+                this.prontuario.laudos = res.data.laudos ?? [];
                 $('textarea[name="mais_informacoes"]').next('.note-editor').find('.note-editable').html(res.data.mais_informacoes || '');
+                this.retornoData = res.data.retorno_data || '';
+                this.carregarAtestados(res.data.atestados ?? null, res.data.paciente_cpf ?? '');
+                this.carregarComplementoGlaucoma(res.data.complemento_glaucoma ?? null);
                 this.tabelas.alergias = res.data.alergias ?? [];
                 this.tabelas.aparelhoOlho = res.data.aparelho_olho ?? [];
                 this.tabelas.aparelhoCeratometria = res.data.aparelho_ceratometria ?? [];
@@ -3631,7 +4233,8 @@ Alpine.data('appProntuario', (agendamento) => ({
                 this.prontuario.anotacaoCirurgica = res.data.anotacoes_cirurgicas ?? [];
                 this.prontuario.intercorrencias = res.data.intercorrencias ?? [];
                 this.prontuario.diagnosticos = res.data.diagnosticos ?? [];
-                this.prontuario.cids = res.data.cids ?? [];
+                // Depois de carregarAtestados: preenche o CID do atestado com o predominante, se estiver vazio
+                this.definirCids(res.data.cids);
                 this.prontuario.patologiaTratada = res.data.patologia_tratada ?? [];
                 this.prontuario.habitos = res.data.habitos ?? [];
                 this.prontuario.outrosMedicamentos = res.data.outros_medicamentos ?? [];
@@ -4083,7 +4686,97 @@ Alpine.data('appProntuario', (agendamento) => ({
 
     },
 
+    // Abre o PDF do documento em uma nova aba
+    impressaoDocumentos(tipo) {
+        window.open(`/rpclinica/json/prontuario-eletronico-impressao/${tipo}/${this.Agendamento}`, '_blank');
+    },
 
+    // Modal "Impressão de documentos": carrega o registro de atendimento e os documentos preenchidos (já marcados)
+    abrirModalImpressao() {
+        this.documentosImpressao = [];
+        this.carregandoDocumentosImpressao = true;
+        axios.get(`/rpclinica/json/prontuario-eletronico-documentos-impressao/${this.Agendamento}`)
+            .then((res) => {
+                this.documentosImpressao = (res.data.documentos ?? []).map((doc) => ({ ...doc, selecionado: !!doc.marcado }));
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Não foi possível carregar os documentos.', 'Erro');
+            })
+            .finally(() => {
+                this.carregandoDocumentosImpressao = false;
+            });
+    },
+
+    // Abre numa nova aba um PDF só com os documentos marcados, na ordem da lista
+    imprimirDocumentosSelecionados() {
+        const tipos = this.documentosImpressao.filter((doc) => doc.selecionado).map((doc) => doc.tipo);
+        if (!tipos.length) {
+            toastr['warning']('Selecione pelo menos um documento para imprimir.');
+            return;
+        }
+        window.open(`/rpclinica/json/prontuario-eletronico-impressao-lote/${this.Agendamento}?tipos=${encodeURIComponent(tipos.join(','))}`, '_blank');
+        $('#modal-imprimir-documentos').modal('hide');
+    },
+
+    // Depois do "Excluir": a tela do bloco volta ao estado inicial (vazio)
+    limparEstadoDoBloco(tipo) {
+        // Editores de texto do bloco: limpa direto o conteúdo, sem disparar o salvamento automático do summernote
+        const bloco = document.getElementById(tipo);
+        if (bloco) $(bloco).find('.note-editable').html('');
+
+        (ESTADO_DOS_BLOCOS[tipo] ?? []).forEach((chave) => {
+            if (chave.startsWith('prontuario.')) {
+                const lista = chave.slice('prontuario.'.length);
+                this.prontuario[lista] = LISTAS_DO_PACIENTE.includes(lista)
+                    ? (this.prontuario[lista] ?? []).filter((item) => String(item.cd_agendamento) !== String(this.Agendamento))
+                    : [];
+            } else if (chave in this.estadoInicialBlocos) {
+                this[chave] = JSON.parse(JSON.stringify(this.estadoInicialBlocos[chave]));
+            }
+        });
+
+        // Blocos com valores iniciais montados na carga (datas de hoje, CPF, linhas de medicamentos, gráfico)
+        if (tipo === 'bloco-atestados-declaracoes') this.carregarAtestados(null, this.pacienteCpf);
+        if (tipo === 'bloco-complemento-glaucoma') this.carregarComplementoGlaucoma(null);
+        if (tipo === 'bloco-curva-tensional') this.$nextTick(() => this.renderCurvaTensionalChart());
+    },
+
+    // Botão "Excluir" do cabeçalho do bloco: tipo = id do bloco (ex.: 'bloco-historia-doenca-atual').
+    // Apaga o que o bloco salvou neste atendimento, limpa a tela do bloco e fecha o bloco (no menu fica fa-plus).
+    excluirFormulario(tipo) {
+
+        return Swal.fire({
+            title: 'Confirmação',
+            text: 'Deseja realmente excluir este formulário?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim'
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            return axios.post(`/rpclinica/json/prontuario-eletronico-excluir-formulario/${this.Agendamento}/${tipo}`)
+                .then(() => {
+                    this.limparEstadoDoBloco(tipo);
+
+                    // Sem conteúdo, o bloco deixa de ficar visível só por estar preenchido (troca de perfil)
+                    // (o div_id do menu pode apontar para um elemento dentro do bloco, ex.: #form-microscopia-especular-corneana)
+                    this.menu_prontuario.forEach((grupo) => (grupo.itens ?? []).forEach((subitem) => {
+                        const alvo = subitem.div_id ? document.querySelector(subitem.div_id) : null;
+                        const blocoDoItem = alvo ? (alvo.closest('.prontuario-scroll-target') || alvo) : null;
+                        if (subitem.div_id === `#${tipo}` || (blocoDoItem && blocoDoItem.id === tipo)) subitem.preenchido = false;
+                    }));
+
+                    if (window.prontuarioEsconderBloco) window.prontuarioEsconderBloco(tipo);
+                    toastr['success']('Formulário excluído.', 'Sucesso');
+                })
+                .catch((err) => {
+                    toastr['error'](err.response?.data?.message ?? 'Não foi possível excluir o formulário.', 'Erro');
+                });
+        });
+    },
 
 
 

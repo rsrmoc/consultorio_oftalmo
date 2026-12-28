@@ -10,10 +10,14 @@
             border-color: #dce1e4;
             font-weight: 600;
         }
-        .form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
+
+        .form-control[disabled],
+        .form-control[readonly],
+        fieldset[disabled] .form-control {
             background-color: #eef5f5;
             opacity: 1;
         }
+
         .prontuario-header {
             padding: 15px 20px;
             display: flex;
@@ -176,6 +180,21 @@
             transform: rotate(-90deg);
         }
 
+        .prontuario-nav-group-visibility {
+            cursor: pointer;
+            margin-right: 6px;
+        }
+
+        /* Grupo escondido pelo olho fica com o nome esmaecido no menu */
+        .prontuario-nav-group.oculto .prontuario-nav-group-title>span:first-child {
+            opacity: .45;
+        }
+
+        /* Item com o bloco escondido: ícone fa-plus em cinza (trocado no script); clicar mostra o bloco de novo */
+        .prontuario-nav-group>ul>li.done.oculto i {
+            color: #b2b2b2;
+        }
+
         .prontuario-nav-group>ul>li {
             padding: 6px 8px 6px 4px;
             font-size: 13px;
@@ -205,6 +224,11 @@
 
         .prontuario-nav-group>ul>li.done i {
             color: #22baa0;
+        }
+
+        /* Item fora do perfil (fa-plus): mesmo cinza dos itens escondidos */
+        .prontuario-nav-group>ul>li.done i.fa-plus {
+            color: #b2b2b2;
         }
 
         .prontuario-nav-group>ul>li.active {
@@ -526,6 +550,8 @@
             right: 0;
             z-index: 500;
             margin: 0;
+            /* espaço dos 3 botões do lado direito (Status, Imprimir, Finalizar: 84px cada) */
+            padding-right: 272px;
         }
 
         .checkout {
@@ -564,8 +590,112 @@
             background-color: rgba(0, 0, 0, 0.03);
         }
 
-        .prontuario-status-btn {
+        /* ---------- Modal "Impressão de documentos" ---------- */
+        .modal-impressao-documentos {
+            width: 500px;
+            max-width: calc(100% - 20px);
+        }
+
+   
+
+        .modal-impressao-documentos .modal-header {
+            text-align: center;
+            border-bottom: 0;
+            padding: 22px 25px 4px 25px;
+        }
+
+        .modal-impressao-documentos .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .modal-impressao-documentos .impressao-subtitulo {
+            margin: 4px 0 0 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .modal-impressao-documentos .modal-body {
+            padding: 14px 25px 0 25px;
+        }
+
+        .modal-impressao-documentos .impressao-aviso {
+            background: #f1f3f5;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #4b5563;
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+
+        .modal-impressao-documentos .impressao-aviso b {
+            color: #374151;
+        }
+
+        .modal-impressao-documentos .impressao-tabela {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .modal-impressao-documentos .impressao-tabela th {
+            font-weight: normal;
+            color: #4b5563;
+            font-size: 13px;
+            padding: 6px 0 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-impressao-documentos .impressao-tabela td {
+            color: #374151;
+            font-size: 13px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-impressao-documentos .impressao-tabela label {
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .modal-impressao-documentos .impressao-coluna-check {
+            width: 80px;
+            text-align: center;
+        }
+
+        /* Visual do checkbox: classe global .prontuario-checkbox; aqui só centraliza na coluna */
+        .modal-impressao-documentos .impressao-coluna-check input[type=checkbox].prontuario-checkbox {
+            margin: 0;
+        }
+
+        .modal-impressao-documentos .modal-footer {
+            border-top: 0;
+            padding: 18px 25px 20px 25px;
+        }
+
+        .modal-impressao-documentos .impressao-botao {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        .modal-impressao-documentos .impressao-botao:hover,
+        .modal-impressao-documentos .impressao-botao:focus {
+            background: #1e40af;
+            border-color: #1e40af;
+        }
+
+        /* Botões do topo, da direita para a esquerda: Finalizar, Imprimir, Status */
+        .prontuario-print-btn {
             right: 84px;
+        }
+
+        .prontuario-status-btn {
+            right: 168px;
         }
 
         .prontuario-checkout-icon {
@@ -614,6 +744,51 @@
             padding: 0 10px 10px;
         }
 
+        /* Checkbox padrão do prontuário: verde #22BAA0 com check branco.
+               Usar com class="switchery prontuario-checkbox" ("switchery" evita o plugin Uniform do tema). */
+        input[type=checkbox].prontuario-checkbox {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            display: inline-block;
+            margin: 0 4px 0 0;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            vertical-align: middle;
+            cursor: pointer;
+            border: 1px solid #bbb;
+            border-radius: 3px;
+            background: #fff;
+        }
+
+        input[type=checkbox].prontuario-checkbox:checked {
+            background: #22BAA0;
+            border-color: #22BAA0;
+        }
+
+        input[type=checkbox].prontuario-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 6px;
+            height: 10px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        input[type=checkbox].prontuario-checkbox:focus-visible {
+            outline: 2px solid rgba(34, 186, 160, .4);
+            outline-offset: 2px;
+        }
+
+        input[type=checkbox].prontuario-checkbox:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
         .summernote-prontuario+.note-editor .note-editable,
         .summernote-prontuario+.note-editor .note-editable * {
             font-family: 'Open Sans', sans-serif !important;
@@ -636,7 +811,8 @@
         <div class="checkout">
             <a class="checkout__button" href="#">
                 <span class="checkout__text">
-                    <span class="glyphicon glyphicon-check" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
+                    <span class="glyphicon glyphicon-check" aria-hidden="true"
+                        style="font-size: 2.5em; color: #acb3b7;"></span>
                 </span>
             </a>
             <div class="checkout__order">
@@ -664,7 +840,8 @@
                             </tr>
                         </tbody>
                     </table>
-                    <a href="javascript:void(0);" class="btn btn-default checkout__cancel"><i class="fa fa-print"></i> Imprimir</a>
+                    <a href="javascript:void(0);" class="btn btn-default checkout__cancel"><i class="fa fa-print"></i>
+                        Imprimir</a>
                     <a href="javascript:void(0);" class="btn btn-success"><i class="fa fa-check"></i> Finalizar</a>
                     <a href="javascript:void(0);" class="checkout__close checkout__cancel"><i
                             class="icon fa fa-times"></i>Close</a>
@@ -676,25 +853,37 @@
             <h3 x-html="dadosAgendamento.paciente.nm_paciente"></h3>
             <div class="page-breadcrumb">
                 <ol class="breadcrumb">
-                    <li><a href="#" x-text="(dadosAgendamento.paciente.idade_paciente ?? '') + ' ' + '·' + ' ' + (dadosAgendamento.paciente.sexo === 'H' ? 'Masculino' : (dadosAgendamento.paciente.sexo === 'M' ? 'Feminino' : '')) + ' ' + '·' + ' Prontuário: ' + (dadosAgendamento.paciente.cd_paciente ?? '')"></a></li>
+                    <li><a href="#"
+                            x-text="(dadosAgendamento.paciente.idade_paciente ?? '') + ' ' + '·' + ' ' + (dadosAgendamento.paciente.sexo === 'H' ? 'Masculino' : (dadosAgendamento.paciente.sexo === 'M' ? 'Feminino' : '')) + ' ' + '·' + ' Prontuário: ' + (dadosAgendamento.paciente.cd_paciente ?? '')"></a>
+                    </li>
                 </ol>
             </div>
 
 
 
-            <a class="prontuario-checkout-btn prontuario-status-btn" href="#" title="Status" style="border-left: none;">
+            <a class="prontuario-checkout-btn prontuario-status-btn" href="#" title="Status"
+                style="border-left: none;">
                 <template x-if="loading === 'neutro'">
-                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true"
+                        style="font-size: 2.5em; color: #acb3b7;"></span>
                 </template>
                 <template x-if="loading === 'salvando'">
-                    <i class="fa fa-circle-o-notch fa-spin" style="--fa-animation-duration: 3s; font-size: 2.5em; color: #22baa0; "></i>
+                    <i class="fa fa-circle-o-notch fa-spin"
+                        style="--fa-animation-duration: 3s; font-size: 2.5em; color: #22baa0; "></i>
                 </template>
                 <template x-if="loading === 'salvo'">
-                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #22baa0;"></span>
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true"
+                        style="font-size: 2.5em; color: #22baa0;"></span>
                 </template>
                 <template x-if="loading === 'erro'">
-                    <span class="glyphicon glyphicon-ok" aria-hidden="true" style="font-size: 2.5em; color: #f57878;"></span>
+                    <span class="glyphicon glyphicon-ok" aria-hidden="true"
+                        style="font-size: 2.5em; color: #f57878;"></span>
                 </template>
+            </a>
+
+            <a class="prontuario-checkout-btn prontuario-print-btn" href="javascript:void(0);" title="Imprimir Documentos"
+                data-toggle="modal" data-target="#modal-imprimir-documentos" x-on:click="abrirModalImpressao()">
+                <span class="glyphicon glyphicon-print" aria-hidden="true" style="font-size: 2.5em; color: #acb3b7;"></span>
             </a>
 
 
@@ -721,14 +910,19 @@
                             <h3 class="panel-title">Consulta</h3>
                         </div>
                         <div class="panel-body">
-                            <select class="form-control" style="width: 100%;">
-                                <option>Personalizada</option>
+                            {{-- perfilSelecionado: carregar() preenche com o perfil sn_padrao = 'S'; trocar atualiza os blocos do menu --}}
+                            <select class="form-control" style="width: 100%;" x-model="perfilSelecionado"
+                                x-on:change="aplicarPerfilSelecionado()">
+                                <template x-for="perfil in (tabelas.perfilPersonalizado.length ? tabelas.perfilPersonalizado : [{ cd_pronturario_perfil: '', nm_perfil: 'Personalizada' }])"
+                                    :key="perfil.cd_pronturario_perfil">
+                                    <option :value="perfil.cd_pronturario_perfil" x-text="perfil.nm_perfil"></option>
+                                </template>
                             </select>
 
 
                             <ul class="prontuario-nav">
 
-                                <template x-for="item in menu_prontuario" >
+                                <template x-for="item in menu_prontuario">
                                     <li class="prontuario-nav-group">
                                         <div class="prontuario-nav-group-title">
                                             <span x-html="item.menu"> </span>
@@ -738,10 +932,13 @@
                                             </span>
                                         </div>
                                         <ul>
-                                            <template x-for="subitem in item.itens"  >
+                                            <template x-for="subitem in item.itens">
+                                                {{-- Ao carregar e ao trocar o perfil (aplicarPerfilSelecionado), o bloco fora do perfil e não
+                                                     preenchido fica escondido com o ícone fa-plus (trocado no script do menu); os do perfil e os
+                                                     preenchidos ficam visíveis com fa-check. Clicar no item mostra o bloco. --}}
                                                 <li class="done" x-bind:data-target="subitem.div_id"
-                                                    x-bind:title="subitem.title" ><i
-                                                        class="fa fa-check"></i>
+                                                    x-bind:title="subitem.title">
+                                                    <i class="fa fa-check"></i>
                                                     <span class="prontuario-nav-label" x-html="subitem.itens"></span>
                                                 </li>
                                             </template>
@@ -891,6 +1088,62 @@
         </div>
 
 
+        {{-- modal Imprimir Documentos --}} 
+        <div class="modal fade" id="modal-imprimir-documentos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-impressao-documentos">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" id="myModalLabel">Impressão de documentos</h4>
+                        <p class="impressao-subtitulo">Selecione quais documentos deseja imprimir.</p>
+                    </div>
+                    <div class="modal-body">
+                        <div class="impressao-aviso">
+                            No modo impressão rápida os documentos impressos <b>não são assinados</b> mesmo com o certificado ativo.
+                        </div>
+
+                        <template x-if="carregandoDocumentosImpressao">
+                            <div class="text-center" style="padding: 25px 0; color: #9ca3af;">
+                                <i class="fa fa-circle-o-notch fa-spin"></i> Carregando documentos...
+                            </div>
+                        </template>
+
+                        <template x-if="!carregandoDocumentosImpressao">
+                            <table class="impressao-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Documentos</th>
+                                        <th class="impressao-coluna-check">Imprimir</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template x-for="doc in documentosImpressao" :key="doc.tipo">
+                                        <tr>
+                                            <td>
+                                                <label :for="'imprimir-' + doc.tipo" x-text="doc.titulo"></label>
+                                            </td>
+                                            <td class="impressao-coluna-check">
+                                                <input type="checkbox" class="switchery prontuario-checkbox" :id="'imprimir-' + doc.tipo" x-model="doc.selecionado">
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" x-on:click="imprimirDocumentosSelecionados()"
+                            x-bind:disabled="carregandoDocumentosImpressao || !documentosImpressao.some(d => d.selecionado)">
+                            <i class="fa fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         {{-- modal Historico --}}
         <div class="modal fade modal-historico" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
             aria-hidden="true" style="display: none;">
@@ -906,7 +1159,8 @@
                             <div x-html="historicoModalHtml"></div>
                         </template>
                         <template x-if="!historicoModalHtml">
-                            <div class="text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 0;">
+                            <div class="text-center"
+                                style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 0;">
                                 <img src="/assets/images/vazio.png" alt="Sem histórico" style="margin: 0 auto;">
                                 <div style="font-style: italic;">Sem histórico disponível.</div>
                             </div>
@@ -920,13 +1174,18 @@
         </div>
 
         {{-- ***Anotação cirúrgica*** Modal Criar/Editar modelo de anotação cirúrgica --}}
-        <div class="modal fade modal-template-anotacao-cirurgica" tabindex="-1" role="dialog" aria-hidden="true" style="display: none; z-index: 100000;">
+        <div class="modal fade modal-template-anotacao-cirurgica" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none; z-index: 100000;">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header" style="padding-bottom: 10px;padding-top: 10px;">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-                        <h4 class="modal-title" x-text="modalTemplateCirurModo === 'editar' ? 'Editar modelo de anotação cirúrgica' : 'Criar modelo de anotação cirúrgica'"></h4>
-                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na biblioteca e já é aplicado ao campo.</p>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title"
+                            x-text="modalTemplateCirurModo === 'editar' ? 'Editar modelo de anotação cirúrgica' : 'Criar modelo de anotação cirúrgica'">
+                        </h4>
+                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na
+                            biblioteca e já é aplicado ao campo.</p>
                     </div>
                     <div class="modal-body">
                         <div class="form-group" style="margin-top: 10px;     margin-bottom:5px;">
@@ -940,20 +1199,26 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-success" @click="salvarModalTemplate()"><i class="fa fa-check"></i> Salvar modelo</button>
+                        <button type="button" class="btn btn-success" @click="salvarModalTemplate()"><i
+                                class="fa fa-check"></i> Salvar modelo</button>
                     </div>
                 </div>
             </div>
         </div>
 
         {{-- ***Orientação ao paciente*** Modal Criar/Editar modelo de orientação --}}
-        <div class="modal fade modal-modelo-orientacao-paciente" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        <div class="modal fade modal-modelo-orientacao-paciente" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-                        <h4 class="modal-title" x-text="modalOrientacaoModo === 'editar' ? 'Editar modelo de orientação' : 'Criar modelo de orientação'"></h4>
-                        <p class="text-muted" style="margin-bottom: 0;">As alterações valem para o modelo na biblioteca, não só para esta consulta.</p>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title"
+                            x-text="modalOrientacaoModo === 'editar' ? 'Editar modelo de orientação' : 'Criar modelo de orientação'">
+                        </h4>
+                        <p class="text-muted" style="margin-bottom: 0;">As alterações valem para o modelo na biblioteca,
+                            não só para esta consulta.</p>
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
@@ -967,7 +1232,8 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-primary" :disabled="modalOrientacaoSalvando" @click="salvarModeloOrientacao()">
+                        <button type="button" class="btn btn-primary" :disabled="modalOrientacaoSalvando"
+                            @click="salvarModeloOrientacao()">
                             <i class="fa fa-spinner fa-spin" x-show="modalOrientacaoSalvando"></i>
                             <span x-text="modalOrientacaoModo === 'editar' ? 'Salvar alterações' : 'Criar modelo'"></span>
                         </button>
@@ -976,19 +1242,57 @@
             </div>
         </div>
 
-        {{-- ***Prescrição medicamentosa*** Modal Carregar protocolos --}}
-        <div class="modal fade modal-carregar-protocolos-prescricao" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        {{-- ***Laudos*** Modal Criar/Editar modelo de laudo --}}
+        <div class="modal fade modal-modelo-laudo" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title"
+                            x-text="modalLaudoModo === 'editar' ? 'Editar modelo de laudo' : 'Criar modelo de laudo'"></h4>
+                        <p class="text-muted" style="margin-bottom: 0;">As alterações valem para o modelo na biblioteca,
+                            não só para esta consulta.</p>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="control-label">Nome do modelo</label>
+                            <input type="text" class="form-control" maxlength="255" x-model="modalLaudoNome">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="control-label">Texto do laudo</label>
+                            <textarea class="summernote-prontuario" name="modelo_laudo" data-placeholder="Digite o conteúdo..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" :disabled="modalLaudoSalvando"
+                            @click="salvarModeloLaudo()">
+                            <i class="fa fa-spinner fa-spin" x-show="modalLaudoSalvando"></i>
+                            <span x-text="modalLaudoModo === 'editar' ? 'Salvar alterações' : 'Criar modelo'"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ***Prescrição medicamentosa*** Modal Carregar protocolos --}}
+        <div class="modal fade modal-carregar-protocolos-prescricao" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
                         <h4 class="modal-title" style="text-align: center;">Carregar protocolos</h4>
                     </div>
                     <div class="modal-body">
                         <div class="input-group" style="margin-bottom: 15px;">
-                            <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
-                            <input type="text" class="form-control" autocomplete="off"
-                                x-model="protocolosBusca" @input="buscarProtocolosDebounced()"
+                            <span class="input-group-addon"><i class="fa fa-search"
+                                    style="margin-right: 0px;"></i></span>
+                            <input type="text" class="form-control" autocomplete="off" x-model="protocolosBusca"
+                                @input="buscarProtocolosDebounced()"
                                 placeholder="Pesquise pelo nome do protocolo ou medicamento">
                         </div>
 
@@ -1002,34 +1306,49 @@
 
                             <template x-for="protocolo in protocolosLista" :key="protocolo.id">
                                 <div style="border: 1px solid #e5e5e5; border-radius: 6px; margin-bottom: 8px;"
-                                    :style="{ marginTop: '5px', backgroundColor: protocolosSelecionados.includes(protocolo.id) ? '#eef3ff' : '#f7f7f9', borderColor: protocolosSelecionados.includes(protocolo.id) ? '#9fb6f5' : '' }">
+                                    :style="{ marginTop: '5px', backgroundColor: protocolosSelecionados.includes(protocolo.id) ?
+                                            '#eef3ff' : '#f7f7f9', borderColor: protocolosSelecionados.includes(
+                                            protocolo.id) ? '#9fb6f5' : '' }">
                                     <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px;">
-                                        <a href="javascript:void(0);" @click="protocolo._aberto = !protocolo._aberto" style="color: #555;" title="Ver medicamentos">
-                                            <i class="fa" :class="protocolo._aberto ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                                        <a href="javascript:void(0);" @click="protocolo._aberto = !protocolo._aberto"
+                                            style="color: #555;" title="Ver medicamentos">
+                                            <i class="fa"
+                                                :class="protocolo._aberto ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
                                         </a>
-                                        <i class="fa text-muted" :class="protocolo.privacidade == 'clinica' ? 'fa-users' : 'fa-lock'"
-                                            :title="protocolo.privacidade == 'clinica' ? 'Compartilhado com a clínica' : 'Privado'"></i>
-                                        <div style="flex: 1; min-width: 0; cursor: pointer;" @click="protocolo._aberto = !protocolo._aberto">
+                                        <i class="fa text-muted"
+                                            :class="protocolo.privacidade == 'clinica' ? 'fa-users' : 'fa-lock'"
+                                            :title="protocolo.privacidade == 'clinica' ? 'Compartilhado com a clínica' :
+                                                'Privado'"></i>
+                                        <div style="flex: 1; min-width: 0; cursor: pointer;"
+                                            @click="protocolo._aberto = !protocolo._aberto">
                                             <div>
-                                                <strong style="text-transform: uppercase;" x-text="protocolo.nome"></strong>
-                                                <span class="text-muted" x-show="protocolo.usuario" x-text="' | ' + (protocolo.usuario ? protocolo.usuario.nm_usuario : '')"></span>
+                                                <strong style="text-transform: uppercase;"
+                                                    x-text="protocolo.nome"></strong>
+                                                <span class="text-muted" x-show="protocolo.usuario"
+                                                    x-text="' | ' + (protocolo.usuario ? protocolo.usuario.nm_usuario : '')"></span>
                                             </div>
                                             <div class="text-muted" style="font-size: 12px;"
-                                                x-text="protocolo.itens.length + (protocolo.itens.length == 1 ? ' medicamento' : ' medicamentos')"></div>
+                                                x-text="protocolo.itens.length + (protocolo.itens.length == 1 ? ' medicamento' : ' medicamentos')">
+                                            </div>
                                         </div>
                                         <button type="button" class="btn btn-sm"
-                                            :class="protocolosSelecionados.includes(protocolo.id) ? 'btn-primary' : 'btn-default'"
+                                            :class="protocolosSelecionados.includes(protocolo.id) ? 'btn-primary' :
+                                                'btn-default'"
                                             @click="toggleProtocoloSelecionado(protocolo)">
-                                            <i class="fa fa-check" x-show="protocolosSelecionados.includes(protocolo.id)"></i>
-                                            <span x-text="protocolosSelecionados.includes(protocolo.id) ? 'Selecionado' : 'Selecionar'"></span>
+                                            <i class="fa fa-check"
+                                                x-show="protocolosSelecionados.includes(protocolo.id)"></i>
+                                            <span
+                                                x-text="protocolosSelecionados.includes(protocolo.id) ? 'Selecionado' : 'Selecionar'"></span>
                                         </button>
                                     </div>
-                                    <div x-show="protocolo._aberto" style="border-top: 1px solid #e5e5e5; padding: 8px 12px 8px 44px; background: #fff; border-radius: 0 0 6px 6px;">
+                                    <div x-show="protocolo._aberto"
+                                        style="border-top: 1px solid #e5e5e5; padding: 8px 12px 8px 44px; background: #fff; border-radius: 0 0 6px 6px;">
                                         <template x-for="med in protocolo.itens" :key="med.id">
                                             <div style="padding: 4px 0;">
                                                 <strong x-text="med.titulo"></strong>
                                                 <div class="text-muted" style="font-size: 12px;"
-                                                    x-text="[med.via, med.olho ? med.olho.toUpperCase() : null, med.dose, med.frequencia, med.duracao, med.quantidade].filter(Boolean).join(' · ')"></div>
+                                                    x-text="[med.via, med.olho ? med.olho.toUpperCase() : null, med.dose, med.frequencia, med.duracao, med.quantidade].filter(Boolean).join(' · ')">
+                                                </div>
                                             </div>
                                         </template>
                                     </div>
@@ -1037,7 +1356,8 @@
                             </template>
 
                             <div class="text-center" x-show="protocolosRestantes > 0" style="margin-top: 10px;">
-                                <button type="button" class="btn btn-default" :disabled="protocolosCarregando" @click="carregarProtocolos(true)">
+                                <button type="button" class="btn btn-default" :disabled="protocolosCarregando"
+                                    @click="carregarProtocolos(true)">
                                     <i class="fa fa-spinner fa-spin" x-show="protocolosCarregando"></i>
                                     Carregar mais (<span x-text="protocolosRestantes"></span> restantes)
                                 </button>
@@ -1058,11 +1378,13 @@
         </div>
 
         {{-- ***Prescrição medicamentosa*** Modal Salvar protocolo --}}
-        <div class="modal fade modal-salvar-protocolo-prescricao" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        <div class="modal fade modal-salvar-protocolo-prescricao" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
                         <h4 class="modal-title" style=" ">Salvar protocolo</h4>
                     </div>
                     <div class="modal-body">
@@ -1074,14 +1396,16 @@
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="control-label" style="display: block;">Privacidade</label>
-                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
-                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade" value="privado"
-                                    x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
+                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade"
+                                    value="privado" x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
                                 Privado (somente eu vejo)
                             </label>
-                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 0;">
-                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade" value="clinica"
-                                    x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 0;">
+                                <input type="radio" class="no-uniform" name="protocoloPrescricaoPrivacidade"
+                                    value="clinica" x-model="protocoloPrescricaoPrivacidade" style="margin: 0;">
                                 Compartilhado com a clínica
                             </label>
                         </div>
@@ -1098,34 +1422,46 @@
         </div>
 
         {{-- ***Solicitação de exames*** Modal Pacotes de exames (lista) --}}
-        <div class="modal fade modal-pacotes-exames" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        <div class="modal fade modal-pacotes-exames" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <template x-if="pacotesExamesModalView !== 'editor'">
                         <div>
                             <div class="modal-header">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                        aria-hidden="true">×</span></button>
                                 <h4 class="modal-title">Pacotes de exames</h4>
                             </div>
                             <div class="modal-body">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" x-model="pacotesExamesModalBusca" placeholder="Buscar pacote pelo nome">
+                                    <input type="text" class="form-control" x-model="pacotesExamesModalBusca"
+                                        placeholder="Buscar pacote pelo nome">
                                 </div>
                                 <template x-if="pacotesExamesFiltrados().length <= 0">
                                     <p class="text-muted">Nenhum pacote cadastrado.</p>
                                 </template>
                                 <template x-for="pacote in pacotesExamesFiltrados()" :key="pacote.id">
-                                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee;">
-                                        <input type="checkbox" :checked="pacotesExamesSelecionados.includes(pacote.id)" @change="toggleSelecaoPacoteExame(pacote.id)">
-                                        <span style="flex: 1;" x-text="pacote.nome + ' (' + (pacote.itens ? pacote.itens.length : 0) + ')'"></span>
-                                        <a href="javascript:void(0);" title="Editar" @click="abrirModalEditarPacoteExame(pacote)"><i class="fa fa-pencil"></i></a>
-                                        <a href="javascript:void(0);" title="Excluir" @click="excluirPacoteExame(pacote.id)"><i class="fa fa-trash text-danger"></i></a>
+                                    <div
+                                        style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee;">
+                                        <input type="checkbox" class="switchery prontuario-checkbox"
+                                            :checked="pacotesExamesSelecionados.includes(pacote.id)"
+                                            @change="toggleSelecaoPacoteExame(pacote.id)">
+                                        <span style="flex: 1;"
+                                            x-text="pacote.nome + ' (' + (pacote.itens ? pacote.itens.length : 0) + ')'"></span>
+                                        <a href="javascript:void(0);" title="Editar"
+                                            @click="abrirModalEditarPacoteExame(pacote)"><i class="fa fa-pencil"></i></a>
+                                        <a href="javascript:void(0);" title="Excluir"
+                                            @click="excluirPacoteExame(pacote.id)"><i
+                                                class="fa fa-trash text-danger"></i></a>
                                     </div>
                                 </template>
                             </div>
                             <div class="modal-footer" style=" ">
-                                <button type="button" class="btn btn-default" @click="abrirModalCriarPacoteExame()"><i class="fa fa-plus"></i> Criar pacote</button>
-                                <button type="button" class="btn btn-success" @click="usarPacotesNaConsulta()"><i class="fa fa-check"></i> Usar na consulta</button>
+                                <button type="button" class="btn btn-default" @click="abrirModalCriarPacoteExame()"><i
+                                        class="fa fa-plus"></i> Criar pacote</button>
+                                <button type="button" class="btn btn-success" @click="usarPacotesNaConsulta()"><i
+                                        class="fa fa-check"></i> Usar na consulta</button>
                             </div>
                         </div>
                     </template>
@@ -1133,30 +1469,39 @@
                     <template x-if="pacotesExamesModalView === 'editor'">
                         <div>
                             <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                        aria-hidden="true">×</span></button>
                                 <h4 class="modal-title">Pacote de exames</h4>
                             </div>
                             <div class="modal-body">
                                 <div class="form-group">
                                     <label class="control-label">Nome do pacote</label>
-                                    <input type="text" class="form-control" maxlength="70" x-model="modalPacoteExameNome">
-                                    <small class="text-muted" x-text="(modalPacoteExameNome ? modalPacoteExameNome.length : 0) + '/70 caracteres'"></small>
+                                    <input type="text" class="form-control" maxlength="70"
+                                        x-model="modalPacoteExameNome">
+                                    <small class="text-muted"
+                                        x-text="(modalPacoteExameNome ? modalPacoteExameNome.length : 0) + '/70 caracteres'"></small>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label">Observação</label>
-                                    <textarea class="form-control" rows="2" maxlength="16000" x-model="modalPacoteExameObservacao" placeholder="Observação do pacote (opcional)"></textarea>
-                                    <small class="text-muted" x-text="(modalPacoteExameObservacao ? modalPacoteExameObservacao.length : 0) + '/16.000 caracteres'"></small>
+                                    <textarea class="form-control" rows="2" maxlength="16000" x-model="modalPacoteExameObservacao"
+                                        placeholder="Observação do pacote (opcional)"></textarea>
+                                    <small class="text-muted"
+                                        x-text="(modalPacoteExameObservacao ? modalPacoteExameObservacao.length : 0) + '/16.000 caracteres'"></small>
                                 </div>
                                 <div class="form-group" style="position: relative;">
                                     <label class="control-label">Exames</label>
                                     <div class="input-group">
                                         <input type="text" class="form-control" autocomplete="off"
-                                            x-model="modalPacoteExameExameBusca" @focus="modalPacoteExameExameAberto = true"
+                                            x-model="modalPacoteExameExameBusca"
+                                            @focus="modalPacoteExameExameAberto = true"
                                             @input="modalPacoteExameExameAberto = true"
-                                            @click.outside="modalPacoteExameExameAberto = false" placeholder="Adicionar exame">
-                                        <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
+                                            @click.outside="modalPacoteExameExameAberto = false"
+                                            placeholder="Adicionar exame">
+                                        <span class="input-group-addon"><i class="fa fa-search"
+                                                style="margin-right: 0px;"></i></span>
                                     </div>
-                                    <ul class="prontuario-antecedente-dropdown" x-show="modalPacoteExameExameAberto" style="display: none;">
+                                    <ul class="prontuario-antecedente-dropdown" x-show="modalPacoteExameExameAberto"
+                                        style="display: none;">
                                         <template x-for="item in modalPacoteExameExameFiltrados()" :key="item.id">
                                             <li @click="adicionarExameAoPacote(item)" x-text="item.nm_exame"></li>
                                         </template>
@@ -1188,10 +1533,12 @@
                                                     </select>
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control" x-model="item.comentario" placeholder="Comentário">
+                                                    <input type="text" class="form-control" x-model="item.comentario"
+                                                        placeholder="Comentário">
                                                 </td>
                                                 <td>
-                                                    <a href="javascript:void(0);" title="Remover" @click="removerExameDoPacote(index)">
+                                                    <a href="javascript:void(0);" title="Remover"
+                                                        @click="removerExameDoPacote(index)">
                                                         <i class="fa fa-trash text-danger"></i>
                                                     </a>
                                                 </td>
@@ -1201,9 +1548,11 @@
                                 </table>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-default" @click="fecharModalPacoteExame()">Voltar</button>
+                                <button type="button" class="btn btn-default"
+                                    @click="fecharModalPacoteExame()">Voltar</button>
                                 <button type="button" class="btn btn-success" @click="salvarPacoteExame()">
-                                    <i class="fa fa-check"></i> <span x-text="modalPacoteExameModo === 'editar' ? 'Atualizar pacote' : 'Salvar pacote'"></span>
+                                    <i class="fa fa-check"></i> <span
+                                        x-text="modalPacoteExameModo === 'editar' ? 'Atualizar pacote' : 'Salvar pacote'"></span>
                                 </button>
                             </div>
                         </div>
@@ -1213,27 +1562,34 @@
         </div>
 
         {{-- ***Solicitação de tratamento*** Modal Criar/Editar modelo (Outras informações) --}}
-        <div class="modal fade modal-template-tratamento" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        <div class="modal fade modal-template-tratamento" tabindex="-1" role="dialog" aria-hidden="true"
+            style="display: none;">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header" style="padding-bottom: 10px; padding-top: 10px;">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-                        <h4 class="modal-title" x-text="modalTemplateTratamentoModo === 'editar' ? 'Editar modelo' : 'Criar modelo'"></h4>
-                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na biblioteca e já é aplicado ao tratamento.</p>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title"
+                            x-text="modalTemplateTratamentoModo === 'editar' ? 'Editar modelo' : 'Criar modelo'"></h4>
+                        <p class="text-muted" style="margin-bottom: 0; font-style: italic;">O modelo fica salvo na
+                            biblioteca e já é aplicado ao tratamento.</p>
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
                             <label class="control-label">Nome do modelo</label>
-                            <input type="text" class="form-control" maxlength="150" x-model="modalTemplateTratamentoNome">
+                            <input type="text" class="form-control" maxlength="150"
+                                x-model="modalTemplateTratamentoNome">
                         </div>
                         <div class="form-group">
                             <label class="control-label">Conteúdo</label>
-                            <textarea class="form-control" rows="4" x-model="modalTemplateTratamentoConteudo" placeholder="Digite o conteúdo..."></textarea>
+                            <textarea class="form-control" rows="4" x-model="modalTemplateTratamentoConteudo"
+                                placeholder="Digite o conteúdo..."></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-success" @click="salvarModalTemplateTratamento()"><i class="fa fa-check"></i> Salvar modelo</button>
+                        <button type="button" class="btn btn-success" @click="salvarModalTemplateTratamento()"><i
+                                class="fa fa-check"></i> Salvar modelo</button>
                     </div>
                 </div>
             </div>
@@ -1306,19 +1662,108 @@
         })();
 
         (function() {
-            var titulos = document.querySelectorAll('.prontuario-nav-group-title');
-            titulos.forEach(function(titulo) {
-                titulo.addEventListener('click', function() {
-                    titulo.closest('.prontuario-nav-group').classList.toggle('collapsed');
-                });
-            });
+            // Os grupos do menu são criados pelo Alpine (x-for em menu_prontuario) depois que este script roda,
+            // por isso o clique é tratado por delegação no documento, e não ligado direto em cada título.
+            // Olho do grupo: esconde/mostra no conteúdo o título da seção e todos os blocos do grupo
+            // (os blocos são os data-target dos itens do grupo no menu).
+            // Bloco do conteúdo ligado a um item do menu (o data-target pode apontar para um elemento dentro do bloco)
+            function blocoDoItem(li) {
+                var alvo = li.getAttribute('data-target');
+                var el = alvo && alvo.length > 1 ? document.querySelector(alvo) : null;
+                return el ? (el.closest('.prontuario-scroll-target') || el) : null;
+            }
 
-            var visibilidades = document.querySelectorAll('.prontuario-nav-group-visibility');
-            visibilidades.forEach(function(icone) {
-                icone.addEventListener('click', function(event) {
-                    event.stopPropagation();
-                    alert('Teste');
+            function definirBlocoVisivel(li, visivel) {
+                var bloco = blocoDoItem(li);
+                if (!bloco) return;
+                bloco.style.display = visivel ? '' : 'none';
+                li.classList.toggle('oculto', !visivel);
+                // Item escondido troca o ícone de "feito" (fa-check) por "adicionar" (fa-plus), em cinza
+                var icone = li.querySelector('i');
+                if (icone && li.classList.contains('done')) {
+                    icone.classList.toggle('fa-check', visivel);
+                    icone.classList.toggle('fa-plus', !visivel);
+                }
+            }
+
+            // Grupo fica "oculto" (olho aberto = mostrar) só quando todos os seus blocos estão escondidos.
+            // O título da seção (ex.: "Anamnese oftalmológica"), que fica logo antes do primeiro bloco do grupo,
+            // aparece sempre que algum bloco do grupo estiver visível.
+            function atualizarGrupo(grupo) {
+                var itens = grupo.querySelectorAll('li[data-target]');
+                var ocultos = grupo.querySelectorAll('li[data-target].oculto');
+                var oculto = itens.length > 0 && ocultos.length === itens.length;
+                itens.forEach(function(li) {
+                    var bloco = blocoDoItem(li);
+                    var titulo = bloco ? bloco.previousElementSibling : null;
+                    if (titulo && titulo.classList.contains('prontuario-section-title')) {
+                        titulo.style.display = oculto ? 'none' : '';
+                    }
                 });
+                grupo.classList.toggle('oculto', oculto);
+                var icone = grupo.querySelector('.prontuario-nav-group-visibility');
+                if (icone) {
+                    icone.classList.toggle('fa-eye-slash', !oculto);
+                    icone.classList.toggle('fa-eye', oculto);
+                    icone.setAttribute('title', oculto ? 'Mostrar grupo' : 'Esconder grupo');
+                }
+            }
+
+            function alternarVisibilidadeGrupo(icone) {
+                var grupo = icone.closest('.prontuario-nav-group');
+                var mostrar = grupo.classList.contains('oculto');
+                grupo.querySelectorAll('li[data-target]').forEach(function(li) {
+                    definirBlocoVisivel(li, mostrar);
+                });
+                atualizarGrupo(grupo);
+            }
+
+            // Usado pelo clique nos itens do menu: se o bloco estiver escondido, volta a mostrá-lo antes de rolar até ele
+            window.prontuarioMostrarBlocoDoItem = function(li) {
+                if (!li.classList.contains('oculto')) return;
+                definirBlocoVisivel(li, true);
+                var grupo = li.closest('.prontuario-nav-group');
+                if (grupo) atualizarGrupo(grupo);
+            };
+
+            // Chamado ao carregar e ao trocar o perfil (aplicarPerfilSelecionado), com { data-target: visível? }:
+            // mostra os blocos do perfil e os preenchidos, esconde os demais e atualiza os grupos
+            window.prontuarioAplicarPerfilMenu = function(visiveis) {
+                document.querySelectorAll('.prontuario-nav li[data-target]').forEach(function(li) {
+                    definirBlocoVisivel(li, visiveis[li.getAttribute('data-target')] !== false);
+                });
+                document.querySelectorAll('.prontuario-nav .prontuario-nav-group').forEach(atualizarGrupo);
+            };
+
+            // Usado pelo "Excluir" do formulário (excluirFormulario): fecha o bloco como se fosse escondido pelo menu
+            window.prontuarioEsconderBloco = function(blocoId) {
+                var alvo = document.getElementById(blocoId);
+                if (!alvo) return;
+                var bloco = alvo.closest('.prontuario-scroll-target') || alvo;
+                // Item do menu ligado a este bloco (o data-target pode apontar para um elemento dentro do bloco)
+                var li = Array.prototype.find.call(document.querySelectorAll('.prontuario-nav li[data-target]'), function(item) {
+                    return blocoDoItem(item) === bloco;
+                });
+                if (li) {
+                    definirBlocoVisivel(li, false);
+                    var grupo = li.closest('.prontuario-nav-group');
+                    if (grupo) atualizarGrupo(grupo);
+                    return;
+                }
+                // Bloco sem item no menu: só esconde
+                bloco.style.display = 'none';
+            };
+
+            document.addEventListener('click', function(event) {
+                var icone = event.target.closest('.prontuario-nav-group-visibility');
+                if (icone) {
+                    alternarVisibilidadeGrupo(icone);
+                    return;
+                }
+                var titulo = event.target.closest('.prontuario-nav-group-title');
+                if (titulo) {
+                    titulo.closest('.prontuario-nav-group').classList.toggle('collapsed');
+                }
             });
         })();
 
@@ -1390,6 +1835,7 @@
                 nav.addEventListener('click', function(ev) {
                     var item = ev.target.closest('li[data-target]');
                     if (!item || !nav.contains(item)) return;
+                    if (window.prontuarioMostrarBlocoDoItem) window.prontuarioMostrarBlocoDoItem(item);
                     var alvo = document.querySelector(item.getAttribute('data-target'));
                     if (!alvo) return;
                     ultimoCliqueEm = Date.now();
@@ -1454,11 +1900,12 @@
                         ['view', ['fullscreen']]
                     ],
                     onChange: function(conteudo) {
-                        $editor.next('.note-editor').find('.note-editable').children().each(function() {
-                            if (!this.style.lineHeight) {
-                                this.style.lineHeight = '1.2';
-                            }
-                        });
+                        $editor.next('.note-editor').find('.note-editable').children().each(
+                            function() {
+                                if (!this.style.lineHeight) {
+                                    this.style.lineHeight = '1.2';
+                                }
+                            });
 
                         var root = document.querySelector('[x-data^="appProntuario"]');
 
@@ -1481,11 +1928,13 @@
                     },
                     onpaste: function(e) {
                         e.preventDefault();
-                        var clipboardData = e.originalEvent.clipboardData || window.clipboardData;
+                        var clipboardData = e.originalEvent.clipboardData || window
+                            .clipboardData;
                         var html = clipboardData ? clipboardData.getData('text/html') : '';
 
                         if (!html) {
-                            var texto = clipboardData ? clipboardData.getData('text/plain') : '';
+                            var texto = clipboardData ? clipboardData.getData('text/plain') :
+                            '';
                             document.execCommand('insertText', false, texto);
                             return;
                         }
@@ -1512,5 +1961,7 @@
             });
         });
     </script>
-    <script src="{{ asset('/js/rpclinica/prontuario-eletronico_blocos.js') }}?v={{ file_exists(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) ? filemtime(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) : time() }}"></script>
+    <script
+        src="{{ asset('/js/rpclinica/prontuario-eletronico_blocos.js') }}?v={{ file_exists(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) ? filemtime(public_path('js/rpclinica/prontuario-eletronico_blocos.js')) : time() }}">
+    </script>
 @endsection

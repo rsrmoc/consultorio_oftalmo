@@ -19,4 +19,11 @@ class ProntuarioMenuItens extends Model
         'created_at',
         'updated_at'
     ];
+
+
+    public function itens_perfil() {
+        return $this->hasOne(ProntuarioPerfilItens::class, 'id_menu_item', 'id');
+    }
+
+
 }

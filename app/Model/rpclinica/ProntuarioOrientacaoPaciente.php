@@ -25,4 +25,9 @@ class ProntuarioOrientacaoPaciente extends Model
     protected $casts = [
         "pagina" => "integer",
     ];
+
+    public function agendamento()
+    {
+        return $this->belongsTo('App\Model\rpclinica\Agendamento', 'cd_agendamento', 'cd_agendamento');
+    }
 }

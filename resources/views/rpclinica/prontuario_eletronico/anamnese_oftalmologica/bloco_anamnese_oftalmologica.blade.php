@@ -1,5 +1,32 @@
 <h3 class="prontuario-section-title" style=" padding-left: 25px;">Anamnese oftalmológica</h3>
 
+{{-- Triagem Enfermagem --}}
+<div id="bloco-triagem-enfermagem" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Triagem Enfermagem</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" x-on:click="modalHistorico('bloco-triagem-enfermagem')" data-toggle="tooltip" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-triagem-enfermagem')" data-toggle="tooltip" title="Imprimir">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-triagem-enfermagem')">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-group">
+             
+        </div>
+    </div>
+</div>
+
 {{-- História da doença atual --}}
 <div id="bloco-historia-doenca-atual" class="panel panel-white prontuario-scroll-target">
     <div class="panel-heading">
@@ -10,10 +37,10 @@
                     <a href="javascript:void(0);" x-on:click="modalHistorico('bloco-historia-doenca-atual')" data-toggle="tooltip" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Imprimir">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-historia-doenca-atual')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -37,10 +64,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-anamnese')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-anamnese')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -65,10 +92,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-antecedentes-oftalmologicos')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-antecedentes-oftalmologicos')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -166,10 +193,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-cirurgias-oftalmologicas-anteriores')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-cirurgias-oftalmologicas-anteriores')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -273,10 +300,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-habitos-de-vida')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-habitos-de-vida')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -354,10 +381,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-outros-medicamentos-em-uso')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-outros-medicamentos-em-uso')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -436,10 +463,10 @@
                     <a href="javascript:void(0);" data-toggle="tooltip" x-on:click="modalHistorico('bloco-alergias')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-alergias')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>

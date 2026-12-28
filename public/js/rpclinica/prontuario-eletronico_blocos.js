@@ -38948,13 +38948,104 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var chart_js_auto__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! chart.js/auto */ "./node_modules/chart.js/auto/auto.js");
+function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return exports; }; var exports = {}, Op = Object.prototype, hasOwn = Op.hasOwnProperty, $Symbol = "function" == typeof Symbol ? Symbol : {}, iteratorSymbol = $Symbol.iterator || "@@iterator", asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator", toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag"; function define(obj, key, value) { return Object.defineProperty(obj, key, { value: value, enumerable: !0, configurable: !0, writable: !0 }), obj[key]; } try { define({}, ""); } catch (err) { define = function define(obj, key, value) { return obj[key] = value; }; } function wrap(innerFn, outerFn, self, tryLocsList) { var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator, generator = Object.create(protoGenerator.prototype), context = new Context(tryLocsList || []); return generator._invoke = function (innerFn, self, context) { var state = "suspendedStart"; return function (method, arg) { if ("executing" === state) throw new Error("Generator is already running"); if ("completed" === state) { if ("throw" === method) throw arg; return doneResult(); } for (context.method = method, context.arg = arg;;) { var delegate = context.delegate; if (delegate) { var delegateResult = maybeInvokeDelegate(delegate, context); if (delegateResult) { if (delegateResult === ContinueSentinel) continue; return delegateResult; } } if ("next" === context.method) context.sent = context._sent = context.arg;else if ("throw" === context.method) { if ("suspendedStart" === state) throw state = "completed", context.arg; context.dispatchException(context.arg); } else "return" === context.method && context.abrupt("return", context.arg); state = "executing"; var record = tryCatch(innerFn, self, context); if ("normal" === record.type) { if (state = context.done ? "completed" : "suspendedYield", record.arg === ContinueSentinel) continue; return { value: record.arg, done: context.done }; } "throw" === record.type && (state = "completed", context.method = "throw", context.arg = record.arg); } }; }(innerFn, self, context), generator; } function tryCatch(fn, obj, arg) { try { return { type: "normal", arg: fn.call(obj, arg) }; } catch (err) { return { type: "throw", arg: err }; } } exports.wrap = wrap; var ContinueSentinel = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var IteratorPrototype = {}; define(IteratorPrototype, iteratorSymbol, function () { return this; }); var getProto = Object.getPrototypeOf, NativeIteratorPrototype = getProto && getProto(getProto(values([]))); NativeIteratorPrototype && NativeIteratorPrototype !== Op && hasOwn.call(NativeIteratorPrototype, iteratorSymbol) && (IteratorPrototype = NativeIteratorPrototype); var Gp = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(IteratorPrototype); function defineIteratorMethods(prototype) { ["next", "throw", "return"].forEach(function (method) { define(prototype, method, function (arg) { return this._invoke(method, arg); }); }); } function AsyncIterator(generator, PromiseImpl) { function invoke(method, arg, resolve, reject) { var record = tryCatch(generator[method], generator, arg); if ("throw" !== record.type) { var result = record.arg, value = result.value; return value && "object" == _typeof(value) && hasOwn.call(value, "__await") ? PromiseImpl.resolve(value.__await).then(function (value) { invoke("next", value, resolve, reject); }, function (err) { invoke("throw", err, resolve, reject); }) : PromiseImpl.resolve(value).then(function (unwrapped) { result.value = unwrapped, resolve(result); }, function (error) { return invoke("throw", error, resolve, reject); }); } reject(record.arg); } var previousPromise; this._invoke = function (method, arg) { function callInvokeWithMethodAndArg() { return new PromiseImpl(function (resolve, reject) { invoke(method, arg, resolve, reject); }); } return previousPromise = previousPromise ? previousPromise.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); }; } function maybeInvokeDelegate(delegate, context) { var method = delegate.iterator[context.method]; if (undefined === method) { if (context.delegate = null, "throw" === context.method) { if (delegate.iterator["return"] && (context.method = "return", context.arg = undefined, maybeInvokeDelegate(delegate, context), "throw" === context.method)) return ContinueSentinel; context.method = "throw", context.arg = new TypeError("The iterator does not provide a 'throw' method"); } return ContinueSentinel; } var record = tryCatch(method, delegate.iterator, context.arg); if ("throw" === record.type) return context.method = "throw", context.arg = record.arg, context.delegate = null, ContinueSentinel; var info = record.arg; return info ? info.done ? (context[delegate.resultName] = info.value, context.next = delegate.nextLoc, "return" !== context.method && (context.method = "next", context.arg = undefined), context.delegate = null, ContinueSentinel) : info : (context.method = "throw", context.arg = new TypeError("iterator result is not an object"), context.delegate = null, ContinueSentinel); } function pushTryEntry(locs) { var entry = { tryLoc: locs[0] }; 1 in locs && (entry.catchLoc = locs[1]), 2 in locs && (entry.finallyLoc = locs[2], entry.afterLoc = locs[3]), this.tryEntries.push(entry); } function resetTryEntry(entry) { var record = entry.completion || {}; record.type = "normal", delete record.arg, entry.completion = record; } function Context(tryLocsList) { this.tryEntries = [{ tryLoc: "root" }], tryLocsList.forEach(pushTryEntry, this), this.reset(!0); } function values(iterable) { if (iterable) { var iteratorMethod = iterable[iteratorSymbol]; if (iteratorMethod) return iteratorMethod.call(iterable); if ("function" == typeof iterable.next) return iterable; if (!isNaN(iterable.length)) { var i = -1, next = function next() { for (; ++i < iterable.length;) { if (hasOwn.call(iterable, i)) return next.value = iterable[i], next.done = !1, next; } return next.value = undefined, next.done = !0, next; }; return next.next = next; } } return { next: doneResult }; } function doneResult() { return { value: undefined, done: !0 }; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, define(Gp, "constructor", GeneratorFunctionPrototype), define(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, toStringTagSymbol, "GeneratorFunction"), exports.isGeneratorFunction = function (genFun) { var ctor = "function" == typeof genFun && genFun.constructor; return !!ctor && (ctor === GeneratorFunction || "GeneratorFunction" === (ctor.displayName || ctor.name)); }, exports.mark = function (genFun) { return Object.setPrototypeOf ? Object.setPrototypeOf(genFun, GeneratorFunctionPrototype) : (genFun.__proto__ = GeneratorFunctionPrototype, define(genFun, toStringTagSymbol, "GeneratorFunction")), genFun.prototype = Object.create(Gp), genFun; }, exports.awrap = function (arg) { return { __await: arg }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, asyncIteratorSymbol, function () { return this; }), exports.AsyncIterator = AsyncIterator, exports.async = function (innerFn, outerFn, self, tryLocsList, PromiseImpl) { void 0 === PromiseImpl && (PromiseImpl = Promise); var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList), PromiseImpl); return exports.isGeneratorFunction(outerFn) ? iter : iter.next().then(function (result) { return result.done ? result.value : iter.next(); }); }, defineIteratorMethods(Gp), define(Gp, toStringTagSymbol, "Generator"), define(Gp, iteratorSymbol, function () { return this; }), define(Gp, "toString", function () { return "[object Generator]"; }), exports.keys = function (object) { var keys = []; for (var key in object) { keys.push(key); } return keys.reverse(), function next() { for (; keys.length;) { var key = keys.pop(); if (key in object) return next.value = key, next.done = !1, next; } return next.done = !0, next; }; }, exports.values = values, Context.prototype = { constructor: Context, reset: function reset(skipTempReset) { if (this.prev = 0, this.next = 0, this.sent = this._sent = undefined, this.done = !1, this.delegate = null, this.method = "next", this.arg = undefined, this.tryEntries.forEach(resetTryEntry), !skipTempReset) for (var name in this) { "t" === name.charAt(0) && hasOwn.call(this, name) && !isNaN(+name.slice(1)) && (this[name] = undefined); } }, stop: function stop() { this.done = !0; var rootRecord = this.tryEntries[0].completion; if ("throw" === rootRecord.type) throw rootRecord.arg; return this.rval; }, dispatchException: function dispatchException(exception) { if (this.done) throw exception; var context = this; function handle(loc, caught) { return record.type = "throw", record.arg = exception, context.next = loc, caught && (context.method = "next", context.arg = undefined), !!caught; } for (var i = this.tryEntries.length - 1; i >= 0; --i) { var entry = this.tryEntries[i], record = entry.completion; if ("root" === entry.tryLoc) return handle("end"); if (entry.tryLoc <= this.prev) { var hasCatch = hasOwn.call(entry, "catchLoc"), hasFinally = hasOwn.call(entry, "finallyLoc"); if (hasCatch && hasFinally) { if (this.prev < entry.catchLoc) return handle(entry.catchLoc, !0); if (this.prev < entry.finallyLoc) return handle(entry.finallyLoc); } else if (hasCatch) { if (this.prev < entry.catchLoc) return handle(entry.catchLoc, !0); } else { if (!hasFinally) throw new Error("try statement without catch or finally"); if (this.prev < entry.finallyLoc) return handle(entry.finallyLoc); } } } }, abrupt: function abrupt(type, arg) { for (var i = this.tryEntries.length - 1; i >= 0; --i) { var entry = this.tryEntries[i]; if (entry.tryLoc <= this.prev && hasOwn.call(entry, "finallyLoc") && this.prev < entry.finallyLoc) { var finallyEntry = entry; break; } } finallyEntry && ("break" === type || "continue" === type) && finallyEntry.tryLoc <= arg && arg <= finallyEntry.finallyLoc && (finallyEntry = null); var record = finallyEntry ? finallyEntry.completion : {}; return record.type = type, record.arg = arg, finallyEntry ? (this.method = "next", this.next = finallyEntry.finallyLoc, ContinueSentinel) : this.complete(record); }, complete: function complete(record, afterLoc) { if ("throw" === record.type) throw record.arg; return "break" === record.type || "continue" === record.type ? this.next = record.arg : "return" === record.type ? (this.rval = this.arg = record.arg, this.method = "return", this.next = "end") : "normal" === record.type && afterLoc && (this.next = afterLoc), ContinueSentinel; }, finish: function finish(finallyLoc) { for (var i = this.tryEntries.length - 1; i >= 0; --i) { var entry = this.tryEntries[i]; if (entry.finallyLoc === finallyLoc) return this.complete(entry.completion, entry.afterLoc), resetTryEntry(entry), ContinueSentinel; } }, "catch": function _catch(tryLoc) { for (var i = this.tryEntries.length - 1; i >= 0; --i) { var entry = this.tryEntries[i]; if (entry.tryLoc === tryLoc) { var record = entry.completion; if ("throw" === record.type) { var thrown = record.arg; resetTryEntry(entry); } return thrown; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(iterable, resultName, nextLoc) { return this.delegate = { iterator: values(iterable), resultName: resultName, nextLoc: nextLoc }, "next" === this.method && (this.arg = undefined), ContinueSentinel; } }, exports; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
 
+ // "Excluir" do formulário (excluirFormulario): variáveis da tela que cada bloco usa, para voltarem ao valor inicial.
+// "prontuario.x" são listas: esvaziadas, ou, nas do paciente (LISTAS_DO_PACIENTE), sem os itens deste atendimento.
+// Editores de texto (summernote) do bloco são limpos à parte.
+
+var ESTADO_DOS_BLOCOS = {
+  'bloco-antecedentes-oftalmologicos': ['prontuario.antecedentes'],
+  'bloco-cirurgias-oftalmologicas-anteriores': ['prontuario.cirurgias'],
+  'bloco-habitos-de-vida': ['prontuario.habitos'],
+  'bloco-outros-medicamentos-em-uso': ['prontuario.outrosMedicamentos'],
+  'bloco-alergias': ['prontuario.alergias'],
+  'bloco-avsc': ['avsc'],
+  'bloco-avcc': ['avcc'],
+  'bloco-tonometria': ['tonometria'],
+  'bloco-refracao-dinamica': ['refracao'],
+  'bloco-refracao-estatica': ['refracaoEstatica'],
+  'bloco-refracao-dinamica-sugestiva': ['refracaoSugestiva'],
+  'bloco-refracao-estatica-sugestiva': ['refracaoEstaticaSugestiva'],
+  'bloco-biomicroscopia': ['biomicroscopia'],
+  'bloco-pressao-intraocular': ['pressaoIntraocular'],
+  'bloco-curva-tensional': ['curvaTensional'],
+  'bloco-gonioscopia': ['gonioscopia'],
+  'bloco-esquiascopia': ['esquiascopia'],
+  'bloco-mapeamento-retina': ['mapeamentoRetina'],
+  'bloco-motilidade-ocular-extrinseca': ['motilidadeOcularExtrinseca'],
+  'bloco-cover-test': ['coverTest'],
+  'bloco-reflexos': ['reflexos'],
+  'bloco-informacoes-adicionais': ['informacoesAdicionais'],
+  'bloco-campo-confrontacao': ['campoConfrontacao'],
+  'bloco-teste-sensibilidade-mimica-facial': ['testeSensibilidadeMimicaFacial'],
+  'bloco-biometria': ['biometria'],
+  'bloco-retinografia': ['retinografia'],
+  'bloco-paquimetria': ['paquimetria'],
+  'bloco-campo-visual': ['campoVisual'],
+  'bloco-oct-macula': ['octMacula'],
+  'bloco-oct-nervo-optico': ['octNervoOptico'],
+  'bloco-oct-segmento-anterior': ['octSegmentoAnterior'],
+  'bloco-oct-a': ['octA'],
+  'bloco-topografia': ['topografia'],
+  'bloco-tomografia-corneana_pentacam': ['tomografiaCorneanaPentacam'],
+  'bloco-tomografia-corneana_galilei': ['tomografiaCorneanaGalilei'],
+  'bloco-microscopia-especular-corneana': ['microscopiaEspecularCorneana'],
+  'form-microscopia-especular-corneana': ['microscopiaEspecularCorneana'],
+  'bloco-indocianinografia-icg': ['indocianinografiaIcg'],
+  'bloco-angiofluoresceinografia-afg': ['angiofluoresceinografiaAfg'],
+  'bloco-usg-ocular': ['usgOcular'],
+  'bloco-eletrorretinograma-erg-campo-total': ['eletrorretinogramaErgCampoTotal'],
+  'bloco-eletrorretinograma-erg-multifocal': ['eletrorretinogramaErgMultifocal'],
+  'bloco-potencial-visual-evocado-pve': ['potencialVisualEvocadoPve'],
+  'bloco-pve-de-varredura': ['pveVarredura'],
+  'bloco-potencial-acuidade-macular': ['potencialAcuidadeMacular'],
+  'bloco-ceratometria': ['ceratometria'],
+  'bloco-dados-cirurgia': ['prontuario.dadosCirurgia'],
+  'bloco-anestesia': ['prontuario.dadosAnestesia'],
+  'bloco-produtos-utilizados': ['prontuario.produtosUtilizados'],
+  'bloco-patologia-tratada': ['prontuario.patologiaTratada'],
+  'bloco-anotacao-cirurgica': ['prontuario.anotacaoCirurgica'],
+  'bloco-intercorrencias': ['prontuario.intercorrencias'],
+  'bloco-hipotese-diagnostica': ['prontuario.diagnosticos'],
+  'bloco-cid': ['prontuario.cids'],
+  'bloco-solicitacao-exames': ['prontuario.solicitacaoExames', 'solicitacaoExamesObservacao'],
+  'bloco-solicitacao-tratamento': ['prontuario.tratamentos'],
+  'bloco-solicitacao-cirurgia': ['prontuario.solicitacaoCirurgia'],
+  'bloco-apa': ['prontuario.apa'],
+  'bloco-encaminhamento': ['prontuario.encaminhamento'],
+  'bloco-prescricao-medicamentosa': ['prontuario.prescricoes'],
+  'bloco-receita-oculos': ['oculos'],
+  'bloco-lentes-contato': ['lentesContato', 'lenteGelatinosa', 'lenteRigida'],
+  'bloco-orientacao-paciente': ['prontuario.orientacoesPaciente'],
+  'bloco-retorno': ['retornoData'],
+  'bloco-atestados-declaracoes': ['atestados', 'atestadoCidBusca'],
+  'bloco-laudos': ['prontuario.laudos'],
+  'bloco-complemento-glaucoma': ['complementoGlaucoma']
+}; // Listas que a tela mostra por paciente (todas as consultas): a exclusão só tira os itens deste atendimento
+
+var LISTAS_DO_PACIENTE = ['antecedentes', 'cirurgias', 'habitos', 'outrosMedicamentos', 'alergias'];
 Alpine.data('appProntuario', function (agendamento) {
   return {
     loading: 'neutro',
     menu_prontuario: [],
+    // Modal "Impressão de documentos": [{ tipo, titulo, selecionado }]
+    documentosImpressao: [],
+    carregandoDocumentosImpressao: false,
     dadosAgendamento: agendamento,
     Agendamento: agendamento.cd_agendamento,
     Paciente: agendamento.cd_paciente,
@@ -38967,6 +39058,7 @@ Alpine.data('appProntuario', function (agendamento) {
       produtosOlho: [],
       templatesAnotacaoCirurgica: [],
       modelosOrientacaoPaciente: [],
+      modelosLaudo: [],
       alergias: [],
       aparelhoOlho: [],
       aparelhoCeratometria: [],
@@ -38975,8 +39067,10 @@ Alpine.data('appProntuario', function (agendamento) {
       farmacos: [],
       procedimentosOlho: [],
       templatesTratamento: [],
-      especialistas: []
+      especialistas: [],
+      perfilPersonalizado: []
     },
+    perfilSelecionado: '',
     antecedenteBusca: '',
     antecedenteAberto: false,
     antecedenteId: null,
@@ -39113,6 +39207,7 @@ Alpine.data('appProntuario', function (agendamento) {
       patologiaTratada: [],
       anotacaoCirurgica: [],
       orientacoesPaciente: [],
+      laudos: [],
       intercorrencias: [],
       diagnosticos: [],
       cids: [],
@@ -39146,8 +39241,17 @@ Alpine.data('appProntuario', function (agendamento) {
       olho_direito: '',
       olho_esquerdo: ''
     },
+    // Cópia das variáveis dos blocos antes de carregar os dados: o "Excluir" do formulário volta a elas
+    estadoInicialBlocos: {},
     init: function init() {
+      var _this = this;
+
       this.carregandoPagina = true;
+      new Set(Object.values(ESTADO_DOS_BLOCOS).flat().filter(function (chave) {
+        return !chave.startsWith('prontuario.');
+      })).forEach(function (chave) {
+        _this.estadoInicialBlocos[chave] = JSON.parse(JSON.stringify(_this[chave]));
+      });
       this.carregar();
     },
     selecionarAcuidade: function selecionarAcuidade(bloco, campo, valor) {
@@ -39157,19 +39261,19 @@ Alpine.data('appProntuario', function (agendamento) {
       if (bloco === 'avcc') this.salvarAvcc();
     },
     salvarAvsc: function salvarAvsc() {
-      var _this = this;
+      var _this2 = this;
 
       clearTimeout(this._avscSaveTimer);
       this._avscSaveTimer = setTimeout(function () {
-        _this.saveText('bloco-avsc', JSON.stringify(_this.avsc));
+        _this2.saveText('bloco-avsc', JSON.stringify(_this2.avsc));
       }, 1000);
     },
     salvarAvcc: function salvarAvcc() {
-      var _this2 = this;
+      var _this3 = this;
 
       clearTimeout(this._avccSaveTimer);
       this._avccSaveTimer = setTimeout(function () {
-        _this2.saveText('bloco-avcc', JSON.stringify(_this2.avcc));
+        _this3.saveText('bloco-avcc', JSON.stringify(_this3.avcc));
       }, 1000);
     },
     formatarHora: function formatarHora(valor) {
@@ -39200,11 +39304,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarTonometria: function salvarTonometria() {
-      var _this3 = this;
+      var _this4 = this;
 
       clearTimeout(this._tonometriaSaveTimer);
       this._tonometriaSaveTimer = setTimeout(function () {
-        _this3.saveText('bloco-tonometria', JSON.stringify(_this3.tonometria));
+        _this4.saveText('bloco-tonometria', JSON.stringify(_this4.tonometria));
       }, 1000);
     },
     pressaoIntraocular: {
@@ -39239,7 +39343,7 @@ Alpine.data('appProntuario', function (agendamento) {
       }]
     },
     adicionarMedicaoCurvaTensional: function adicionarMedicaoCurvaTensional() {
-      var _this4 = this;
+      var _this5 = this;
 
       this.curvaTensional.medicoes.push({
         horario: '',
@@ -39247,24 +39351,24 @@ Alpine.data('appProntuario', function (agendamento) {
         oe: ''
       });
       this.$nextTick(function () {
-        return _this4.renderCurvaTensionalChart();
+        return _this5.renderCurvaTensionalChart();
       });
     },
     removerMedicaoCurvaTensional: function removerMedicaoCurvaTensional(idx) {
-      var _this5 = this;
+      var _this6 = this;
 
       this.curvaTensional.medicoes.splice(idx, 1);
       this.salvarCurvaTensional();
       this.$nextTick(function () {
-        return _this5.renderCurvaTensionalChart();
+        return _this6.renderCurvaTensionalChart();
       });
     },
     salvarCurvaTensional: function salvarCurvaTensional() {
-      var _this6 = this;
+      var _this7 = this;
 
       clearTimeout(this._curvaTensionalSaveTimer);
       this._curvaTensionalSaveTimer = setTimeout(function () {
-        _this6.saveText('bloco-curva-tensional', JSON.stringify(_this6.curvaTensional));
+        _this7.saveText('bloco-curva-tensional', JSON.stringify(_this7.curvaTensional));
       }, 1000);
     },
     renderCurvaTensionalChart: function renderCurvaTensionalChart() {
@@ -39364,11 +39468,11 @@ Alpine.data('appProntuario', function (agendamento) {
       this.saveText('bloco-biometria', JSON.stringify(this.biometria));
     },
     salvarBiometria: function salvarBiometria() {
-      var _this7 = this;
+      var _this8 = this;
 
       clearTimeout(this._biometriaSaveTimer);
       this._biometriaSaveTimer = setTimeout(function () {
-        _this7.saveText('bloco-biometria', JSON.stringify(_this7.biometria));
+        _this8.saveText('bloco-biometria', JSON.stringify(_this8.biometria));
       }, 1000);
     },
     retinografia: {
@@ -39376,11 +39480,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarRetinografia: function salvarRetinografia() {
-      var _this8 = this;
+      var _this9 = this;
 
       clearTimeout(this._retinografiaSaveTimer);
       this._retinografiaSaveTimer = setTimeout(function () {
-        _this8.saveText('bloco-retinografia', JSON.stringify(_this8.retinografia));
+        _this9.saveText('bloco-retinografia', JSON.stringify(_this9.retinografia));
       }, 1000);
     },
     paquimetria: {
@@ -39388,11 +39492,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarPaquimetria: function salvarPaquimetria() {
-      var _this9 = this;
+      var _this10 = this;
 
       clearTimeout(this._paquimetriaSaveTimer);
       this._paquimetriaSaveTimer = setTimeout(function () {
-        _this9.saveText('bloco-paquimetria', JSON.stringify(_this9.paquimetria));
+        _this10.saveText('bloco-paquimetria', JSON.stringify(_this10.paquimetria));
       }, 1000);
     },
     campoVisual: {
@@ -39410,11 +39514,11 @@ Alpine.data('appProntuario', function (agendamento) {
       }
     },
     salvarCampoVisual: function salvarCampoVisual() {
-      var _this10 = this;
+      var _this11 = this;
 
       clearTimeout(this._campoVisualSaveTimer);
       this._campoVisualSaveTimer = setTimeout(function () {
-        _this10.saveText('bloco-campo-visual', JSON.stringify(_this10.campoVisual));
+        _this11.saveText('bloco-campo-visual', JSON.stringify(_this11.campoVisual));
       }, 1000);
     },
     octMacula: {
@@ -39428,11 +39532,11 @@ Alpine.data('appProntuario', function (agendamento) {
       }
     },
     salvarOctMacula: function salvarOctMacula() {
-      var _this11 = this;
+      var _this12 = this;
 
       clearTimeout(this._octMaculaSaveTimer);
       this._octMaculaSaveTimer = setTimeout(function () {
-        _this11.saveText('bloco-oct-macula', JSON.stringify(_this11.octMacula));
+        _this12.saveText('bloco-oct-macula', JSON.stringify(_this12.octMacula));
       }, 1000);
     },
     octNervoOptico: {
@@ -39440,11 +39544,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarOctNervoOptico: function salvarOctNervoOptico() {
-      var _this12 = this;
+      var _this13 = this;
 
       clearTimeout(this._octNervoOpticoSaveTimer);
       this._octNervoOpticoSaveTimer = setTimeout(function () {
-        _this12.saveText('bloco-oct-nervo-optico', JSON.stringify(_this12.octNervoOptico));
+        _this13.saveText('bloco-oct-nervo-optico', JSON.stringify(_this13.octNervoOptico));
       }, 1000);
     },
     octSegmentoAnterior: {
@@ -39452,11 +39556,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarOctSegmentoAnterior: function salvarOctSegmentoAnterior() {
-      var _this13 = this;
+      var _this14 = this;
 
       clearTimeout(this._octSegmentoAnteriorSaveTimer);
       this._octSegmentoAnteriorSaveTimer = setTimeout(function () {
-        _this13.saveText('bloco-oct-segmento-anterior', JSON.stringify(_this13.octSegmentoAnterior));
+        _this14.saveText('bloco-oct-segmento-anterior', JSON.stringify(_this14.octSegmentoAnterior));
       }, 1000);
     },
     octA: {
@@ -39464,11 +39568,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarOctA: function salvarOctA() {
-      var _this14 = this;
+      var _this15 = this;
 
       clearTimeout(this._octASaveTimer);
       this._octASaveTimer = setTimeout(function () {
-        _this14.saveText('bloco-oct-a', JSON.stringify(_this14.octA));
+        _this15.saveText('bloco-oct-a', JSON.stringify(_this15.octA));
       }, 1000);
     },
     topografia: {
@@ -39530,11 +39634,11 @@ Alpine.data('appProntuario', function (agendamento) {
       }
     },
     salvarTopografia: function salvarTopografia() {
-      var _this15 = this;
+      var _this16 = this;
 
       clearTimeout(this._topografiaSaveTimer);
       this._topografiaSaveTimer = setTimeout(function () {
-        _this15.saveText('bloco-topografia', JSON.stringify(_this15.topografia));
+        _this16.saveText('bloco-topografia', JSON.stringify(_this16.topografia));
       }, 1000);
     },
     tomografiaCorneanaPentacam: {
@@ -39542,11 +39646,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarTomografiaCorneanaPentacam: function salvarTomografiaCorneanaPentacam() {
-      var _this16 = this;
+      var _this17 = this;
 
       clearTimeout(this._tomografiaCorneanaPentacamSaveTimer);
       this._tomografiaCorneanaPentacamSaveTimer = setTimeout(function () {
-        _this16.saveText('bloco-tomografia-corneana_pentacam', JSON.stringify(_this16.tomografiaCorneanaPentacam));
+        _this17.saveText('bloco-tomografia-corneana_pentacam', JSON.stringify(_this17.tomografiaCorneanaPentacam));
       }, 1000);
     },
     tomografiaCorneanaGalilei: {
@@ -39574,11 +39678,11 @@ Alpine.data('appProntuario', function (agendamento) {
       }
     },
     salvarTomografiaCorneanaGalilei: function salvarTomografiaCorneanaGalilei() {
-      var _this17 = this;
+      var _this18 = this;
 
       clearTimeout(this._tomografiaCorneanaGalileiSaveTimer);
       this._tomografiaCorneanaGalileiSaveTimer = setTimeout(function () {
-        _this17.saveText('bloco-tomografia-corneana_galilei', JSON.stringify(_this17.tomografiaCorneanaGalilei));
+        _this18.saveText('bloco-tomografia-corneana_galilei', JSON.stringify(_this18.tomografiaCorneanaGalilei));
       }, 1000);
     },
     microscopiaEspecularCorneana: {
@@ -39586,11 +39690,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarMicroscopiaEspecularCorneana: function salvarMicroscopiaEspecularCorneana() {
-      var _this18 = this;
+      var _this19 = this;
 
       clearTimeout(this._microscopiaEspecularCorneanaSaveTimer);
       this._microscopiaEspecularCorneanaSaveTimer = setTimeout(function () {
-        _this18.saveText('bloco-microscopia-especular-corneana', JSON.stringify(_this18.microscopiaEspecularCorneana));
+        _this19.saveText('bloco-microscopia-especular-corneana', JSON.stringify(_this19.microscopiaEspecularCorneana));
       }, 1000);
     },
     indocianinografiaIcg: {
@@ -39598,11 +39702,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarIndocianinografiaIcg: function salvarIndocianinografiaIcg() {
-      var _this19 = this;
+      var _this20 = this;
 
       clearTimeout(this._indocianinografiaIcgSaveTimer);
       this._indocianinografiaIcgSaveTimer = setTimeout(function () {
-        _this19.saveText('bloco-indocianinografia-icg', JSON.stringify(_this19.indocianinografiaIcg));
+        _this20.saveText('bloco-indocianinografia-icg', JSON.stringify(_this20.indocianinografiaIcg));
       }, 1000);
     },
     angiofluoresceinografiaAfg: {
@@ -39610,11 +39714,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarAngiofluoresceinografiaAfg: function salvarAngiofluoresceinografiaAfg() {
-      var _this20 = this;
+      var _this21 = this;
 
       clearTimeout(this._angiofluoresceinografiaAfgSaveTimer);
       this._angiofluoresceinografiaAfgSaveTimer = setTimeout(function () {
-        _this20.saveText('bloco-angiofluoresceinografia-afg', JSON.stringify(_this20.angiofluoresceinografiaAfg));
+        _this21.saveText('bloco-angiofluoresceinografia-afg', JSON.stringify(_this21.angiofluoresceinografiaAfg));
       }, 1000);
     },
     usgOcular: {
@@ -39622,11 +39726,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarUsgOcular: function salvarUsgOcular() {
-      var _this21 = this;
+      var _this22 = this;
 
       clearTimeout(this._usgOcularSaveTimer);
       this._usgOcularSaveTimer = setTimeout(function () {
-        _this21.saveText('bloco-usg-ocular', JSON.stringify(_this21.usgOcular));
+        _this22.saveText('bloco-usg-ocular', JSON.stringify(_this22.usgOcular));
       }, 1000);
     },
     eletrorretinogramaErgCampoTotal: {
@@ -39634,11 +39738,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarEletrorretinogramaErgCampoTotal: function salvarEletrorretinogramaErgCampoTotal() {
-      var _this22 = this;
+      var _this23 = this;
 
       clearTimeout(this._eletrorretinogramaErgCampoTotalSaveTimer);
       this._eletrorretinogramaErgCampoTotalSaveTimer = setTimeout(function () {
-        _this22.saveText('bloco-eletrorretinograma-erg-campo-total', JSON.stringify(_this22.eletrorretinogramaErgCampoTotal));
+        _this23.saveText('bloco-eletrorretinograma-erg-campo-total', JSON.stringify(_this23.eletrorretinogramaErgCampoTotal));
       }, 1000);
     },
     eletrorretinogramaErgMultifocal: {
@@ -39646,11 +39750,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarEletrorretinogramaErgMultifocal: function salvarEletrorretinogramaErgMultifocal() {
-      var _this23 = this;
+      var _this24 = this;
 
       clearTimeout(this._eletrorretinogramaErgMultifocalSaveTimer);
       this._eletrorretinogramaErgMultifocalSaveTimer = setTimeout(function () {
-        _this23.saveText('bloco-eletrorretinograma-erg-multifocal', JSON.stringify(_this23.eletrorretinogramaErgMultifocal));
+        _this24.saveText('bloco-eletrorretinograma-erg-multifocal', JSON.stringify(_this24.eletrorretinogramaErgMultifocal));
       }, 1000);
     },
     potencialVisualEvocadoPve: {
@@ -39658,11 +39762,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarPotencialVisualEvocadoPve: function salvarPotencialVisualEvocadoPve() {
-      var _this24 = this;
+      var _this25 = this;
 
       clearTimeout(this._potencialVisualEvocadoPveSaveTimer);
       this._potencialVisualEvocadoPveSaveTimer = setTimeout(function () {
-        _this24.saveText('bloco-potencial-visual-evocado-pve', JSON.stringify(_this24.potencialVisualEvocadoPve));
+        _this25.saveText('bloco-potencial-visual-evocado-pve', JSON.stringify(_this25.potencialVisualEvocadoPve));
       }, 1000);
     },
     pveVarredura: {
@@ -39670,11 +39774,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarPveVarredura: function salvarPveVarredura() {
-      var _this25 = this;
+      var _this26 = this;
 
       clearTimeout(this._pveVarreduraSaveTimer);
       this._pveVarreduraSaveTimer = setTimeout(function () {
-        _this25.saveText('bloco-pve-de-varredura', JSON.stringify(_this25.pveVarredura));
+        _this26.saveText('bloco-pve-de-varredura', JSON.stringify(_this26.pveVarredura));
       }, 1000);
     },
     potencialAcuidadeMacular: {
@@ -39682,11 +39786,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarPotencialAcuidadeMacular: function salvarPotencialAcuidadeMacular() {
-      var _this26 = this;
+      var _this27 = this;
 
       clearTimeout(this._potencialAcuidadeMacularSaveTimer);
       this._potencialAcuidadeMacularSaveTimer = setTimeout(function () {
-        _this26.saveText('bloco-potencial-acuidade-macular', JSON.stringify(_this26.potencialAcuidadeMacular));
+        _this27.saveText('bloco-potencial-acuidade-macular', JSON.stringify(_this27.potencialAcuidadeMacular));
       }, 1000);
     },
     ceratometria: {
@@ -39735,7 +39839,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarCeratometria();
     },
     adicionarCeratometriaAparelho: function adicionarCeratometriaAparelho() {
-      var _this27 = this;
+      var _this28 = this;
 
       var nome = (this.ceratometriaAparelhoBusca || '').trim();
       if (!nome) return;
@@ -39743,26 +39847,26 @@ Alpine.data('appProntuario', function (agendamento) {
       axios__WEBPACK_IMPORTED_MODULE_0___default().post('/rpclinica/json/store-aparelho-ceratometria', {
         nm_aparelho: nome
       }).then(function (res) {
-        _this27.loading = 'salvo';
+        _this28.loading = 'salvo';
 
-        _this27.tabelas.aparelhoCeratometria.push(res.data.retorno);
+        _this28.tabelas.aparelhoCeratometria.push(res.data.retorno);
 
-        _this27.ceratometria.aparelho = res.data.retorno.id;
-        _this27.ceratometriaAparelhoBusca = res.data.retorno.nm_aparelho;
-        _this27.ceratometriaAparelhoAberto = false;
+        _this28.ceratometria.aparelho = res.data.retorno.id;
+        _this28.ceratometriaAparelhoBusca = res.data.retorno.nm_aparelho;
+        _this28.ceratometriaAparelhoAberto = false;
 
-        _this27.salvarCeratometria();
+        _this28.salvarCeratometria();
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
-        _this27.loading = 'erro';
+        _this28.loading = 'erro';
       });
     },
     salvarCeratometria: function salvarCeratometria() {
-      var _this28 = this;
+      var _this29 = this;
 
       clearTimeout(this._ceratometriaSaveTimer);
       this._ceratometriaSaveTimer = setTimeout(function () {
-        _this28.saveText('bloco-ceratometria', JSON.stringify(_this28.ceratometria));
+        _this29.saveText('bloco-ceratometria', JSON.stringify(_this29.ceratometria));
       }, 1000);
     },
     gonioscopia: {
@@ -39770,11 +39874,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarGonioscopia: function salvarGonioscopia() {
-      var _this29 = this;
+      var _this30 = this;
 
       clearTimeout(this._gonioscopiaSaveTimer);
       this._gonioscopiaSaveTimer = setTimeout(function () {
-        _this29.saveText('bloco-gonioscopia', JSON.stringify(_this29.gonioscopia));
+        _this30.saveText('bloco-gonioscopia', JSON.stringify(_this30.gonioscopia));
       }, 1000);
     },
     esquiascopia: {
@@ -39782,11 +39886,11 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarEsquiascopia: function salvarEsquiascopia() {
-      var _this30 = this;
+      var _this31 = this;
 
       clearTimeout(this._esquiascopiaSaveTimer);
       this._esquiascopiaSaveTimer = setTimeout(function () {
-        _this30.saveText('bloco-esquiascopia', JSON.stringify(_this30.esquiascopia));
+        _this31.saveText('bloco-esquiascopia', JSON.stringify(_this31.esquiascopia));
       }, 1000);
     },
     motilidadeOcularExtrinseca: {
@@ -39794,51 +39898,51 @@ Alpine.data('appProntuario', function (agendamento) {
       oe: ''
     },
     salvarMotilidadeOcularExtrinseca: function salvarMotilidadeOcularExtrinseca() {
-      var _this31 = this;
+      var _this32 = this;
 
       clearTimeout(this._motilidadeOcularExtrinsecaSaveTimer);
       this._motilidadeOcularExtrinsecaSaveTimer = setTimeout(function () {
-        _this31.saveText('bloco-motilidade-ocular-extrinseca', JSON.stringify(_this31.motilidadeOcularExtrinseca));
+        _this32.saveText('bloco-motilidade-ocular-extrinseca', JSON.stringify(_this32.motilidadeOcularExtrinseca));
       }, 1000);
     },
     coverTest: '',
     salvarCoverTest: function salvarCoverTest() {
-      var _this32 = this;
+      var _this33 = this;
 
       clearTimeout(this._coverTestSaveTimer);
       this._coverTestSaveTimer = setTimeout(function () {
-        _this32.saveText('bloco-cover-test', JSON.stringify(_this32.coverTest));
+        _this33.saveText('bloco-cover-test', JSON.stringify(_this33.coverTest));
       }, 1000);
     },
     informacoesAdicionais: '',
     salvarInformacoesAdicionais: function salvarInformacoesAdicionais() {
-      var _this33 = this;
+      var _this34 = this;
 
       clearTimeout(this._informacoesAdicionaisSaveTimer);
       this._informacoesAdicionaisSaveTimer = setTimeout(function () {
-        _this33.saveText('bloco-informacoes-adicionais', JSON.stringify(_this33.informacoesAdicionais));
+        _this34.saveText('bloco-informacoes-adicionais', JSON.stringify(_this34.informacoesAdicionais));
       }, 1000);
     },
     campoConfrontacao: '',
     salvarCampoConfrontacao: function salvarCampoConfrontacao() {
-      var _this34 = this;
+      var _this35 = this;
 
       clearTimeout(this._campoConfrontacaoSaveTimer);
       this._campoConfrontacaoSaveTimer = setTimeout(function () {
-        _this34.saveText('bloco-campo-confrontacao', JSON.stringify(_this34.campoConfrontacao));
+        _this35.saveText('bloco-campo-confrontacao', JSON.stringify(_this35.campoConfrontacao));
       }, 1000);
     },
     testeSensibilidadeMimicaFacial: '',
     salvarTesteSensibilidadeMimicaFacial: function salvarTesteSensibilidadeMimicaFacial() {
-      var _this35 = this;
+      var _this36 = this;
 
       clearTimeout(this._testeSensibilidadeMimicaFacialSaveTimer);
       this._testeSensibilidadeMimicaFacialSaveTimer = setTimeout(function () {
-        _this35.saveText('bloco-teste-sensibilidade-mimica-facial', JSON.stringify(_this35.testeSensibilidadeMimicaFacial));
+        _this36.saveText('bloco-teste-sensibilidade-mimica-facial', JSON.stringify(_this36.testeSensibilidadeMimicaFacial));
       }, 1000);
     },
     adicionarIntercorrencia: function adicionarIntercorrencia() {
-      var _this36 = this;
+      var _this37 = this;
 
       var conteudo = $('textarea[name="intercorrencias"]').next('.note-editor').find('.note-editable').html() || '';
       var textoSemTags = conteudo.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
@@ -39850,33 +39954,73 @@ Alpine.data('appProntuario', function (agendamento) {
         var _res$data$retorno;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this36.loading = 'salvo';
-        _this36.prontuario.intercorrencias = (_res$data$retorno = res.data.retorno) !== null && _res$data$retorno !== void 0 ? _res$data$retorno : [];
+        _this37.loading = 'salvo';
+        _this37.prontuario.intercorrencias = (_res$data$retorno = res.data.retorno) !== null && _res$data$retorno !== void 0 ? _res$data$retorno : [];
         $('textarea[name="intercorrencias"]').next('.note-editor').find('.note-editable').html('');
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this36.loading = 'neutro';
+          _this37.loading = 'neutro';
         } else {
-          _this36.loading = 'erro';
+          _this37.loading = 'erro';
         }
       });
     },
-    removerIntercorrencia: function removerIntercorrencia(id) {
-      var _this37 = this;
-
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-intercorrencia/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno2;
-
-        toastr['success']('Intercorrência excluída com sucesso!');
-        _this37.prontuario.intercorrencias = (_res$data$retorno2 = res.data.retorno) !== null && _res$data$retorno2 !== void 0 ? _res$data$retorno2 : [];
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
+    // Confirmação padrão (SweetAlert) antes de excluir; resolve true quando o usuário clica em Sim
+    confirmarExclusao: function confirmarExclusao(texto) {
+      return Swal.fire({
+        title: 'Confirmação',
+        text: texto,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#22BAA0',
+        cancelButtonColor: '#d33',
+        cancelButtonText: 'Não',
+        confirmButtonText: 'Sim'
+      }).then(function (result) {
+        return !!result.isConfirmed;
       });
     },
-    adicionarDiagnostico: function adicionarDiagnostico() {
+    removerIntercorrencia: function removerIntercorrencia(id) {
       var _this38 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this38.confirmarExclusao('Excluir esta intercorrência?');
+
+              case 2:
+                if (_context.sent) {
+                  _context.next = 4;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-intercorrencia/".concat(_this38.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno2;
+
+                  toastr['success']('Intercorrência excluída com sucesso!');
+                  _this38.prontuario.intercorrencias = (_res$data$retorno2 = res.data.retorno) !== null && _res$data$retorno2 !== void 0 ? _res$data$retorno2 : [];
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    adicionarDiagnostico: function adicionarDiagnostico() {
+      var _this39 = this;
 
       var conteudo = $('textarea[name="hipotese_diagnostica"]').next('.note-editor').find('.note-editable').html() || '';
       var textoSemTags = conteudo.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
@@ -39888,90 +40032,131 @@ Alpine.data('appProntuario', function (agendamento) {
         var _res$data$retorno3;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this38.loading = 'salvo';
-        _this38.prontuario.diagnosticos = (_res$data$retorno3 = res.data.retorno) !== null && _res$data$retorno3 !== void 0 ? _res$data$retorno3 : [];
+        _this39.loading = 'salvo';
+        _this39.prontuario.diagnosticos = (_res$data$retorno3 = res.data.retorno) !== null && _res$data$retorno3 !== void 0 ? _res$data$retorno3 : [];
         $('textarea[name="hipotese_diagnostica"]').next('.note-editor').find('.note-editable').html('');
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this38.loading = 'neutro';
+          _this39.loading = 'neutro';
         } else {
-          _this38.loading = 'erro';
+          _this39.loading = 'erro';
         }
       });
     },
     removerDiagnostico: function removerDiagnostico(id) {
-      var _this39 = this;
+      var _this40 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-diagnostico/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno4;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.next = 2;
+                return _this40.confirmarExclusao('Excluir esta hipótese diagnóstica?');
 
-        toastr['success']('Item excluído com sucesso!');
-        _this39.prontuario.diagnosticos = (_res$data$retorno4 = res.data.retorno) !== null && _res$data$retorno4 !== void 0 ? _res$data$retorno4 : [];
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+              case 2:
+                if (_context2.sent) {
+                  _context2.next = 4;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-diagnostico/".concat(_this40.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno4;
+
+                  toastr['success']('Item excluído com sucesso!');
+                  _this40.prontuario.diagnosticos = (_res$data$retorno4 = res.data.retorno) !== null && _res$data$retorno4 !== void 0 ? _res$data$retorno4 : [];
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
     },
     cidBusca: '',
     cidResultados: [],
     cidBuscaAberto: false,
     buscarCid: function buscarCid() {
-      var _this40 = this;
+      var _this41 = this;
 
       this.cidBuscaAberto = true;
       clearTimeout(this._cidBuscaTimer);
       this._cidBuscaTimer = setTimeout(function () {
         axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/buscar-cid", {
           params: {
-            termo: _this40.cidBusca
+            termo: _this41.cidBusca
           }
         }).then(function (res) {
           var _res$data$retorno5;
 
-          _this40.cidResultados = (_res$data$retorno5 = res.data.retorno) !== null && _res$data$retorno5 !== void 0 ? _res$data$retorno5 : [];
+          _this41.cidResultados = (_res$data$retorno5 = res.data.retorno) !== null && _res$data$retorno5 !== void 0 ? _res$data$retorno5 : [];
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
         });
       }, 300);
     },
+    // Atualiza a lista de CIDs e mantém o CID do atestado acompanhando o predominante
+    definirCids: function definirCids(lista) {
+      var predominanteAnterior = this.cidPredominante();
+      this.prontuario.cids = lista !== null && lista !== void 0 ? lista : [];
+      this.sincronizarCidAtestado(predominanteAnterior);
+    },
+    // O atestado segue o CID predominante, a menos que o médico tenha escolhido outro CID manualmente
+    sincronizarCidAtestado: function sincronizarCidAtestado(predominanteAnterior) {
+      var af = this.atestados.afastamento;
+      var seguiaPredominante = !af.cd_cid || predominanteAnterior && af.cd_cid === predominanteAnterior.cd_cid;
+      if (!seguiaPredominante) return;
+      var atual = this.cidPredominante();
+      var novoCd = atual ? atual.cd_cid : '';
+      if (novoCd === af.cd_cid) return;
+      af.cd_cid = novoCd;
+      af.ds_cid = atual ? atual.ds_cid : '';
+      this.atestadoCidBusca = this._textoCidAtestado();
+      if (af.ativo) this.salvarAtestados();
+    },
     adicionarCid: function adicionarCid(item) {
-      var _this41 = this;
+      var _this42 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-cid/".concat(this.Agendamento), {
         cd_cid: item.cd_cid,
         ds_cid: item.ds_cid
       }).then(function (res) {
-        var _res$data$retorno6;
-
         toastr['success']('CID adicionado com sucesso!');
-        _this41.prontuario.cids = (_res$data$retorno6 = res.data.retorno) !== null && _res$data$retorno6 !== void 0 ? _res$data$retorno6 : [];
-        _this41.cidBusca = '';
-        _this41.cidResultados = [];
-        _this41.cidBuscaAberto = false;
+
+        _this42.definirCids(res.data.retorno);
+
+        _this42.cidBusca = '';
+        _this42.cidResultados = [];
+        _this42.cidBuscaAberto = false;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     tornarPredominanteCid: function tornarPredominanteCid(id) {
-      var _this42 = this;
+      var _this43 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-prontuario-cid-predominante/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno7;
-
-        _this42.prontuario.cids = (_res$data$retorno7 = res.data.retorno) !== null && _res$data$retorno7 !== void 0 ? _res$data$retorno7 : [];
+        _this43.definirCids(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     removerCid: function removerCid(id) {
-      var _this43 = this;
+      var _this44 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-cid/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno8;
-
         toastr['success']('CID removido com sucesso!');
-        _this43.prontuario.cids = (_res$data$retorno8 = res.data.retorno) !== null && _res$data$retorno8 !== void 0 ? _res$data$retorno8 : [];
+
+        _this44.definirCids(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -40120,7 +40305,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarRefracao(partes[0]);
     },
     salvarRefracao: function salvarRefracao(bloco) {
-      var _this44 = this;
+      var _this45 = this;
 
       bloco = bloco || 'refracao'; // Lentes de contato: gelatinosa e rígida são gravadas juntas no mesmo bloco
 
@@ -40139,7 +40324,7 @@ Alpine.data('appProntuario', function (agendamento) {
       };
       clearTimeout(this[timerKey]);
       this[timerKey] = setTimeout(function () {
-        _this44.saveText(blocoIds[bloco], JSON.stringify(_this44[bloco]));
+        _this45.saveText(blocoIds[bloco], JSON.stringify(_this45[bloco]));
       }, 1000);
     },
     eixoLinhas: [['5°', '10°', '15°', '20°', '25°', '30°'], ['35°', '40°', '45°', '50°', '55°', '60°'], ['65°', '70°', '75°', '80°', '85°', '90°'], ['95°', '100°', '105°', '110°', '115°', '120°'], ['125°', '130°', '135°', '140°', '145°', '150°'], ['155°', '160°', '165°', '170°', '175°', '180°']],
@@ -40205,10 +40390,12 @@ Alpine.data('appProntuario', function (agendamento) {
       distVertice: false,
       prismaticas: false,
       materiaPrima: '',
-      tratamento: '',
+      tratamento: [],
+      // multisseleção; gravado no banco separado por vírgula
       tipoLente: '',
       instrucoes: ''
     },
+    oculosTratamentoAberto: false,
     oculosBases: ['Baixo', 'Cima', 'Direita', 'Esquerda'],
     oculosMateriasPrimas: ['Resina', 'Policarbonato', 'Alto Índice', 'Trivex'],
     oculosTratamentos: ['Antirreflexo', 'Antirrisco', 'Filtro de luz azul', 'Fotossensível', 'Proteção UV', 'Antiembaçante', 'Antiengordurante', 'Antivírus'],
@@ -40234,13 +40421,27 @@ Alpine.data('appProntuario', function (agendamento) {
     salvarOculos: function salvarOculos() {
       this.salvarRefracao('oculos');
     },
+    // Tratamento da lente: marca/desmarca uma opção, mantendo a ordem da lista de opções
+    alternarOculosTratamento: function alternarOculosTratamento(op) {
+      var _this46 = this;
+
+      var selecionados = this.oculos.tratamento.includes(op) ? this.oculos.tratamento.filter(function (t) {
+        return t !== op;
+      }) : this.oculos.tratamento.concat(op);
+      this.oculos.tratamento = this.oculosTratamentos.filter(function (t) {
+        return selecionados.includes(t);
+      }).concat(selecionados.filter(function (t) {
+        return !_this46.oculosTratamentos.includes(t);
+      }));
+      this.salvarOculos();
+    },
     onOculosInstrucoesChange: function onOculosInstrucoesChange(html) {
       this.oculos.instrucoes = html;
       this.salvarOculos();
     },
     // Copia valores da refração (estática/dinâmica) para outro bloco (óculos, lente gelatinosa...)
     copiarRefracaoPara: function copiarRefracaoPara(destino, origem, campos) {
-      var _this45 = this;
+      var _this47 = this;
 
       var fontes = {
         estatica: {
@@ -40272,10 +40473,10 @@ Alpine.data('appProntuario', function (agendamento) {
 
       ['OD', 'OE'].forEach(function (g) {
         campos.forEach(function (c) {
-          _this45[destino][g][c] = fonte.dados[g][c] || '';
+          _this47[destino][g][c] = fonte.dados[g][c] || '';
 
-          if (['esferico', 'cilindrico', 'adicao'].includes(c) && _this45[destino][g][c]) {
-            _this45.refracaoSinal[destino + '.' + g + '.' + c] = String(_this45[destino][g][c]).trim().charAt(0) === '+' ? '+' : '-';
+          if (['esferico', 'cilindrico', 'adicao'].includes(c) && _this47[destino][g][c]) {
+            _this47.refracaoSinal[destino + '.' + g + '.' + c] = String(_this47[destino][g][c]).trim().charAt(0) === '+' ? '+' : '-';
           }
         });
       });
@@ -40328,15 +40529,15 @@ Alpine.data('appProntuario', function (agendamento) {
       orientacao: ''
     },
     salvarLentesContato: function salvarLentesContato() {
-      var _this46 = this;
+      var _this48 = this;
 
       clearTimeout(this._lentesContatoSaveTimer);
       this._lentesContatoSaveTimer = setTimeout(function () {
-        _this46.saveText('bloco-lentes-contato', JSON.stringify({
-          gelatinosa: _this46.lentesContato.gelatinosa,
-          rigida: _this46.lentesContato.rigida,
-          lenteGelatinosa: _this46.lenteGelatinosa,
-          lenteRigida: _this46.lenteRigida
+        _this48.saveText('bloco-lentes-contato', JSON.stringify({
+          gelatinosa: _this48.lentesContato.gelatinosa,
+          rigida: _this48.lentesContato.rigida,
+          lenteGelatinosa: _this48.lenteGelatinosa,
+          lenteRigida: _this48.lenteRigida
         }));
       }, 1000);
     },
@@ -40344,13 +40545,13 @@ Alpine.data('appProntuario', function (agendamento) {
       this.copiarRefracaoPara('lenteGelatinosa', origem, ['esferico', 'cilindrico', 'eixo', 'adicao', 'av']);
     },
     copiarLenteODparaOE: function copiarLenteODparaOE(destino) {
-      var _this47 = this;
+      var _this49 = this;
 
       Object.keys(this[destino].OD).forEach(function (c) {
-        _this47[destino].OE[c] = _this47[destino].OD[c];
+        _this49[destino].OE[c] = _this49[destino].OD[c];
 
-        if (_this47.refracaoSinal[destino + '.OD.' + c]) {
-          _this47.refracaoSinal[destino + '.OE.' + c] = _this47.refracaoSinal[destino + '.OD.' + c];
+        if (_this49.refracaoSinal[destino + '.OD.' + c]) {
+          _this49.refracaoSinal[destino + '.OE.' + c] = _this49.refracaoSinal[destino + '.OD.' + c];
         }
       });
       this.salvarLentesContato();
@@ -40364,7 +40565,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarLentesContato();
     },
     carregarLentesContato: function carregarLentesContato(dados) {
-      var _this48 = this,
+      var _this50 = this,
           _dados$gel_marca,
           _dados$gel_orientacao,
           _dados$rig_orientacao;
@@ -40377,35 +40578,35 @@ Alpine.data('appProntuario', function (agendamento) {
         ['esferico', 'cilindrico', 'eixo', 'adicao', 'av'].forEach(function (c) {
           var _dados;
 
-          _this48.lenteGelatinosa[g][c] = (_dados = dados['gel_' + c + '_' + s]) !== null && _dados !== void 0 ? _dados : '';
-          var v = String(_this48.lenteGelatinosa[g][c] || '').trim();
+          _this50.lenteGelatinosa[g][c] = (_dados = dados['gel_' + c + '_' + s]) !== null && _dados !== void 0 ? _dados : '';
+          var v = String(_this50.lenteGelatinosa[g][c] || '').trim();
 
           if (v && ['esferico', 'cilindrico', 'adicao'].includes(c)) {
-            _this48.refracaoSinal['lenteGelatinosa.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
+            _this50.refracaoSinal['lenteGelatinosa.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
           }
         });
         ['modelo', 'curva_base', 'diametro', 'grau', 'fabricante', 'av'].forEach(function (c) {
           var _dados2;
 
-          _this48.lenteRigida[g][c] = (_dados2 = dados['rig_' + c + '_' + s]) !== null && _dados2 !== void 0 ? _dados2 : '';
+          _this50.lenteRigida[g][c] = (_dados2 = dados['rig_' + c + '_' + s]) !== null && _dados2 !== void 0 ? _dados2 : '';
         });
       });
       this.lenteGelatinosa.marca = (_dados$gel_marca = dados.gel_marca) !== null && _dados$gel_marca !== void 0 ? _dados$gel_marca : '';
       this.lenteGelatinosa.orientacao = (_dados$gel_orientacao = dados.gel_orientacao) !== null && _dados$gel_orientacao !== void 0 ? _dados$gel_orientacao : '';
       this.lenteRigida.orientacao = (_dados$rig_orientacao = dados.rig_orientacao) !== null && _dados$rig_orientacao !== void 0 ? _dados$rig_orientacao : '';
       this.$nextTick(function () {
-        $('textarea[name="lente_gelatinosa_orientacao"]').next('.note-editor').find('.note-editable').html(_this48.lenteGelatinosa.orientacao || '');
-        $('textarea[name="lente_rigida_orientacao"]').next('.note-editor').find('.note-editable').html(_this48.lenteRigida.orientacao || '');
+        $('textarea[name="lente_gelatinosa_orientacao"]').next('.note-editor').find('.note-editable').html(_this50.lenteGelatinosa.orientacao || '');
+        $('textarea[name="lente_rigida_orientacao"]').next('.note-editor').find('.note-editable').html(_this50.lenteRigida.orientacao || '');
       });
     },
     copiarOculosODparaOE: function copiarOculosODparaOE() {
-      var _this49 = this;
+      var _this51 = this;
 
       Object.keys(this.oculos.OD).forEach(function (c) {
-        _this49.oculos.OE[c] = _this49.oculos.OD[c];
+        _this51.oculos.OE[c] = _this51.oculos.OD[c];
 
-        if (_this49.refracaoSinal['oculos.OD.' + c]) {
-          _this49.refracaoSinal['oculos.OE.' + c] = _this49.refracaoSinal['oculos.OD.' + c];
+        if (_this51.refracaoSinal['oculos.OD.' + c]) {
+          _this51.refracaoSinal['oculos.OE.' + c] = _this51.refracaoSinal['oculos.OD.' + c];
         }
       });
       this.salvarOculos();
@@ -40419,7 +40620,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarOculos();
     },
     carregarOculos: function carregarOculos(dados) {
-      var _this50 = this,
+      var _this52 = this,
           _dados$materia_prima,
           _dados$tratamento,
           _dados$tipo_lente,
@@ -40431,22 +40632,24 @@ Alpine.data('appProntuario', function (agendamento) {
         ['esferico', 'cilindrico', 'eixo', 'dp', 'adicao', 'vertice', 'prisma', 'base'].forEach(function (c) {
           var _dados3;
 
-          _this50.oculos[g][c] = (_dados3 = dados[c + '_' + s]) !== null && _dados3 !== void 0 ? _dados3 : '';
-          var v = String(_this50.oculos[g][c] || '').trim();
+          _this52.oculos[g][c] = (_dados3 = dados[c + '_' + s]) !== null && _dados3 !== void 0 ? _dados3 : '';
+          var v = String(_this52.oculos[g][c] || '').trim();
 
           if (v && ['esferico', 'cilindrico', 'adicao', 'prisma'].includes(c)) {
-            _this50.refracaoSinal['oculos.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
+            _this52.refracaoSinal['oculos.' + g + '.' + c] = v.charAt(0) === '+' ? '+' : '-';
           }
         });
       });
       this.oculos.distVertice = !!dados.sn_dist_vertice;
       this.oculos.prismaticas = !!dados.sn_prismaticas;
       this.oculos.materiaPrima = (_dados$materia_prima = dados.materia_prima) !== null && _dados$materia_prima !== void 0 ? _dados$materia_prima : '';
-      this.oculos.tratamento = (_dados$tratamento = dados.tratamento) !== null && _dados$tratamento !== void 0 ? _dados$tratamento : '';
+      this.oculos.tratamento = String((_dados$tratamento = dados.tratamento) !== null && _dados$tratamento !== void 0 ? _dados$tratamento : '').split(',').map(function (t) {
+        return t.trim();
+      }).filter(Boolean);
       this.oculos.tipoLente = (_dados$tipo_lente = dados.tipo_lente) !== null && _dados$tipo_lente !== void 0 ? _dados$tipo_lente : '';
       this.oculos.instrucoes = (_dados$instrucoes = dados.instrucoes) !== null && _dados$instrucoes !== void 0 ? _dados$instrucoes : '';
       this.$nextTick(function () {
-        $('textarea[name="oculos_instrucoes"]').next('.note-editor').find('.note-editable').html(_this50.oculos.instrucoes || '');
+        $('textarea[name="oculos_instrucoes"]').next('.note-editor').find('.note-editable').html(_this52.oculos.instrucoes || '');
       });
     },
     avAberto: null,
@@ -40523,15 +40726,15 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarBiomicroscopia();
     },
     salvarBiomicroscopia: function salvarBiomicroscopia() {
-      var _this51 = this;
+      var _this53 = this;
 
       clearTimeout(this._biomicroscopiaSaveTimer);
       this._biomicroscopiaSaveTimer = setTimeout(function () {
-        var conteudo = Object.assign({}, _this51.biomicroscopia.campos, {
-          visualizacaoSimplificada: _this51.biomicroscopia.visualizacaoSimplificada
+        var conteudo = Object.assign({}, _this53.biomicroscopia.campos, {
+          visualizacaoSimplificada: _this53.biomicroscopia.visualizacaoSimplificada
         });
 
-        _this51.saveText('bloco-biomicroscopia', JSON.stringify(conteudo));
+        _this53.saveText('bloco-biomicroscopia', JSON.stringify(conteudo));
       }, 1000);
     },
     mapeamentoRetina: {
@@ -40592,15 +40795,15 @@ Alpine.data('appProntuario', function (agendamento) {
       this.salvarMapeamentoRetina();
     },
     salvarMapeamentoRetina: function salvarMapeamentoRetina() {
-      var _this52 = this;
+      var _this54 = this;
 
       clearTimeout(this._mapeamentoRetinaSaveTimer);
       this._mapeamentoRetinaSaveTimer = setTimeout(function () {
-        var conteudo = Object.assign({}, _this52.mapeamentoRetina.campos, {
-          visualizacaoSimplificada: _this52.mapeamentoRetina.visualizacaoSimplificada
+        var conteudo = Object.assign({}, _this54.mapeamentoRetina.campos, {
+          visualizacaoSimplificada: _this54.mapeamentoRetina.visualizacaoSimplificada
         });
 
-        _this52.saveText('bloco-mapeamento-retina', JSON.stringify(conteudo));
+        _this54.saveText('bloco-mapeamento-retina', JSON.stringify(conteudo));
       }, 1000);
     },
     reflexos: {
@@ -40620,11 +40823,11 @@ Alpine.data('appProntuario', function (agendamento) {
       }
     },
     salvarReflexos: function salvarReflexos() {
-      var _this53 = this;
+      var _this55 = this;
 
       clearTimeout(this._reflexosSaveTimer);
       this._reflexosSaveTimer = setTimeout(function () {
-        _this53.saveText('bloco-reflexos', JSON.stringify(_this53.reflexos.campos));
+        _this55.saveText('bloco-reflexos', JSON.stringify(_this55.reflexos.campos));
       }, 1000);
     },
     // Hábitos de vida
@@ -40654,7 +40857,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.habitoAberto = false;
     },
     storeHabito: function storeHabito() {
-      var _this54 = this;
+      var _this56 = this;
 
       var descricao = (this.habitoBusca || '').trim();
       if (!descricao) return;
@@ -40662,31 +40865,31 @@ Alpine.data('appProntuario', function (agendamento) {
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-habito/".concat(this.Agendamento), {
         habito: descricao
       }).then(function (res) {
-        var _res$data$retorno9;
+        var _res$data$retorno6;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this54.loading = 'salvo';
-        _this54.prontuario.habitos = (_res$data$retorno9 = res.data.retorno) !== null && _res$data$retorno9 !== void 0 ? _res$data$retorno9 : [];
-        _this54.habitoBusca = '';
-        _this54.habitoAberto = false;
+        _this56.loading = 'salvo';
+        _this56.prontuario.habitos = (_res$data$retorno6 = res.data.retorno) !== null && _res$data$retorno6 !== void 0 ? _res$data$retorno6 : [];
+        _this56.habitoBusca = '';
+        _this56.habitoAberto = false;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this54.loading = 'neutro';
+          _this56.loading = 'neutro';
         } else {
-          _this54.loading = 'erro';
+          _this56.loading = 'erro';
         }
       });
     },
     removerHabito: function removerHabito(id) {
-      var _this55 = this;
+      var _this57 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-habito/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno10;
+        var _res$data$retorno7;
 
         toastr['success']('Hábito excluído com sucesso!');
-        _this55.prontuario.habitos = (_res$data$retorno10 = res.data.retorno) !== null && _res$data$retorno10 !== void 0 ? _res$data$retorno10 : [];
+        _this57.prontuario.habitos = (_res$data$retorno7 = res.data.retorno) !== null && _res$data$retorno7 !== void 0 ? _res$data$retorno7 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -40716,23 +40919,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.antecedenteAberto = false;
     },
     adicionarNovoAntecedente: function adicionarNovoAntecedente() {
-      var _this56 = this;
+      var _this58 = this;
 
       var descricao = (this.antecedenteBusca || '').trim();
       if (!descricao) return;
       this.saveItem('antecedente', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this56.tabelas.antecedentes.push(novoItem);
+          _this58.tabelas.antecedentes.push(novoItem);
 
-          _this56.antecedenteBusca = novoItem.descricao;
-          _this56.antecedenteId = novoItem.id;
+          _this58.antecedenteBusca = novoItem.descricao;
+          _this58.antecedenteId = novoItem.id;
         }
 
-        _this56.antecedenteAberto = false;
+        _this58.antecedenteAberto = false;
       });
     },
     resolverIdAntecedente: function resolverIdAntecedente() {
-      var _this57 = this;
+      var _this59 = this;
 
       var descricao = (this.antecedenteBusca || '').trim();
 
@@ -40751,26 +40954,26 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('antecedente', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this57.tabelas.antecedentes.push(novoItem);
+          _this59.tabelas.antecedentes.push(novoItem);
 
-          _this57.antecedenteId = novoItem.id;
+          _this59.antecedenteId = novoItem.id;
         }
       });
     },
     storeAntecedente: function storeAntecedente() {
-      var _this58 = this;
+      var _this60 = this;
 
       this.loading = 'salvando';
       this.resolverIdAntecedente().then(function () {
         var formEl = document.querySelector('#form-antecedente');
         var form = new FormData(formEl);
-        form.set('id_antecedente', _this58.antecedenteId);
-        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-antecedente/".concat(_this58.Agendamento), form).then(function (res) {
-          var _res$data$retorno11;
+        form.set('id_antecedente', _this60.antecedenteId);
+        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-antecedente/".concat(_this60.Agendamento), form).then(function (res) {
+          var _res$data$retorno8;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this58.loading = 'salvo';
-          _this58.prontuario.antecedentes = (_res$data$retorno11 = res.data.retorno) !== null && _res$data$retorno11 !== void 0 ? _res$data$retorno11 : [];
+          _this60.loading = 'salvo';
+          _this60.prontuario.antecedentes = (_res$data$retorno8 = res.data.retorno) !== null && _res$data$retorno8 !== void 0 ? _res$data$retorno8 : [];
           formEl.reset();
           var situacaoEl = formEl.querySelector('[name="situacao"]');
 
@@ -40779,28 +40982,28 @@ Alpine.data('appProntuario', function (agendamento) {
             situacaoEl.dispatchEvent(new Event('change'));
           }
 
-          _this58.antecedenteBusca = '';
-          _this58.antecedenteId = null;
-          _this58.antecedenteAberto = false;
+          _this60.antecedenteBusca = '';
+          _this60.antecedenteId = null;
+          _this60.antecedenteAberto = false;
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this58.loading = 'neutro';
+            _this60.loading = 'neutro';
           } else {
-            _this58.loading = 'erro';
+            _this60.loading = 'erro';
           }
         });
       });
     },
     deleteAntecedente: function deleteAntecedente(id) {
-      var _this59 = this;
+      var _this61 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-antecedente/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno12;
+        var _res$data$retorno9;
 
         toastr['success']('Antecedente excluído com sucesso!');
-        _this59.prontuario.antecedentes = (_res$data$retorno12 = res.data.retorno) !== null && _res$data$retorno12 !== void 0 ? _res$data$retorno12 : [];
+        _this61.prontuario.antecedentes = (_res$data$retorno9 = res.data.retorno) !== null && _res$data$retorno9 !== void 0 ? _res$data$retorno9 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -40808,7 +41011,7 @@ Alpine.data('appProntuario', function (agendamento) {
     },
     // Outros medicamentos em uso
     storeOutroMedicamento: function storeOutroMedicamento() {
-      var _this60 = this;
+      var _this62 = this;
 
       var descricao = (this.outroMedicamentoBusca || '').trim();
       if (!descricao) return;
@@ -40816,80 +41019,80 @@ Alpine.data('appProntuario', function (agendamento) {
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-outro-medicamento/".concat(this.Agendamento), {
         descricao: descricao
       }).then(function (res) {
-        var _res$data$retorno13;
+        var _res$data$retorno10;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this60.loading = 'salvo';
-        _this60.prontuario.outrosMedicamentos = (_res$data$retorno13 = res.data.retorno) !== null && _res$data$retorno13 !== void 0 ? _res$data$retorno13 : [];
-        _this60.outroMedicamentoBusca = '';
+        _this62.loading = 'salvo';
+        _this62.prontuario.outrosMedicamentos = (_res$data$retorno10 = res.data.retorno) !== null && _res$data$retorno10 !== void 0 ? _res$data$retorno10 : [];
+        _this62.outroMedicamentoBusca = '';
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this60.loading = 'neutro';
+          _this62.loading = 'neutro';
         } else {
-          _this60.loading = 'erro';
+          _this62.loading = 'erro';
         }
       });
     },
     // alergias
     storeAlergia: function storeAlergia() {
-      var _this61 = this;
+      var _this63 = this;
 
       this.loading = 'salvando';
       var formEl = document.querySelector('#form-alergia');
       var form = new FormData(formEl);
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-alergia/".concat(this.Agendamento), form).then(function (res) {
-        var _res$data$retorno14;
+        var _res$data$retorno11;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this61.loading = 'salvo';
-        _this61.prontuario.alergias = (_res$data$retorno14 = res.data.retorno) !== null && _res$data$retorno14 !== void 0 ? _res$data$retorno14 : [];
+        _this63.loading = 'salvo';
+        _this63.prontuario.alergias = (_res$data$retorno11 = res.data.retorno) !== null && _res$data$retorno11 !== void 0 ? _res$data$retorno11 : [];
         formEl.reset();
-        _this61.alergiaBusca = '';
-        _this61.alergiaId = null;
-        _this61.alergiaAberto = false;
+        _this63.alergiaBusca = '';
+        _this63.alergiaId = null;
+        _this63.alergiaAberto = false;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this61.loading = 'neutro';
+          _this63.loading = 'neutro';
         } else {
-          _this61.loading = 'erro';
+          _this63.loading = 'erro';
         }
       });
     },
     removerAlergia: function removerAlergia(id) {
-      var _this62 = this;
+      var _this64 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-alergia/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno15;
+        var _res$data$retorno12;
 
         toastr['success']('Alergia excluída com sucesso!');
-        _this62.prontuario.alergias = (_res$data$retorno15 = res.data.retorno) !== null && _res$data$retorno15 !== void 0 ? _res$data$retorno15 : [];
+        _this64.prontuario.alergias = (_res$data$retorno12 = res.data.retorno) !== null && _res$data$retorno12 !== void 0 ? _res$data$retorno12 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     removerOutroMedicamento: function removerOutroMedicamento(id) {
-      var _this63 = this;
+      var _this65 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-outro-medicamento/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno16;
+        var _res$data$retorno13;
 
         toastr['success']('Medicamento excluído com sucesso!');
-        _this63.prontuario.outrosMedicamentos = (_res$data$retorno16 = res.data.retorno) !== null && _res$data$retorno16 !== void 0 ? _res$data$retorno16 : [];
+        _this65.prontuario.outrosMedicamentos = (_res$data$retorno13 = res.data.retorno) !== null && _res$data$retorno13 !== void 0 ? _res$data$retorno13 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     toggleOutroMedicamento: function toggleOutroMedicamento(id) {
-      var _this64 = this;
+      var _this66 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/toggle-prontuario-outro-medicamento/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno17;
+        var _res$data$retorno14;
 
-        _this64.prontuario.outrosMedicamentos = (_res$data$retorno17 = res.data.retorno) !== null && _res$data$retorno17 !== void 0 ? _res$data$retorno17 : [];
+        _this66.prontuario.outrosMedicamentos = (_res$data$retorno14 = res.data.retorno) !== null && _res$data$retorno14 !== void 0 ? _res$data$retorno14 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -40915,23 +41118,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.alergiaAberto = false;
     },
     adicionarNovaAlergia: function adicionarNovaAlergia() {
-      var _this65 = this;
+      var _this67 = this;
 
       var descricao = (this.alergiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('alergia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this65.tabelas.alergias.push(novoItem);
+          _this67.tabelas.alergias.push(novoItem);
 
-          _this65.alergiaBusca = novoItem.descricao;
-          _this65.alergiaId = novoItem.id;
+          _this67.alergiaBusca = novoItem.descricao;
+          _this67.alergiaId = novoItem.id;
         }
 
-        _this65.alergiaAberto = false;
+        _this67.alergiaAberto = false;
       });
     },
     resolverIdAlergia: function resolverIdAlergia() {
-      var _this66 = this;
+      var _this68 = this;
 
       var descricao = (this.alergiaBusca || '').trim();
 
@@ -40950,9 +41153,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('alergia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this66.tabelas.alergias.push(novoItem);
+          _this68.tabelas.alergias.push(novoItem);
 
-          _this66.alergiaId = novoItem.id;
+          _this68.alergiaId = novoItem.id;
         }
       });
     },
@@ -40977,23 +41180,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.cirurgiaAberto = false;
     },
     adicionarNovaCirurgia: function adicionarNovaCirurgia() {
-      var _this67 = this;
+      var _this69 = this;
 
       var descricao = (this.cirurgiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this67.tabelas.cirurgias.push(novoItem);
+          _this69.tabelas.cirurgias.push(novoItem);
 
-          _this67.cirurgiaBusca = novoItem.descricao;
-          _this67.cirurgiaId = novoItem.id;
+          _this69.cirurgiaBusca = novoItem.descricao;
+          _this69.cirurgiaId = novoItem.id;
         }
 
-        _this67.cirurgiaAberto = false;
+        _this69.cirurgiaAberto = false;
       });
     },
     resolverIdCirurgia: function resolverIdCirurgia() {
-      var _this68 = this;
+      var _this70 = this;
 
       var descricao = (this.cirurgiaBusca || '').trim();
 
@@ -41012,26 +41215,26 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this68.tabelas.cirurgias.push(novoItem);
+          _this70.tabelas.cirurgias.push(novoItem);
 
-          _this68.cirurgiaId = novoItem.id;
+          _this70.cirurgiaId = novoItem.id;
         }
       });
     },
     storeCirurgiaAnterior: function storeCirurgiaAnterior() {
-      var _this69 = this;
+      var _this71 = this;
 
       this.loading = 'salvando';
       this.resolverIdCirurgia().then(function () {
         var formEl = document.querySelector('#form-cirurgia-anterior');
         var form = new FormData(formEl);
-        form.set('id_cirurgia', _this69.cirurgiaId);
-        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-cirurgia-anterior/".concat(_this69.Agendamento), form).then(function (res) {
-          var _res$data$retorno18;
+        form.set('id_cirurgia', _this71.cirurgiaId);
+        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-cirurgia-anterior/".concat(_this71.Agendamento), form).then(function (res) {
+          var _res$data$retorno15;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this69.loading = 'salvo';
-          _this69.prontuario.cirurgias = (_res$data$retorno18 = res.data.retorno) !== null && _res$data$retorno18 !== void 0 ? _res$data$retorno18 : [];
+          _this71.loading = 'salvo';
+          _this71.prontuario.cirurgias = (_res$data$retorno15 = res.data.retorno) !== null && _res$data$retorno15 !== void 0 ? _res$data$retorno15 : [];
           formEl.reset();
           var lateralidadeEl = formEl.querySelector('[name="lateralidade"]');
 
@@ -41040,28 +41243,28 @@ Alpine.data('appProntuario', function (agendamento) {
             lateralidadeEl.dispatchEvent(new Event('change'));
           }
 
-          _this69.cirurgiaBusca = '';
-          _this69.cirurgiaId = null;
-          _this69.cirurgiaAberto = false;
+          _this71.cirurgiaBusca = '';
+          _this71.cirurgiaId = null;
+          _this71.cirurgiaAberto = false;
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this69.loading = 'neutro';
+            _this71.loading = 'neutro';
           } else {
-            _this69.loading = 'erro';
+            _this71.loading = 'erro';
           }
         });
       });
     },
     deleteCirurgia: function deleteCirurgia(id) {
-      var _this70 = this;
+      var _this72 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-cirurgia-anterior/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno19;
+        var _res$data$retorno16;
 
         toastr['success']('Cirurgia excluída com sucesso!');
-        _this70.prontuario.cirurgias = (_res$data$retorno19 = res.data.retorno) !== null && _res$data$retorno19 !== void 0 ? _res$data$retorno19 : [];
+        _this72.prontuario.cirurgias = (_res$data$retorno16 = res.data.retorno) !== null && _res$data$retorno16 !== void 0 ? _res$data$retorno16 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -41088,23 +41291,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosCirurgiaAberto = false;
     },
     adicionarNovaDadosCirurgia: function adicionarNovaDadosCirurgia() {
-      var _this71 = this;
+      var _this73 = this;
 
       var descricao = (this.dadosCirurgiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this71.tabelas.cirurgias.push(novoItem);
+          _this73.tabelas.cirurgias.push(novoItem);
 
-          _this71.dadosCirurgiaBusca = novoItem.descricao;
-          _this71.dadosCirurgiaId = novoItem.id;
+          _this73.dadosCirurgiaBusca = novoItem.descricao;
+          _this73.dadosCirurgiaId = novoItem.id;
         }
 
-        _this71.dadosCirurgiaAberto = false;
+        _this73.dadosCirurgiaAberto = false;
       });
     },
     resolverIdDadosCirurgia: function resolverIdDadosCirurgia() {
-      var _this72 = this;
+      var _this74 = this;
 
       var descricao = (this.dadosCirurgiaBusca || '').trim();
 
@@ -41123,9 +41326,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this72.tabelas.cirurgias.push(novoItem);
+          _this74.tabelas.cirurgias.push(novoItem);
 
-          _this72.dadosCirurgiaId = novoItem.id;
+          _this74.dadosCirurgiaId = novoItem.id;
         }
       });
     },
@@ -41137,35 +41340,35 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosCirurgiaEditId = null;
     },
     storeDadosCirurgia: function storeDadosCirurgia() {
-      var _this73 = this;
+      var _this75 = this;
 
       this.loading = 'salvando';
       this.resolverIdDadosCirurgia().then(function () {
-        if (!_this73.dadosCirurgiaId) {
-          _this73.loading = 'neutro';
+        if (!_this75.dadosCirurgiaId) {
+          _this75.loading = 'neutro';
           return;
         }
 
         var form = new FormData();
-        form.set('id_cirurgia', _this73.dadosCirurgiaId);
-        form.set('cirurgia', _this73.dadosCirurgiaBusca);
-        form.set('lateralidade', _this73.dadosCirurgiaLateralidade);
-        var url = _this73.dadosCirurgiaEditId ? "/rpclinica/json/update-prontuario-dados-cirurgia/".concat(_this73.Agendamento, "/").concat(_this73.dadosCirurgiaEditId) : "/rpclinica/json/store-prontuario-dados-cirurgia/".concat(_this73.Agendamento);
+        form.set('id_cirurgia', _this75.dadosCirurgiaId);
+        form.set('cirurgia', _this75.dadosCirurgiaBusca);
+        form.set('lateralidade', _this75.dadosCirurgiaLateralidade);
+        var url = _this75.dadosCirurgiaEditId ? "/rpclinica/json/update-prontuario-dados-cirurgia/".concat(_this75.Agendamento, "/").concat(_this75.dadosCirurgiaEditId) : "/rpclinica/json/store-prontuario-dados-cirurgia/".concat(_this75.Agendamento);
         axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-          var _res$data$retorno20;
+          var _res$data$retorno17;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this73.loading = 'salvo';
-          _this73.prontuario.dadosCirurgia = (_res$data$retorno20 = res.data.retorno) !== null && _res$data$retorno20 !== void 0 ? _res$data$retorno20 : [];
+          _this75.loading = 'salvo';
+          _this75.prontuario.dadosCirurgia = (_res$data$retorno17 = res.data.retorno) !== null && _res$data$retorno17 !== void 0 ? _res$data$retorno17 : [];
 
-          _this73.limparFormDadosCirurgia();
+          _this75.limparFormDadosCirurgia();
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this73.loading = 'neutro';
+            _this75.loading = 'neutro';
           } else {
-            _this73.loading = 'erro';
+            _this75.loading = 'erro';
           }
         });
       });
@@ -41178,16 +41381,16 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosCirurgiaAberto = false;
     },
     deleteDadosCirurgia: function deleteDadosCirurgia(id) {
-      var _this74 = this;
+      var _this76 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-dados-cirurgia/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno21;
+        var _res$data$retorno18;
 
         toastr['success']('Cirurgia excluída com sucesso!');
-        _this74.prontuario.dadosCirurgia = (_res$data$retorno21 = res.data.retorno) !== null && _res$data$retorno21 !== void 0 ? _res$data$retorno21 : [];
+        _this76.prontuario.dadosCirurgia = (_res$data$retorno18 = res.data.retorno) !== null && _res$data$retorno18 !== void 0 ? _res$data$retorno18 : [];
 
-        if (_this74.dadosCirurgiaEditId == id) {
-          _this74.limparFormDadosCirurgia();
+        if (_this76.dadosCirurgiaEditId == id) {
+          _this76.limparFormDadosCirurgia();
         }
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
@@ -41214,23 +41417,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.solicitacaoCirurgiaAberto = false;
     },
     adicionarNovaSolicitacaoCirurgia: function adicionarNovaSolicitacaoCirurgia() {
-      var _this75 = this;
+      var _this77 = this;
 
       var descricao = (this.solicitacaoCirurgiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this75.tabelas.cirurgias.push(novoItem);
+          _this77.tabelas.cirurgias.push(novoItem);
 
-          _this75.solicitacaoCirurgiaBusca = novoItem.descricao;
-          _this75.solicitacaoCirurgiaId = novoItem.id;
+          _this77.solicitacaoCirurgiaBusca = novoItem.descricao;
+          _this77.solicitacaoCirurgiaId = novoItem.id;
         }
 
-        _this75.solicitacaoCirurgiaAberto = false;
+        _this77.solicitacaoCirurgiaAberto = false;
       });
     },
     resolverIdSolicitacaoCirurgia: function resolverIdSolicitacaoCirurgia() {
-      var _this76 = this;
+      var _this78 = this;
 
       var descricao = (this.solicitacaoCirurgiaBusca || '').trim();
 
@@ -41249,9 +41452,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('cirurgia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this76.tabelas.cirurgias.push(novoItem);
+          _this78.tabelas.cirurgias.push(novoItem);
 
-          _this76.solicitacaoCirurgiaId = novoItem.id;
+          _this78.solicitacaoCirurgiaId = novoItem.id;
         }
       });
     },
@@ -41264,37 +41467,37 @@ Alpine.data('appProntuario', function (agendamento) {
       $('textarea[name="solicitacao_cirurgia_comentario"]').next('.note-editor').find('.note-editable').html('');
     },
     storeSolicitacaoCirurgia: function storeSolicitacaoCirurgia() {
-      var _this77 = this;
+      var _this79 = this;
 
       this.loading = 'salvando';
       this.resolverIdSolicitacaoCirurgia().then(function () {
-        if (!_this77.solicitacaoCirurgiaId) {
-          _this77.loading = 'neutro';
+        if (!_this79.solicitacaoCirurgiaId) {
+          _this79.loading = 'neutro';
           return;
         }
 
         var comentario = $('textarea[name="solicitacao_cirurgia_comentario"]').next('.note-editor').find('.note-editable').html() || '';
         var form = new FormData();
-        form.set('id_cirurgia', _this77.solicitacaoCirurgiaId);
-        form.set('cirurgia', _this77.solicitacaoCirurgiaBusca);
-        form.set('lateralidade', _this77.solicitacaoCirurgiaLateralidade);
+        form.set('id_cirurgia', _this79.solicitacaoCirurgiaId);
+        form.set('cirurgia', _this79.solicitacaoCirurgiaBusca);
+        form.set('lateralidade', _this79.solicitacaoCirurgiaLateralidade);
         form.set('comentario', comentario);
-        var url = _this77.solicitacaoCirurgiaEditId ? "/rpclinica/json/update-prontuario-solicitacao-cirurgia/".concat(_this77.Agendamento, "/").concat(_this77.solicitacaoCirurgiaEditId) : "/rpclinica/json/store-prontuario-solicitacao-cirurgia/".concat(_this77.Agendamento);
+        var url = _this79.solicitacaoCirurgiaEditId ? "/rpclinica/json/update-prontuario-solicitacao-cirurgia/".concat(_this79.Agendamento, "/").concat(_this79.solicitacaoCirurgiaEditId) : "/rpclinica/json/store-prontuario-solicitacao-cirurgia/".concat(_this79.Agendamento);
         axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-          var _res$data$retorno22;
+          var _res$data$retorno19;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this77.loading = 'salvo';
-          _this77.prontuario.solicitacaoCirurgia = (_res$data$retorno22 = res.data.retorno) !== null && _res$data$retorno22 !== void 0 ? _res$data$retorno22 : [];
+          _this79.loading = 'salvo';
+          _this79.prontuario.solicitacaoCirurgia = (_res$data$retorno19 = res.data.retorno) !== null && _res$data$retorno19 !== void 0 ? _res$data$retorno19 : [];
 
-          _this77.limparFormSolicitacaoCirurgia();
+          _this79.limparFormSolicitacaoCirurgia();
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this77.loading = 'neutro';
+            _this79.loading = 'neutro';
           } else {
-            _this77.loading = 'erro';
+            _this79.loading = 'erro';
           }
         });
       });
@@ -41310,30 +41513,55 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     deleteSolicitacaoCirurgia: function deleteSolicitacaoCirurgia(id) {
-      var _this78 = this;
+      var _this80 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-solicitacao-cirurgia/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno23;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                _context3.next = 2;
+                return _this80.confirmarExclusao('Excluir esta solicitação de cirurgia?');
 
-        toastr['success']('Item excluído com sucesso!');
-        _this78.prontuario.solicitacaoCirurgia = (_res$data$retorno23 = res.data.retorno) !== null && _res$data$retorno23 !== void 0 ? _res$data$retorno23 : [];
+              case 2:
+                if (_context3.sent) {
+                  _context3.next = 4;
+                  break;
+                }
 
-        if (_this78.solicitacaoCirurgiaEditId == id) {
-          _this78.limparFormSolicitacaoCirurgia();
-        }
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+                return _context3.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-solicitacao-cirurgia/".concat(_this80.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno20;
+
+                  toastr['success']('Item excluído com sucesso!');
+                  _this80.prontuario.solicitacaoCirurgia = (_res$data$retorno20 = res.data.retorno) !== null && _res$data$retorno20 !== void 0 ? _res$data$retorno20 : [];
+
+                  if (_this80.solicitacaoCirurgiaEditId == id) {
+                    _this80.limparFormSolicitacaoCirurgia();
+                  }
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3);
+      }))();
     },
     atualizarPaginaSolicitacaoCirurgia: function atualizarPaginaSolicitacaoCirurgia(item) {
-      var _this79 = this;
+      var _this81 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-pagina-prontuario-solicitacao-cirurgia/".concat(this.Agendamento, "/").concat(item.id), {
         pagina: item.pagina
       }).then(function (res) {
-        var _res$data$retorno24;
+        var _res$data$retorno21;
 
-        _this79.prontuario.solicitacaoCirurgia = (_res$data$retorno24 = res.data.retorno) !== null && _res$data$retorno24 !== void 0 ? _res$data$retorno24 : [];
+        _this81.prontuario.solicitacaoCirurgia = (_res$data$retorno21 = res.data.retorno) !== null && _res$data$retorno21 !== void 0 ? _res$data$retorno21 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -41362,23 +41590,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.encaminhamentoAberto = false;
     },
     adicionarNovoEncaminhamento: function adicionarNovoEncaminhamento() {
-      var _this80 = this;
+      var _this82 = this;
 
       var nome = (this.encaminhamentoBusca || '').trim();
       if (!nome) return;
       this.saveItem('especialista', nome).then(function (novoItem) {
         if (novoItem) {
-          _this80.tabelas.especialistas.push(novoItem);
+          _this82.tabelas.especialistas.push(novoItem);
 
-          _this80.encaminhamentoBusca = novoItem.nome;
-          _this80.encaminhamentoId = novoItem.id;
+          _this82.encaminhamentoBusca = novoItem.nome;
+          _this82.encaminhamentoId = novoItem.id;
         }
 
-        _this80.encaminhamentoAberto = false;
+        _this82.encaminhamentoAberto = false;
       });
     },
     resolverIdEncaminhamento: function resolverIdEncaminhamento() {
-      var _this81 = this;
+      var _this83 = this;
 
       var nome = (this.encaminhamentoBusca || '').trim();
 
@@ -41397,9 +41625,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('especialista', nome).then(function (novoItem) {
         if (novoItem) {
-          _this81.tabelas.especialistas.push(novoItem);
+          _this83.tabelas.especialistas.push(novoItem);
 
-          _this81.encaminhamentoId = novoItem.id;
+          _this83.encaminhamentoId = novoItem.id;
         }
       });
     },
@@ -41412,37 +41640,37 @@ Alpine.data('appProntuario', function (agendamento) {
       $('textarea[name="encaminhamento_comentario"]').next('.note-editor').find('.note-editable').html('');
     },
     storeEncaminhamento: function storeEncaminhamento() {
-      var _this82 = this;
+      var _this84 = this;
 
       this.loading = 'salvando';
       this.resolverIdEncaminhamento().then(function () {
-        if (!_this82.encaminhamentoId) {
-          _this82.loading = 'neutro';
+        if (!_this84.encaminhamentoId) {
+          _this84.loading = 'neutro';
           return;
         }
 
         var comentario = $('textarea[name="encaminhamento_comentario"]').next('.note-editor').find('.note-editable').html() || '';
         var form = new FormData();
-        form.set('id_especialista', _this82.encaminhamentoId);
-        form.set('especialista', _this82.encaminhamentoBusca);
-        form.set('data', _this82.encaminhamentoData || '');
+        form.set('id_especialista', _this84.encaminhamentoId);
+        form.set('especialista', _this84.encaminhamentoBusca);
+        form.set('data', _this84.encaminhamentoData || '');
         form.set('comentario', comentario);
-        var url = _this82.encaminhamentoEditId ? "/rpclinica/json/update-prontuario-encaminhamento/".concat(_this82.Agendamento, "/").concat(_this82.encaminhamentoEditId) : "/rpclinica/json/store-prontuario-encaminhamento/".concat(_this82.Agendamento);
+        var url = _this84.encaminhamentoEditId ? "/rpclinica/json/update-prontuario-encaminhamento/".concat(_this84.Agendamento, "/").concat(_this84.encaminhamentoEditId) : "/rpclinica/json/store-prontuario-encaminhamento/".concat(_this84.Agendamento);
         axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-          var _res$data$retorno25;
+          var _res$data$retorno22;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this82.loading = 'salvo';
-          _this82.prontuario.encaminhamento = (_res$data$retorno25 = res.data.retorno) !== null && _res$data$retorno25 !== void 0 ? _res$data$retorno25 : [];
+          _this84.loading = 'salvo';
+          _this84.prontuario.encaminhamento = (_res$data$retorno22 = res.data.retorno) !== null && _res$data$retorno22 !== void 0 ? _res$data$retorno22 : [];
 
-          _this82.limparFormEncaminhamento();
+          _this84.limparFormEncaminhamento();
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this82.loading = 'neutro';
+            _this84.loading = 'neutro';
           } else {
-            _this82.loading = 'erro';
+            _this84.loading = 'erro';
           }
         });
       });
@@ -41458,30 +41686,55 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     deleteEncaminhamento: function deleteEncaminhamento(id) {
-      var _this83 = this;
+      var _this85 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-encaminhamento/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno26;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                _context4.next = 2;
+                return _this85.confirmarExclusao('Excluir este encaminhamento?');
 
-        toastr['success']('Item excluído com sucesso!');
-        _this83.prontuario.encaminhamento = (_res$data$retorno26 = res.data.retorno) !== null && _res$data$retorno26 !== void 0 ? _res$data$retorno26 : [];
+              case 2:
+                if (_context4.sent) {
+                  _context4.next = 4;
+                  break;
+                }
 
-        if (_this83.encaminhamentoEditId == id) {
-          _this83.limparFormEncaminhamento();
-        }
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+                return _context4.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-encaminhamento/".concat(_this85.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno23;
+
+                  toastr['success']('Item excluído com sucesso!');
+                  _this85.prontuario.encaminhamento = (_res$data$retorno23 = res.data.retorno) !== null && _res$data$retorno23 !== void 0 ? _res$data$retorno23 : [];
+
+                  if (_this85.encaminhamentoEditId == id) {
+                    _this85.limparFormEncaminhamento();
+                  }
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4);
+      }))();
     },
     atualizarPaginaEncaminhamento: function atualizarPaginaEncaminhamento(item) {
-      var _this84 = this;
+      var _this86 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-pagina-prontuario-encaminhamento/".concat(this.Agendamento, "/").concat(item.id), {
         pagina: item.pagina
       }).then(function (res) {
-        var _res$data$retorno27;
+        var _res$data$retorno24;
 
-        _this84.prontuario.encaminhamento = (_res$data$retorno27 = res.data.retorno) !== null && _res$data$retorno27 !== void 0 ? _res$data$retorno27 : [];
+        _this86.prontuario.encaminhamento = (_res$data$retorno24 = res.data.retorno) !== null && _res$data$retorno24 !== void 0 ? _res$data$retorno24 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -41572,7 +41825,7 @@ Alpine.data('appProntuario', function (agendamento) {
       $('.modal-salvar-protocolo-prescricao').modal('show');
     },
     salvarProtocoloPrescricao: function salvarProtocoloPrescricao() {
-      var _this85 = this;
+      var _this87 = this;
 
       var nome = (this.protocoloPrescricaoNome || '').trim();
 
@@ -41590,12 +41843,12 @@ Alpine.data('appProntuario', function (agendamento) {
       }).map(function (item) {
         clearTimeout(timers[item.id]);
         delete timers[item.id];
-        return _this85.atualizarPrescricao(item);
+        return _this87.atualizarPrescricao(item);
       });
       Promise.all(pendentes).then(function () {
-        return axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-protocolo-prescricao/".concat(_this85.Agendamento), {
+        return axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-protocolo-prescricao/".concat(_this87.Agendamento), {
           nome: nome,
-          privacidade: _this85.protocoloPrescricaoPrivacidade
+          privacidade: _this87.protocoloPrescricaoPrivacidade
         });
       }).then(function () {
         $('.modal-salvar-protocolo-prescricao').modal('hide');
@@ -41605,7 +41858,7 @@ Alpine.data('appProntuario', function (agendamento) {
 
         toastr['error']((_err$response$data$me = (_err$response = err.response) === null || _err$response === void 0 ? void 0 : (_err$response$data = _err$response.data) === null || _err$response$data === void 0 ? void 0 : _err$response$data.message) !== null && _err$response$data$me !== void 0 ? _err$response$data$me : 'Erro ao salvar protocolo.', 'Erro');
       })["finally"](function () {
-        _this85.protocoloPrescricaoSalvando = false;
+        _this87.protocoloPrescricaoSalvando = false;
       });
     },
     abrirModalCarregarProtocolos: function abrirModalCarregarProtocolos() {
@@ -41617,15 +41870,15 @@ Alpine.data('appProntuario', function (agendamento) {
       this.carregarProtocolos(false);
     },
     buscarProtocolosDebounced: function buscarProtocolosDebounced() {
-      var _this86 = this;
+      var _this88 = this;
 
       clearTimeout(this._protocolosBuscaTimer);
       this._protocolosBuscaTimer = setTimeout(function () {
-        return _this86.carregarProtocolos(false);
+        return _this88.carregarProtocolos(false);
       }, 400);
     },
     carregarProtocolos: function carregarProtocolos(maisItens) {
-      var _this87 = this;
+      var _this89 = this;
 
       var offset = maisItens ? this.protocolosLista.length : 0;
       var busca = this.protocolosBusca;
@@ -41634,22 +41887,22 @@ Alpine.data('appProntuario', function (agendamento) {
         busca: busca,
         offset: offset
       }).then(function (res) {
-        var _res$data$retorno28, _res$data$restantes;
+        var _res$data$retorno25, _res$data$restantes;
 
         // Ignora respostas de buscas antigas
-        if (busca !== _this87.protocolosBusca) return;
-        var novos = ((_res$data$retorno28 = res.data.retorno) !== null && _res$data$retorno28 !== void 0 ? _res$data$retorno28 : []).map(function (p) {
+        if (busca !== _this89.protocolosBusca) return;
+        var novos = ((_res$data$retorno25 = res.data.retorno) !== null && _res$data$retorno25 !== void 0 ? _res$data$retorno25 : []).map(function (p) {
           p._aberto = false;
           return p;
         });
-        _this87.protocolosLista = maisItens ? _this87.protocolosLista.concat(novos) : novos;
-        _this87.protocolosRestantes = (_res$data$restantes = res.data.restantes) !== null && _res$data$restantes !== void 0 ? _res$data$restantes : 0;
+        _this89.protocolosLista = maisItens ? _this89.protocolosLista.concat(novos) : novos;
+        _this89.protocolosRestantes = (_res$data$restantes = res.data.restantes) !== null && _res$data$restantes !== void 0 ? _res$data$restantes : 0;
       })["catch"](function (err) {
         var _err$response$data$me2, _err$response2, _err$response2$data;
 
         toastr['error']((_err$response$data$me2 = (_err$response2 = err.response) === null || _err$response2 === void 0 ? void 0 : (_err$response2$data = _err$response2.data) === null || _err$response2$data === void 0 ? void 0 : _err$response2$data.message) !== null && _err$response$data$me2 !== void 0 ? _err$response$data$me2 : 'Erro ao carregar protocolos.', 'Erro');
       })["finally"](function () {
-        _this87.protocolosCarregando = false;
+        _this89.protocolosCarregando = false;
       });
     },
     toggleProtocoloSelecionado: function toggleProtocoloSelecionado(protocolo) {
@@ -41657,16 +41910,16 @@ Alpine.data('appProntuario', function (agendamento) {
       if (idx === -1) this.protocolosSelecionados.push(protocolo.id);else this.protocolosSelecionados.splice(idx, 1);
     },
     aplicarProtocolosSelecionados: function aplicarProtocolosSelecionados() {
-      var _this88 = this;
+      var _this90 = this;
 
       if (!this.protocolosSelecionados.length || this.protocolosAplicando) return;
       this.protocolosAplicando = true;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/aplicar-prontuario-protocolos-prescricao/".concat(this.Agendamento), {
         protocolos: this.protocolosSelecionados
       }).then(function (res) {
-        var _res$data$retorno29;
+        var _res$data$retorno26;
 
-        _this88.prontuario.prescricoes = _this88.prepararPrescricoes((_res$data$retorno29 = res.data.retorno) !== null && _res$data$retorno29 !== void 0 ? _res$data$retorno29 : []);
+        _this90.prontuario.prescricoes = _this90.prepararPrescricoes((_res$data$retorno26 = res.data.retorno) !== null && _res$data$retorno26 !== void 0 ? _res$data$retorno26 : []);
         $('.modal-carregar-protocolos-prescricao').modal('hide');
         toastr['success']('Protocolos adicionados à prescrição!');
       })["catch"](function (err) {
@@ -41674,20 +41927,20 @@ Alpine.data('appProntuario', function (agendamento) {
 
         toastr['error']((_err$response$data$me3 = (_err$response3 = err.response) === null || _err$response3 === void 0 ? void 0 : (_err$response3$data = _err$response3.data) === null || _err$response3$data === void 0 ? void 0 : _err$response3$data.message) !== null && _err$response$data$me3 !== void 0 ? _err$response$data$me3 : 'Erro ao adicionar protocolos.', 'Erro');
       })["finally"](function () {
-        _this88.protocolosAplicando = false;
+        _this90.protocolosAplicando = false;
       });
     },
     salvarPrescricaoCampoDebounced: function salvarPrescricaoCampoDebounced(item) {
-      var _this89 = this;
+      var _this91 = this;
 
       if (!this._prescricaoUpdateTimers) this._prescricaoUpdateTimers = {};
       clearTimeout(this._prescricaoUpdateTimers[item.id]);
       this._prescricaoUpdateTimers[item.id] = setTimeout(function () {
-        _this89.atualizarPrescricao(item);
+        _this91.atualizarPrescricao(item);
       }, 600);
     },
     buscarMedicamentoDigitado: function buscarMedicamentoDigitado() {
-      var _this90 = this;
+      var _this92 = this;
 
       this.prescricaoAberto = true;
       clearTimeout(this._prescricaoSearchTimer);
@@ -41699,17 +41952,17 @@ Alpine.data('appProntuario', function (agendamento) {
       }
 
       this._prescricaoSearchTimer = setTimeout(function () {
-        _this90.prescricaoBuscando = true;
+        _this92.prescricaoBuscando = true;
         axios__WEBPACK_IMPORTED_MODULE_0___default().post('/rpclinica/json/buscar-medicamento', {
           termo: termo
         }).then(function (res) {
           var _res$data$grupos;
 
-          _this90.prescricaoGrupos = (_res$data$grupos = res.data.grupos) !== null && _res$data$grupos !== void 0 ? _res$data$grupos : [];
+          _this92.prescricaoGrupos = (_res$data$grupos = res.data.grupos) !== null && _res$data$grupos !== void 0 ? _res$data$grupos : [];
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
         })["finally"](function () {
-          _this90.prescricaoBuscando = false;
+          _this92.prescricaoBuscando = false;
         });
       }, 400);
     },
@@ -41762,7 +42015,7 @@ Alpine.data('appProntuario', function (agendamento) {
           _payload$oftalmologic,
           _payload$olho,
           _payload$via,
-          _this91 = this;
+          _this93 = this;
 
       var form = new FormData();
       form.set('id_medicamento', (_payload$id_medicamen = payload.id_medicamento) !== null && _payload$id_medicamen !== void 0 ? _payload$id_medicamen : '');
@@ -41775,13 +42028,13 @@ Alpine.data('appProntuario', function (agendamento) {
       form.set('olho', (_payload$olho = payload.olho) !== null && _payload$olho !== void 0 ? _payload$olho : '');
       form.set('via', (_payload$via = payload.via) !== null && _payload$via !== void 0 ? _payload$via : '');
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-prescricao/".concat(this.Agendamento), form).then(function (res) {
-        var _res$data$retorno30;
+        var _res$data$retorno27;
 
         toastr['success']('Medicamento adicionado com sucesso!');
-        _this91.prontuario.prescricoes = _this91.prepararPrescricoes((_res$data$retorno30 = res.data.retorno) !== null && _res$data$retorno30 !== void 0 ? _res$data$retorno30 : []);
-        _this91.prescricaoBusca = '';
-        _this91.prescricaoGrupos = [];
-        _this91.prescricaoAberto = false;
+        _this93.prontuario.prescricoes = _this93.prepararPrescricoes((_res$data$retorno27 = res.data.retorno) !== null && _res$data$retorno27 !== void 0 ? _res$data$retorno27 : []);
+        _this93.prescricaoBusca = '';
+        _this93.prescricaoGrupos = [];
+        _this93.prescricaoAberto = false;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -41806,16 +42059,41 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     deletePrescricao: function deletePrescricao(id) {
-      var _this92 = this;
+      var _this94 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-prescricao/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno31;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                _context5.next = 2;
+                return _this94.confirmarExclusao('Excluir este medicamento da prescrição?');
 
-        toastr['success']('Item excluído com sucesso!');
-        _this92.prontuario.prescricoes = _this92.prepararPrescricoes((_res$data$retorno31 = res.data.retorno) !== null && _res$data$retorno31 !== void 0 ? _res$data$retorno31 : []);
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+              case 2:
+                if (_context5.sent) {
+                  _context5.next = 4;
+                  break;
+                }
+
+                return _context5.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-prescricao/".concat(_this94.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno28;
+
+                  toastr['success']('Item excluído com sucesso!');
+                  _this94.prontuario.prescricoes = _this94.prepararPrescricoes((_res$data$retorno28 = res.data.retorno) !== null && _res$data$retorno28 !== void 0 ? _res$data$retorno28 : []);
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5);
+      }))();
     },
     // Solicitação de exames
     solicitacaoExameFiltrados: function solicitacaoExameFiltrados() {
@@ -41826,7 +42104,7 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     selecionarSolicitacaoExame: function selecionarSolicitacaoExame(item) {
-      var _this93 = this;
+      var _this95 = this;
 
       this.solicitacaoExameAberto = false;
       this.solicitacaoExameBusca = '';
@@ -41834,80 +42112,80 @@ Alpine.data('appProntuario', function (agendamento) {
         id_exame: item.id,
         exame: item.nm_exame
       }).then(function (res) {
-        var _res$data$retorno32;
+        var _res$data$retorno29;
 
-        _this93.prontuario.solicitacaoExames = (_res$data$retorno32 = res.data.retorno) !== null && _res$data$retorno32 !== void 0 ? _res$data$retorno32 : [];
+        _this95.prontuario.solicitacaoExames = (_res$data$retorno29 = res.data.retorno) !== null && _res$data$retorno29 !== void 0 ? _res$data$retorno29 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     atualizarSolicitacaoExame: function atualizarSolicitacaoExame(item) {
-      var _this94 = this;
+      var _this96 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-prontuario-solicitacao-exame/".concat(this.Agendamento, "/").concat(item.id), {
         lateralidade: item.lateralidade,
         comentario: item.comentario,
         pagina: item.pagina
       }).then(function (res) {
-        var _res$data$retorno33;
+        var _res$data$retorno30;
 
-        _this94.prontuario.solicitacaoExames = (_res$data$retorno33 = res.data.retorno) !== null && _res$data$retorno33 !== void 0 ? _res$data$retorno33 : [];
+        _this96.prontuario.solicitacaoExames = (_res$data$retorno30 = res.data.retorno) !== null && _res$data$retorno30 !== void 0 ? _res$data$retorno30 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     salvarComentarioSolicitacaoExame: function salvarComentarioSolicitacaoExame(item) {
-      var _this95 = this;
+      var _this97 = this;
 
       clearTimeout(this._solicitacaoExameComentarioTimer);
       this._solicitacaoExameComentarioTimer = setTimeout(function () {
-        _this95.atualizarSolicitacaoExame(item);
+        _this97.atualizarSolicitacaoExame(item);
       }, 800);
     },
     removerSolicitacaoExame: function removerSolicitacaoExame(id) {
-      var _this96 = this;
+      var _this98 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-solicitacao-exame/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno34;
+        var _res$data$retorno31;
 
-        _this96.prontuario.solicitacaoExames = (_res$data$retorno34 = res.data.retorno) !== null && _res$data$retorno34 !== void 0 ? _res$data$retorno34 : [];
+        _this98.prontuario.solicitacaoExames = (_res$data$retorno31 = res.data.retorno) !== null && _res$data$retorno31 !== void 0 ? _res$data$retorno31 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     limparSolicitacaoExames: function limparSolicitacaoExames() {
-      var _this97 = this;
+      var _this99 = this;
 
       if (!confirm('Remover todos os exames desta solicitação?')) return;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/clear-prontuario-solicitacao-exames/".concat(this.Agendamento)).then(function (res) {
-        var _res$data$retorno35;
+        var _res$data$retorno32;
 
-        _this97.prontuario.solicitacaoExames = (_res$data$retorno35 = res.data.retorno) !== null && _res$data$retorno35 !== void 0 ? _res$data$retorno35 : [];
-        _this97.solicitacaoExamesBulkPagina = '';
+        _this99.prontuario.solicitacaoExames = (_res$data$retorno32 = res.data.retorno) !== null && _res$data$retorno32 !== void 0 ? _res$data$retorno32 : [];
+        _this99.solicitacaoExamesBulkPagina = '';
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     aplicarBulkPaginaSolicitacaoExames: function aplicarBulkPaginaSolicitacaoExames() {
-      var _this98 = this;
+      var _this100 = this;
 
       if (!this.solicitacaoExamesBulkPagina) return;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/bulk-pagina-prontuario-solicitacao-exames/".concat(this.Agendamento), {
         pagina: this.solicitacaoExamesBulkPagina
       }).then(function (res) {
-        var _res$data$retorno36;
+        var _res$data$retorno33;
 
-        _this98.prontuario.solicitacaoExames = (_res$data$retorno36 = res.data.retorno) !== null && _res$data$retorno36 !== void 0 ? _res$data$retorno36 : [];
+        _this100.prontuario.solicitacaoExames = (_res$data$retorno33 = res.data.retorno) !== null && _res$data$retorno33 !== void 0 ? _res$data$retorno33 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     salvarObservacaoSolicitacaoExames: function salvarObservacaoSolicitacaoExames() {
-      var _this99 = this;
+      var _this101 = this;
 
       clearTimeout(this._solicitacaoExamesObsTimer);
       this._solicitacaoExamesObsTimer = setTimeout(function () {
-        _this99.saveText('bloco-solicitacao-exames', JSON.stringify(_this99.solicitacaoExamesObservacao));
+        _this101.saveText('bloco-solicitacao-exames', JSON.stringify(_this101.solicitacaoExamesObservacao));
       }, 1000);
     },
     // Pacotes de exames
@@ -41929,15 +42207,15 @@ Alpine.data('appProntuario', function (agendamento) {
       if (idx === -1) this.pacotesExamesSelecionados.push(id);else this.pacotesExamesSelecionados.splice(idx, 1);
     },
     usarPacotesNaConsulta: function usarPacotesNaConsulta() {
-      var _this100 = this;
+      var _this102 = this;
 
       if (!this.pacotesExamesSelecionados.length) return;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/aplicar-pacote-prontuario-solicitacao-exames/".concat(this.Agendamento), {
         pacote_ids: this.pacotesExamesSelecionados
       }).then(function (res) {
-        var _res$data$retorno37;
+        var _res$data$retorno34;
 
-        _this100.prontuario.solicitacaoExames = (_res$data$retorno37 = res.data.retorno) !== null && _res$data$retorno37 !== void 0 ? _res$data$retorno37 : [];
+        _this102.prontuario.solicitacaoExames = (_res$data$retorno34 = res.data.retorno) !== null && _res$data$retorno34 !== void 0 ? _res$data$retorno34 : [];
         $('.modal-pacotes-exames').modal('hide');
         toastr['success']('Exames do pacote adicionados!');
       })["catch"](function (err) {
@@ -41945,14 +42223,14 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     excluirPacoteExame: function excluirPacoteExame(id) {
-      var _this101 = this;
+      var _this103 = this;
 
       if (!confirm('Excluir este pacote?')) return;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-pacote-exames/".concat(id)).then(function (res) {
-        var _res$data$retorno38;
+        var _res$data$retorno35;
 
-        _this101.tabelas.pacotesExames = (_res$data$retorno38 = res.data.retorno) !== null && _res$data$retorno38 !== void 0 ? _res$data$retorno38 : [];
-        _this101.pacotesExamesSelecionados = _this101.pacotesExamesSelecionados.filter(function (pid) {
+        _this103.tabelas.pacotesExames = (_res$data$retorno35 = res.data.retorno) !== null && _res$data$retorno35 !== void 0 ? _res$data$retorno35 : [];
+        _this103.pacotesExamesSelecionados = _this103.pacotesExamesSelecionados.filter(function (pid) {
           return pid != id;
         });
       })["catch"](function (err) {
@@ -42007,7 +42285,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.modalPacoteExameItens.splice(index, 1);
     },
     salvarPacoteExame: function salvarPacoteExame() {
-      var _this102 = this;
+      var _this104 = this;
 
       var nome = (this.modalPacoteExameNome || '').trim();
 
@@ -42028,10 +42306,10 @@ Alpine.data('appProntuario', function (agendamento) {
       };
       var url = this.modalPacoteExameModo === 'editar' ? "/rpclinica/json/update-prontuario-pacote-exames/".concat(this.modalPacoteExameId) : "/rpclinica/json/store-prontuario-pacote-exames";
       axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, payload).then(function (res) {
-        var _res$data$retorno39;
+        var _res$data$retorno36;
 
-        _this102.tabelas.pacotesExames = (_res$data$retorno39 = res.data.retorno) !== null && _res$data$retorno39 !== void 0 ? _res$data$retorno39 : [];
-        _this102.pacotesExamesModalView = 'lista';
+        _this104.tabelas.pacotesExames = (_res$data$retorno36 = res.data.retorno) !== null && _res$data$retorno36 !== void 0 ? _res$data$retorno36 : [];
+        _this104.pacotesExamesModalView = 'lista';
         toastr['success']('Pacote salvo com sucesso!');
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
@@ -42113,7 +42391,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.tratamentoLateralidade = 'ambos';
     },
     storeTratamento: function storeTratamento() {
-      var _this103 = this;
+      var _this105 = this;
 
       if (!this.tratamentoTipo) return;
       var payload = {
@@ -42131,28 +42409,28 @@ Alpine.data('appProntuario', function (agendamento) {
       };
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-tratamento/".concat(this.Agendamento), payload).then(function (res) {
         toastr['success']('Tratamento adicionado com sucesso!');
-        _this103.prontuario.tratamentos = _this103.prepararTratamentos(res.data.retorno);
+        _this105.prontuario.tratamentos = _this105.prepararTratamentos(res.data.retorno);
 
-        _this103.limparFormTratamento();
+        _this105.limparFormTratamento();
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     toggleEmAndamentoTratamento: function toggleEmAndamentoTratamento(tratamento) {
-      var _this104 = this;
+      var _this106 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/toggle-em-andamento-prontuario-tratamento/".concat(this.Agendamento, "/").concat(tratamento.id)).then(function (res) {
-        _this104.prontuario.tratamentos = _this104.prepararTratamentos(res.data.retorno);
+        _this106.prontuario.tratamentos = _this106.prepararTratamentos(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     deleteTratamento: function deleteTratamento(id) {
-      var _this105 = this;
+      var _this107 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-tratamento/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
         toastr['success']('Tratamento excluído com sucesso!');
-        _this105.prontuario.tratamentos = _this105.prepararTratamentos(res.data.retorno);
+        _this107.prontuario.tratamentos = _this107.prepararTratamentos(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -42230,7 +42508,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.tratamentoDoseEditProcedimentoAberto = false;
     },
     confirmarDoseTratamento: function confirmarDoseTratamento(tratamento) {
-      var _this106 = this;
+      var _this108 = this;
 
       if (!this.tratamentoDoseEditando) return;
       var payload = {
@@ -42245,23 +42523,23 @@ Alpine.data('appProntuario', function (agendamento) {
       };
       var url = this.tratamentoDoseEditando.doseId ? "/rpclinica/json/update-dose-prontuario-tratamento/".concat(this.Agendamento, "/").concat(this.tratamentoDoseEditando.doseId) : "/rpclinica/json/add-dose-prontuario-tratamento/".concat(this.Agendamento, "/").concat(this.tratamentoDoseEditando.tratamentoId);
       axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, payload).then(function (res) {
-        _this106.prontuario.tratamentos = _this106.prepararTratamentos(res.data.retorno);
-        _this106.tratamentoDoseEditando = null;
+        _this108.prontuario.tratamentos = _this108.prepararTratamentos(res.data.retorno);
+        _this108.tratamentoDoseEditando = null;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     removerDoseTratamento: function removerDoseTratamento(id) {
-      var _this107 = this;
+      var _this109 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-dose-prontuario-tratamento/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        _this107.prontuario.tratamentos = _this107.prepararTratamentos(res.data.retorno);
+        _this109.prontuario.tratamentos = _this109.prepararTratamentos(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     selecionarTemplateTratamento: function selecionarTemplateTratamento(tratamento) {
-      var _this108 = this;
+      var _this110 = this;
 
       var template = this.tabelas.templatesTratamento.find(function (t) {
         return t.id == tratamento._templateSelecionadoId;
@@ -42274,22 +42552,22 @@ Alpine.data('appProntuario', function (agendamento) {
         outras_informacoes: conteudo,
         id_template_tratamento: idTemplate
       }).then(function (res) {
-        _this108.prontuario.tratamentos = _this108.prepararTratamentos(res.data.retorno);
+        _this110.prontuario.tratamentos = _this110.prepararTratamentos(res.data.retorno);
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     salvarOutrasInformacoesTratamento: function salvarOutrasInformacoesTratamento(tratamento) {
-      var _this109 = this;
+      var _this111 = this;
 
       if (!this._tratamentoOutrasInfoTimers) this._tratamentoOutrasInfoTimers = {};
       clearTimeout(this._tratamentoOutrasInfoTimers[tratamento.id]);
       this._tratamentoOutrasInfoTimers[tratamento.id] = setTimeout(function () {
-        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-outras-informacoes-prontuario-tratamento/".concat(_this109.Agendamento, "/").concat(tratamento.id), {
+        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-outras-informacoes-prontuario-tratamento/".concat(_this111.Agendamento, "/").concat(tratamento.id), {
           outras_informacoes: tratamento.outras_informacoes,
           id_template_tratamento: tratamento.id_template_tratamento
         }).then(function (res) {
-          _this109.prontuario.tratamentos = _this109.prepararTratamentos(res.data.retorno);
+          _this111.prontuario.tratamentos = _this111.prepararTratamentos(res.data.retorno);
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
         });
@@ -42304,7 +42582,7 @@ Alpine.data('appProntuario', function (agendamento) {
       $('.modal-template-tratamento').modal('show');
     },
     salvarModalTemplateTratamento: function salvarModalTemplateTratamento() {
-      var _this110 = this;
+      var _this112 = this;
 
       var nome = (this.modalTemplateTratamentoNome || '').trim();
 
@@ -42320,24 +42598,24 @@ Alpine.data('appProntuario', function (agendamento) {
       }).then(function (res) {
         var item = res.data.retorno;
 
-        if (_this110.modalTemplateTratamentoModo === 'editar') {
-          var idx = _this110.tabelas.templatesTratamento.findIndex(function (t) {
+        if (_this112.modalTemplateTratamentoModo === 'editar') {
+          var idx = _this112.tabelas.templatesTratamento.findIndex(function (t) {
             return t.id == item.id;
           });
 
-          if (idx !== -1) _this110.tabelas.templatesTratamento.splice(idx, 1, item);
+          if (idx !== -1) _this112.tabelas.templatesTratamento.splice(idx, 1, item);
         } else {
-          _this110.tabelas.templatesTratamento.push(item);
+          _this112.tabelas.templatesTratamento.push(item);
         }
 
-        var tratamento = _this110.prontuario.tratamentos.find(function (t) {
-          return t.id == _this110.modalTemplateTratamentoAlvoId;
+        var tratamento = _this112.prontuario.tratamentos.find(function (t) {
+          return t.id == _this112.modalTemplateTratamentoAlvoId;
         });
 
         if (tratamento) {
           tratamento._templateSelecionadoId = item.id;
 
-          _this110.selecionarTemplateTratamento(tratamento);
+          _this112.selecionarTemplateTratamento(tratamento);
         }
 
         $('.modal-template-tratamento').modal('hide');
@@ -42354,10 +42632,10 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     apaQuickFiltrados: function apaQuickFiltrados() {
-      var _this111 = this;
+      var _this113 = this;
 
       return this.apaQuickList.filter(function (nome) {
-        return !_this111.apaJaAdicionado(nome);
+        return !_this113.apaJaAdicionado(nome);
       });
     },
     apaExamesFiltrados: function apaExamesFiltrados() {
@@ -42368,16 +42646,16 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     adicionarApa: function adicionarApa(idExame, exame) {
-      var _this112 = this;
+      var _this114 = this;
 
       if (this.apaJaAdicionado(exame)) return;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/store-prontuario-apa/".concat(this.Agendamento), {
         id_exame: idExame !== null && idExame !== void 0 ? idExame : null,
         exame: exame
       }).then(function (res) {
-        var _res$data$retorno40;
+        var _res$data$retorno37;
 
-        _this112.prontuario.apa = (_res$data$retorno40 = res.data.retorno) !== null && _res$data$retorno40 !== void 0 ? _res$data$retorno40 : [];
+        _this114.prontuario.apa = (_res$data$retorno37 = res.data.retorno) !== null && _res$data$retorno37 !== void 0 ? _res$data$retorno37 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -42395,12 +42673,12 @@ Alpine.data('appProntuario', function (agendamento) {
       this.apaAberto = false;
     },
     removerApa: function removerApa(id) {
-      var _this113 = this;
+      var _this115 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-apa/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno41;
+        var _res$data$retorno38;
 
-        _this113.prontuario.apa = (_res$data$retorno41 = res.data.retorno) !== null && _res$data$retorno41 !== void 0 ? _res$data$retorno41 : [];
+        _this115.prontuario.apa = (_res$data$retorno38 = res.data.retorno) !== null && _res$data$retorno38 !== void 0 ? _res$data$retorno38 : [];
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
@@ -42426,23 +42704,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosAnestesiaAberto = false;
     },
     adicionarNovaDadosAnestesia: function adicionarNovaDadosAnestesia() {
-      var _this114 = this;
+      var _this116 = this;
 
       var descricao = (this.dadosAnestesiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('anestesia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this114.tabelas.anestesias.push(novoItem);
+          _this116.tabelas.anestesias.push(novoItem);
 
-          _this114.dadosAnestesiaBusca = novoItem.nm_anestesia;
-          _this114.dadosAnestesiaId = novoItem.id;
+          _this116.dadosAnestesiaBusca = novoItem.nm_anestesia;
+          _this116.dadosAnestesiaId = novoItem.id;
         }
 
-        _this114.dadosAnestesiaAberto = false;
+        _this116.dadosAnestesiaAberto = false;
       });
     },
     resolverIdDadosAnestesia: function resolverIdDadosAnestesia() {
-      var _this115 = this;
+      var _this117 = this;
 
       var descricao = (this.dadosAnestesiaBusca || '').trim();
 
@@ -42461,9 +42739,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('anestesia', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this115.tabelas.anestesias.push(novoItem);
+          _this117.tabelas.anestesias.push(novoItem);
 
-          _this115.dadosAnestesiaId = novoItem.id;
+          _this117.dadosAnestesiaId = novoItem.id;
         }
       });
     },
@@ -42475,35 +42753,35 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosAnestesiaEditId = null;
     },
     storeDadosAnestesia: function storeDadosAnestesia() {
-      var _this116 = this;
+      var _this118 = this;
 
       this.loading = 'salvando';
       this.resolverIdDadosAnestesia().then(function () {
-        if (!_this116.dadosAnestesiaId) {
-          _this116.loading = 'neutro';
+        if (!_this118.dadosAnestesiaId) {
+          _this118.loading = 'neutro';
           return;
         }
 
         var form = new FormData();
-        form.set('id_anestesia', _this116.dadosAnestesiaId);
-        form.set('anestesia', _this116.dadosAnestesiaBusca);
-        form.set('anestesista', _this116.dadosAnestesiaAnestesista);
-        var url = _this116.dadosAnestesiaEditId ? "/rpclinica/json/update-prontuario-dados-anestesia/".concat(_this116.Agendamento, "/").concat(_this116.dadosAnestesiaEditId) : "/rpclinica/json/store-prontuario-dados-anestesia/".concat(_this116.Agendamento);
+        form.set('id_anestesia', _this118.dadosAnestesiaId);
+        form.set('anestesia', _this118.dadosAnestesiaBusca);
+        form.set('anestesista', _this118.dadosAnestesiaAnestesista);
+        var url = _this118.dadosAnestesiaEditId ? "/rpclinica/json/update-prontuario-dados-anestesia/".concat(_this118.Agendamento, "/").concat(_this118.dadosAnestesiaEditId) : "/rpclinica/json/store-prontuario-dados-anestesia/".concat(_this118.Agendamento);
         axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-          var _res$data$retorno42;
+          var _res$data$retorno39;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this116.loading = 'salvo';
-          _this116.prontuario.dadosAnestesia = (_res$data$retorno42 = res.data.retorno) !== null && _res$data$retorno42 !== void 0 ? _res$data$retorno42 : [];
+          _this118.loading = 'salvo';
+          _this118.prontuario.dadosAnestesia = (_res$data$retorno39 = res.data.retorno) !== null && _res$data$retorno39 !== void 0 ? _res$data$retorno39 : [];
 
-          _this116.limparFormDadosAnestesia();
+          _this118.limparFormDadosAnestesia();
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this116.loading = 'neutro';
+            _this118.loading = 'neutro';
           } else {
-            _this116.loading = 'erro';
+            _this118.loading = 'erro';
           }
         });
       });
@@ -42516,16 +42794,16 @@ Alpine.data('appProntuario', function (agendamento) {
       this.dadosAnestesiaAberto = false;
     },
     deleteDadosAnestesia: function deleteDadosAnestesia(id) {
-      var _this117 = this;
+      var _this119 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-dados-anestesia/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno43;
+        var _res$data$retorno40;
 
         toastr['success']('Anestesia excluída com sucesso!');
-        _this117.prontuario.dadosAnestesia = (_res$data$retorno43 = res.data.retorno) !== null && _res$data$retorno43 !== void 0 ? _res$data$retorno43 : [];
+        _this119.prontuario.dadosAnestesia = (_res$data$retorno40 = res.data.retorno) !== null && _res$data$retorno40 !== void 0 ? _res$data$retorno40 : [];
 
-        if (_this117.dadosAnestesiaEditId == id) {
-          _this117.limparFormDadosAnestesia();
+        if (_this119.dadosAnestesiaEditId == id) {
+          _this119.limparFormDadosAnestesia();
         }
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
@@ -42552,19 +42830,19 @@ Alpine.data('appProntuario', function (agendamento) {
       this.produtoUtilizadoAberto = false;
     },
     adicionarNovoProdutoUtilizado: function adicionarNovoProdutoUtilizado() {
-      var _this118 = this;
+      var _this120 = this;
 
       var descricao = (this.produtoUtilizadoBusca || '').trim();
       if (!descricao) return;
       this.saveItem('produto', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this118.tabelas.produtosOlho.push(novoItem);
+          _this120.tabelas.produtosOlho.push(novoItem);
 
-          _this118.produtoUtilizadoBusca = novoItem.nm_produto;
-          _this118.produtoUtilizadoId = novoItem.id;
+          _this120.produtoUtilizadoBusca = novoItem.nm_produto;
+          _this120.produtoUtilizadoId = novoItem.id;
         }
 
-        _this118.produtoUtilizadoAberto = false;
+        _this120.produtoUtilizadoAberto = false;
       });
     },
     limparFormProdutoUtilizado: function limparFormProdutoUtilizado() {
@@ -42575,7 +42853,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this.produtoUtilizadoEditId = null;
     },
     storeProdutoUtilizado: function storeProdutoUtilizado() {
-      var _this119 = this;
+      var _this121 = this;
 
       if (!this.produtoUtilizadoId) return;
       this.loading = 'salvando';
@@ -42585,20 +42863,20 @@ Alpine.data('appProntuario', function (agendamento) {
       form.set('quantidade', this.produtoUtilizadoQuantidade);
       var url = this.produtoUtilizadoEditId ? "/rpclinica/json/update-prontuario-produto-utilizado/".concat(this.Agendamento, "/").concat(this.produtoUtilizadoEditId) : "/rpclinica/json/store-prontuario-produto-utilizado/".concat(this.Agendamento);
       axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-        var _res$data$retorno44;
+        var _res$data$retorno41;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this119.loading = 'salvo';
-        _this119.prontuario.produtosUtilizados = (_res$data$retorno44 = res.data.retorno) !== null && _res$data$retorno44 !== void 0 ? _res$data$retorno44 : [];
+        _this121.loading = 'salvo';
+        _this121.prontuario.produtosUtilizados = (_res$data$retorno41 = res.data.retorno) !== null && _res$data$retorno41 !== void 0 ? _res$data$retorno41 : [];
 
-        _this119.limparFormProdutoUtilizado();
+        _this121.limparFormProdutoUtilizado();
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this119.loading = 'neutro';
+          _this121.loading = 'neutro';
         } else {
-          _this119.loading = 'erro';
+          _this121.loading = 'erro';
         }
       });
     },
@@ -42612,20 +42890,45 @@ Alpine.data('appProntuario', function (agendamento) {
       this.produtoUtilizadoAberto = false;
     },
     deleteProdutoUtilizado: function deleteProdutoUtilizado(id) {
-      var _this120 = this;
+      var _this122 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-produto-utilizado/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno45;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                _context6.next = 2;
+                return _this122.confirmarExclusao('Excluir este produto utilizado?');
 
-        toastr['success']('Produto excluído com sucesso!');
-        _this120.prontuario.produtosUtilizados = (_res$data$retorno45 = res.data.retorno) !== null && _res$data$retorno45 !== void 0 ? _res$data$retorno45 : [];
+              case 2:
+                if (_context6.sent) {
+                  _context6.next = 4;
+                  break;
+                }
 
-        if (_this120.produtoUtilizadoEditId == id) {
-          _this120.limparFormProdutoUtilizado();
-        }
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+                return _context6.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-produto-utilizado/".concat(_this122.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno42;
+
+                  toastr['success']('Produto excluído com sucesso!');
+                  _this122.prontuario.produtosUtilizados = (_res$data$retorno42 = res.data.retorno) !== null && _res$data$retorno42 !== void 0 ? _res$data$retorno42 : [];
+
+                  if (_this122.produtoUtilizadoEditId == id) {
+                    _this122.limparFormProdutoUtilizado();
+                  }
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6);
+      }))();
     },
     // Patologia a ser tratada
     patologiaFiltradas: function patologiaFiltradas() {
@@ -42648,23 +42951,23 @@ Alpine.data('appProntuario', function (agendamento) {
       this.patologiaAberto = false;
     },
     adicionarNovaPatologia: function adicionarNovaPatologia() {
-      var _this121 = this;
+      var _this123 = this;
 
       var descricao = (this.patologiaBusca || '').trim();
       if (!descricao) return;
       this.saveItem('antecedente', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this121.tabelas.antecedentes.push(novoItem);
+          _this123.tabelas.antecedentes.push(novoItem);
 
-          _this121.patologiaBusca = novoItem.descricao;
-          _this121.patologiaId = novoItem.id;
+          _this123.patologiaBusca = novoItem.descricao;
+          _this123.patologiaId = novoItem.id;
         }
 
-        _this121.patologiaAberto = false;
+        _this123.patologiaAberto = false;
       });
     },
     resolverIdPatologia: function resolverIdPatologia() {
-      var _this122 = this;
+      var _this124 = this;
 
       var descricao = (this.patologiaBusca || '').trim();
 
@@ -42683,9 +42986,9 @@ Alpine.data('appProntuario', function (agendamento) {
 
       return this.saveItem('antecedente', descricao).then(function (novoItem) {
         if (novoItem) {
-          _this122.tabelas.antecedentes.push(novoItem);
+          _this124.tabelas.antecedentes.push(novoItem);
 
-          _this122.patologiaId = novoItem.id;
+          _this124.patologiaId = novoItem.id;
         }
       });
     },
@@ -42698,36 +43001,36 @@ Alpine.data('appProntuario', function (agendamento) {
       this.patologiaEditId = null;
     },
     storePatologiaTratada: function storePatologiaTratada() {
-      var _this123 = this;
+      var _this125 = this;
 
       this.loading = 'salvando';
       this.resolverIdPatologia().then(function () {
-        if (!_this123.patologiaId) {
-          _this123.loading = 'neutro';
+        if (!_this125.patologiaId) {
+          _this125.loading = 'neutro';
           return;
         }
 
         var form = new FormData();
-        form.set('id_antecedente', _this123.patologiaId);
-        form.set('patologia', _this123.patologiaBusca);
-        form.set('lateralidade', _this123.patologiaLateralidade);
-        form.set('comentario', _this123.patologiaComentario);
-        var url = _this123.patologiaEditId ? "/rpclinica/json/update-prontuario-patologia-tratada/".concat(_this123.Agendamento, "/").concat(_this123.patologiaEditId) : "/rpclinica/json/store-prontuario-patologia-tratada/".concat(_this123.Agendamento);
+        form.set('id_antecedente', _this125.patologiaId);
+        form.set('patologia', _this125.patologiaBusca);
+        form.set('lateralidade', _this125.patologiaLateralidade);
+        form.set('comentario', _this125.patologiaComentario);
+        var url = _this125.patologiaEditId ? "/rpclinica/json/update-prontuario-patologia-tratada/".concat(_this125.Agendamento, "/").concat(_this125.patologiaEditId) : "/rpclinica/json/store-prontuario-patologia-tratada/".concat(_this125.Agendamento);
         axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, form).then(function (res) {
-          var _res$data$retorno46;
+          var _res$data$retorno43;
 
           toastr['success']('Formulario atualizado com sucesso!');
-          _this123.loading = 'salvo';
-          _this123.prontuario.patologiaTratada = (_res$data$retorno46 = res.data.retorno) !== null && _res$data$retorno46 !== void 0 ? _res$data$retorno46 : [];
+          _this125.loading = 'salvo';
+          _this125.prontuario.patologiaTratada = (_res$data$retorno43 = res.data.retorno) !== null && _res$data$retorno43 !== void 0 ? _res$data$retorno43 : [];
 
-          _this123.limparFormPatologia();
+          _this125.limparFormPatologia();
         })["catch"](function (err) {
           toastr['error'](err.response.data.message, 'Erro');
 
           if (err.response.data.notice == true) {
-            _this123.loading = 'neutro';
+            _this125.loading = 'neutro';
           } else {
-            _this123.loading = 'erro';
+            _this125.loading = 'erro';
           }
         });
       });
@@ -42741,22 +43044,343 @@ Alpine.data('appProntuario', function (agendamento) {
       this.patologiaAberto = false;
     },
     deletePatologiaTratada: function deletePatologiaTratada(id) {
-      var _this124 = this;
+      var _this126 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-patologia-tratada/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno47;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+        return _regeneratorRuntime().wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                _context7.next = 2;
+                return _this126.confirmarExclusao('Excluir esta patologia?');
 
-        toastr['success']('Patologia excluída com sucesso!');
-        _this124.prontuario.patologiaTratada = (_res$data$retorno47 = res.data.retorno) !== null && _res$data$retorno47 !== void 0 ? _res$data$retorno47 : [];
+              case 2:
+                if (_context7.sent) {
+                  _context7.next = 4;
+                  break;
+                }
 
-        if (_this124.patologiaEditId == id) {
-          _this124.limparFormPatologia();
-        }
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+                return _context7.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-patologia-tratada/".concat(_this126.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno44;
+
+                  toastr['success']('Patologia excluída com sucesso!');
+                  _this126.prontuario.patologiaTratada = (_res$data$retorno44 = res.data.retorno) !== null && _res$data$retorno44 !== void 0 ? _res$data$retorno44 : [];
+
+                  if (_this126.patologiaEditId == id) {
+                    _this126.limparFormPatologia();
+                  }
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context7.stop();
+            }
+          }
+        }, _callee7);
+      }))();
     },
     // Anotação cirúrgica
+    // ---------- Retorno ----------
+    retornoData: '',
+    retornoPeriodos: [{
+      label: '1 semana',
+      dias: 7
+    }, {
+      label: '1 mês',
+      meses: 1
+    }, {
+      label: '3 meses',
+      meses: 3
+    }, {
+      label: '6 meses',
+      meses: 6
+    }, {
+      label: '1 ano',
+      meses: 12
+    }],
+    // Data (Y-m-d, horário local) a partir de hoje somando o período
+    calcularDataRetorno: function calcularDataRetorno(periodo) {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      if (periodo.dias) d.setDate(d.getDate() + periodo.dias);
+
+      if (periodo.meses) {
+        var dia = d.getDate();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + periodo.meses); // Evita estourar para o mês seguinte (ex.: 31/01 + 1 mês = 28/02)
+
+        var ultimoDia = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(dia, ultimoDia));
+      }
+
+      var mm = String(d.getMonth() + 1).padStart(2, '0');
+      var dd = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + mm + '-' + dd;
+    },
+    definirRetornoPeriodo: function definirRetornoPeriodo(periodo) {
+      this.retornoData = this.calcularDataRetorno(periodo);
+      this.salvarRetorno();
+    },
+    salvarRetorno: function salvarRetorno() {
+      this.saveText('bloco-retorno', this.retornoData || '');
+    },
+    // ---------- Atestados / Declarações ----------
+    pacienteCpf: '',
+    atestadoLocais: ['Curso', 'Escola', 'Faculdade', 'Trabalho'],
+    atestados: {
+      afastamento: {
+        ativo: false,
+        data: '',
+        cpf: '',
+        periodo: '',
+        cd_cid: '',
+        ds_cid: '',
+        locais: []
+      },
+      comparecimento: {
+        ativo: false,
+        data: '',
+        chegada: '',
+        saida: ''
+      },
+      acompanhante: {
+        ativo: false,
+        nome: '',
+        cpf: ''
+      },
+      // data = comparecimento.data
+      maisInformacoes: ''
+    },
+    _hojeISO: function _hojeISO() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    },
+    _horaAtual: function _horaAtual(offsetMin) {
+      var d = new Date(Date.now() + (offsetMin || 0) * 60000);
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    },
+    mascaraCpf: function mascaraCpf(valor) {
+      var n = String(valor || '').replace(/\D/g, '').slice(0, 11);
+      return n.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    },
+    cidPredominante: function cidPredominante() {
+      return (this.prontuario.cids || []).find(function (c) {
+        return c.predominante;
+      }) || (this.prontuario.cids || [])[0] || null;
+    },
+    // Campo CID do atestado: busca igual ao "Informe o CID" do bloco CID
+    atestadoCidBusca: '',
+    atestadoCidResultados: [],
+    atestadoCidAberto: false,
+    _textoCidAtestado: function _textoCidAtestado() {
+      var af = this.atestados.afastamento;
+      return af.cd_cid ? af.cd_cid + ' - ' + (af.ds_cid || '') : '';
+    },
+    // Campo vazio (ou mostrando o CID escolhido): sugere os CIDs do diagnóstico; digitando: busca geral
+    atestadoCidMostrandoDiagnostico: function atestadoCidMostrandoDiagnostico() {
+      var termo = (this.atestadoCidBusca || '').trim();
+      return !termo || termo === this._textoCidAtestado();
+    },
+    atestadoCidSugestoes: function atestadoCidSugestoes() {
+      if (this.atestadoCidMostrandoDiagnostico()) {
+        return (this.prontuario.cids || []).map(function (c) {
+          return {
+            cd_cid: c.cd_cid,
+            ds_cid: c.ds_cid,
+            predominante: !!c.predominante
+          };
+        });
+      }
+
+      return this.atestadoCidResultados;
+    },
+    buscarCidAtestado: function buscarCidAtestado() {
+      var _this127 = this;
+
+      this.atestadoCidAberto = true;
+      clearTimeout(this._atestadoCidBuscaTimer);
+
+      if (this.atestadoCidMostrandoDiagnostico()) {
+        this.atestadoCidResultados = [];
+        return;
+      }
+
+      var termo = this.atestadoCidBusca;
+      this._atestadoCidBuscaTimer = setTimeout(function () {
+        axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/buscar-cid", {
+          params: {
+            termo: termo
+          }
+        }).then(function (res) {
+          var _res$data$retorno45;
+
+          if (termo === _this127.atestadoCidBusca) _this127.atestadoCidResultados = (_res$data$retorno45 = res.data.retorno) !== null && _res$data$retorno45 !== void 0 ? _res$data$retorno45 : [];
+        })["catch"](function (err) {
+          var _err$response$data$me4, _err$response4, _err$response4$data;
+
+          toastr['error']((_err$response$data$me4 = (_err$response4 = err.response) === null || _err$response4 === void 0 ? void 0 : (_err$response4$data = _err$response4.data) === null || _err$response4$data === void 0 ? void 0 : _err$response4$data.message) !== null && _err$response$data$me4 !== void 0 ? _err$response$data$me4 : 'Erro ao buscar CID.', 'Erro');
+        });
+      }, 300);
+    },
+    // Fecha o dropdown e volta o texto para o CID escolhido (descarta o que foi digitado sem selecionar)
+    fecharBuscaCidAtestado: function fecharBuscaCidAtestado() {
+      this.atestadoCidAberto = false;
+      this.atestadoCidBusca = this._textoCidAtestado();
+    },
+    selecionarCidAtestado: function selecionarCidAtestado(cid) {
+      this.atestados.afastamento.cd_cid = cid ? cid.cd_cid : '';
+      this.atestados.afastamento.ds_cid = cid ? cid.ds_cid : '';
+      this.atestadoCidBusca = this._textoCidAtestado();
+      this.atestadoCidResultados = [];
+      this.atestadoCidAberto = false;
+      this.salvarAtestados();
+    },
+    // Ao marcar uma seção, preenche os padrões (data de hoje, CPF, CID predominante, horários)
+    toggleAtestado: function toggleAtestado(secao, ativo) {
+      var s = this.atestados[secao];
+      s.ativo = ativo === undefined ? !s.ativo : !!ativo;
+
+      if (s.ativo) {
+        if (!s.data) s.data = this._hojeISO();
+
+        if (secao === 'afastamento') {
+          if (!s.cpf) s.cpf = this.mascaraCpf(this.pacienteCpf);
+
+          if (!s.cd_cid) {
+            var cid = this.cidPredominante();
+
+            if (cid) {
+              s.cd_cid = cid.cd_cid;
+              s.ds_cid = cid.ds_cid;
+              this.atestadoCidBusca = this._textoCidAtestado();
+            }
+          }
+        }
+
+        if (secao === 'comparecimento' || secao === 'acompanhante') {
+          var co = this.atestados.comparecimento;
+          if (!co.data) co.data = this._hojeISO();
+          if (!co.chegada) co.chegada = this._horaAtual(-60);
+          if (!co.saida) co.saida = this._horaAtual(0);
+        }
+      }
+
+      this.salvarAtestados();
+    },
+    toggleLocalAfastamento: function toggleLocalAfastamento(local) {
+      var locais = this.atestados.afastamento.locais;
+      var idx = locais.indexOf(local);
+      if (idx === -1) locais.push(local);else locais.splice(idx, 1);
+      this.salvarAtestados();
+    },
+    salvarAtestados: function salvarAtestados() {
+      var _this128 = this;
+
+      clearTimeout(this._atestadosSaveTimer);
+      this._atestadosSaveTimer = setTimeout(function () {
+        _this128.saveText('bloco-atestados-declaracoes', JSON.stringify(_this128.atestados));
+      }, 800);
+    },
+    // ---------- Complemento de glaucoma ----------
+    glaucomaMedicamentosOpcoes: ['Bimatoprost 0,03% 3ml', 'Brimonidina tartarato 2 mg/ml', 'Brinzolamida', 'Cloridrato de dorzolamida 2%', 'Latanoprost 0,005% 2,5ml', 'Timolol 0,5%', 'Travaprost 0,004% 2,5ml'],
+    complementoGlaucoma: {
+      medicamentos: [0, 1, 2, 3].map(function () {
+        return {
+          medicamento: '',
+          mes1: '',
+          mes2: '',
+          mes3: '',
+          posologia: '',
+          olho: ''
+        };
+      }),
+      anamnese: '',
+      tratamentoPrevio: null,
+      relato: '',
+      incapaz: null
+    },
+    _linhaGlaucomaVazia: function _linhaGlaucomaVazia() {
+      return {
+        medicamento: '',
+        mes1: '',
+        mes2: '',
+        mes3: '',
+        posologia: '',
+        olho: ''
+      };
+    },
+    salvarComplementoGlaucoma: function salvarComplementoGlaucoma() {
+      var _this129 = this;
+
+      clearTimeout(this._glaucomaSaveTimer);
+      this._glaucomaSaveTimer = setTimeout(function () {
+        _this129.saveText('bloco-complemento-glaucoma', JSON.stringify(_this129.complementoGlaucoma));
+      }, 800);
+    },
+    // Clicar de novo na opção marcada desmarca a resposta
+    definirSimNaoGlaucoma: function definirSimNaoGlaucoma(campo, valor) {
+      var cg = this.complementoGlaucoma;
+      cg[campo] = cg[campo] === valor ? null : valor;
+      if (campo === 'tratamentoPrevio' && cg.tratamentoPrevio !== true) cg.relato = '';
+      this.salvarComplementoGlaucoma();
+    },
+    carregarComplementoGlaucoma: function carregarComplementoGlaucoma(dados) {
+      var _dados$sn_tratamento_, _dados$sn_incapaz;
+
+      dados = dados || {};
+      var salvos = Array.isArray(dados.medicamentos) ? dados.medicamentos : [];
+      var linhas = [];
+
+      for (var i = 0; i < 4; i++) {
+        linhas.push(Object.assign(this._linhaGlaucomaVazia(), salvos[i] || {})); // null vindo do banco vira '' para os inputs/selects
+
+        Object.keys(linhas[i]).forEach(function (k) {
+          if (linhas[i][k] == null) linhas[i][k] = '';
+        });
+      }
+
+      this.complementoGlaucoma = {
+        medicamentos: linhas,
+        anamnese: dados.anamnese || '',
+        tratamentoPrevio: (_dados$sn_tratamento_ = dados.sn_tratamento_previo) !== null && _dados$sn_tratamento_ !== void 0 ? _dados$sn_tratamento_ : null,
+        relato: dados.relato_tratamento || '',
+        incapaz: (_dados$sn_incapaz = dados.sn_incapaz) !== null && _dados$sn_incapaz !== void 0 ? _dados$sn_incapaz : null
+      };
+    },
+    carregarAtestados: function carregarAtestados(dados, pacienteCpf) {
+      this.pacienteCpf = pacienteCpf || '';
+
+      var hoje = this._hojeISO();
+
+      var af = this.atestados.afastamento,
+          co = this.atestados.comparecimento,
+          ac = this.atestados.acompanhante; // Sem registro: datas já vêm com hoje e o CPF do cadastro
+
+      af.data = co.data = hoje;
+      af.cpf = this.mascaraCpf(this.pacienteCpf);
+      if (!dados) return;
+      af.ativo = !!dados.sn_afastamento;
+      af.data = dados.afast_data || hoje;
+      af.cpf = dados.afast_cpf || this.mascaraCpf(this.pacienteCpf);
+      af.periodo = dados.afast_periodo || '';
+      af.cd_cid = dados.afast_cd_cid || '';
+      af.ds_cid = dados.afast_ds_cid || '';
+      this.atestadoCidBusca = this._textoCidAtestado();
+      af.locais = Array.isArray(dados.afast_locais) ? dados.afast_locais : [];
+      co.ativo = !!dados.sn_comparecimento;
+      co.data = dados.comp_data || dados.acomp_data || hoje;
+      co.chegada = dados.comp_chegada || '';
+      co.saida = dados.comp_saida || '';
+      ac.ativo = !!dados.sn_acompanhante;
+      ac.nome = dados.acomp_nome || '';
+      ac.cpf = dados.acomp_cpf || '';
+      this.atestados.maisInformacoes = dados.mais_informacoes || '';
+    },
     // ---------- Orientação ao paciente ----------
     orientacaoBusca: '',
     orientacaoAberto: false,
@@ -42782,10 +43406,10 @@ Alpine.data('appProntuario', function (agendamento) {
       this.orientacaoTemConteudo = this._htmlTemTexto(html);
     },
     modeloOrientacaoSelecionado: function modeloOrientacaoSelecionado() {
-      var _this125 = this;
+      var _this130 = this;
 
       return this.tabelas.modelosOrientacaoPaciente.find(function (m) {
-        return m.id == _this125.orientacaoModeloId;
+        return m.id == _this130.orientacaoModeloId;
       }) || null;
     },
     modelosOrientacaoFiltrados: function modelosOrientacaoFiltrados() {
@@ -42816,7 +43440,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this._orientacaoEditor().html('');
     },
     adicionarOrientacaoPaciente: function adicionarOrientacaoPaciente() {
-      var _this126 = this;
+      var _this131 = this;
 
       var conteudo = this._orientacaoEditor().html() || '';
       if (!this._htmlTemTexto(conteudo) || this.orientacaoSalvando) return;
@@ -42829,18 +43453,18 @@ Alpine.data('appProntuario', function (agendamento) {
         conteudo: conteudo,
         id_modelo: modelo ? modelo.id : null
       }).then(function (res) {
-        var _res$data$retorno48;
+        var _res$data$retorno46;
 
-        _this126.prontuario.orientacoesPaciente = (_res$data$retorno48 = res.data.retorno) !== null && _res$data$retorno48 !== void 0 ? _res$data$retorno48 : [];
-        toastr['success'](_this126.orientacaoEditandoId ? 'Orientação atualizada!' : 'Orientação adicionada!');
+        _this131.prontuario.orientacoesPaciente = (_res$data$retorno46 = res.data.retorno) !== null && _res$data$retorno46 !== void 0 ? _res$data$retorno46 : [];
+        toastr['success'](_this131.orientacaoEditandoId ? 'Orientação atualizada!' : 'Orientação adicionada!');
 
-        _this126.limparFormOrientacao();
+        _this131.limparFormOrientacao();
       })["catch"](function (err) {
-        var _err$response$data$me4, _err$response4, _err$response4$data;
+        var _err$response$data$me5, _err$response5, _err$response5$data;
 
-        toastr['error']((_err$response$data$me4 = (_err$response4 = err.response) === null || _err$response4 === void 0 ? void 0 : (_err$response4$data = _err$response4.data) === null || _err$response4$data === void 0 ? void 0 : _err$response4$data.message) !== null && _err$response$data$me4 !== void 0 ? _err$response$data$me4 : 'Erro ao salvar orientação.', 'Erro');
+        toastr['error']((_err$response$data$me5 = (_err$response5 = err.response) === null || _err$response5 === void 0 ? void 0 : (_err$response5$data = _err$response5.data) === null || _err$response5$data === void 0 ? void 0 : _err$response5$data.message) !== null && _err$response$data$me5 !== void 0 ? _err$response$data$me5 : 'Erro ao salvar orientação.', 'Erro');
       })["finally"](function () {
-        _this126.orientacaoSalvando = false;
+        _this131.orientacaoSalvando = false;
       });
     },
     editarOrientacaoPaciente: function editarOrientacaoPaciente(item) {
@@ -42861,34 +43485,59 @@ Alpine.data('appProntuario', function (agendamento) {
       });
     },
     alterarPaginaOrientacao: function alterarPaginaOrientacao(item) {
-      var _this127 = this;
+      var _this132 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/update-prontuario-orientacao-paciente/".concat(this.Agendamento, "/").concat(item.id), {
         pagina: item.pagina
       }).then(function (res) {
-        var _res$data$retorno49;
+        var _res$data$retorno47;
 
-        _this127.prontuario.orientacoesPaciente = (_res$data$retorno49 = res.data.retorno) !== null && _res$data$retorno49 !== void 0 ? _res$data$retorno49 : [];
-      })["catch"](function (err) {
-        var _err$response$data$me5, _err$response5, _err$response5$data;
-
-        toastr['error']((_err$response$data$me5 = (_err$response5 = err.response) === null || _err$response5 === void 0 ? void 0 : (_err$response5$data = _err$response5.data) === null || _err$response5$data === void 0 ? void 0 : _err$response5$data.message) !== null && _err$response$data$me5 !== void 0 ? _err$response$data$me5 : 'Erro ao alterar página.', 'Erro');
-      });
-    },
-    removerOrientacaoPaciente: function removerOrientacaoPaciente(id) {
-      var _this128 = this;
-
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-orientacao-paciente/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno50;
-
-        _this128.prontuario.orientacoesPaciente = (_res$data$retorno50 = res.data.retorno) !== null && _res$data$retorno50 !== void 0 ? _res$data$retorno50 : [];
-        if (_this128.orientacaoEditandoId == id) _this128.limparFormOrientacao();
-        toastr['success']('Orientação removida!');
+        _this132.prontuario.orientacoesPaciente = (_res$data$retorno47 = res.data.retorno) !== null && _res$data$retorno47 !== void 0 ? _res$data$retorno47 : [];
       })["catch"](function (err) {
         var _err$response$data$me6, _err$response6, _err$response6$data;
 
-        toastr['error']((_err$response$data$me6 = (_err$response6 = err.response) === null || _err$response6 === void 0 ? void 0 : (_err$response6$data = _err$response6.data) === null || _err$response6$data === void 0 ? void 0 : _err$response6$data.message) !== null && _err$response$data$me6 !== void 0 ? _err$response$data$me6 : 'Erro ao remover orientação.', 'Erro');
+        toastr['error']((_err$response$data$me6 = (_err$response6 = err.response) === null || _err$response6 === void 0 ? void 0 : (_err$response6$data = _err$response6.data) === null || _err$response6$data === void 0 ? void 0 : _err$response6$data.message) !== null && _err$response$data$me6 !== void 0 ? _err$response$data$me6 : 'Erro ao alterar página.', 'Erro');
       });
+    },
+    removerOrientacaoPaciente: function removerOrientacaoPaciente(id) {
+      var _this133 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
+        return _regeneratorRuntime().wrap(function _callee8$(_context8) {
+          while (1) {
+            switch (_context8.prev = _context8.next) {
+              case 0:
+                _context8.next = 2;
+                return _this133.confirmarExclusao('Remover esta orientação ao paciente?');
+
+              case 2:
+                if (_context8.sent) {
+                  _context8.next = 4;
+                  break;
+                }
+
+                return _context8.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-orientacao-paciente/".concat(_this133.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno48;
+
+                  _this133.prontuario.orientacoesPaciente = (_res$data$retorno48 = res.data.retorno) !== null && _res$data$retorno48 !== void 0 ? _res$data$retorno48 : [];
+                  if (_this133.orientacaoEditandoId == id) _this133.limparFormOrientacao();
+                  toastr['success']('Orientação removida!');
+                })["catch"](function (err) {
+                  var _err$response$data$me7, _err$response7, _err$response7$data;
+
+                  toastr['error']((_err$response$data$me7 = (_err$response7 = err.response) === null || _err$response7 === void 0 ? void 0 : (_err$response7$data = _err$response7.data) === null || _err$response7$data === void 0 ? void 0 : _err$response7$data.message) !== null && _err$response$data$me7 !== void 0 ? _err$response$data$me7 : 'Erro ao remover orientação.', 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context8.stop();
+            }
+          }
+        }, _callee8);
+      }))();
     },
     abrirModalModeloOrientacao: function abrirModalModeloOrientacao(modo) {
       var modelo = this.modeloOrientacaoSelecionado();
@@ -42903,7 +43552,7 @@ Alpine.data('appProntuario', function (agendamento) {
       this._orientacaoModalEditor().html(texto);
     },
     salvarModeloOrientacao: function salvarModeloOrientacao() {
-      var _this129 = this;
+      var _this134 = this;
 
       var nome = (this.modalOrientacaoNome || '').trim();
       var template = this._orientacaoModalEditor().html() || '';
@@ -42928,7 +43577,7 @@ Alpine.data('appProntuario', function (agendamento) {
       }).then(function (res) {
         var item = res.data.retorno;
 
-        var lista = _this129.tabelas.modelosOrientacaoPaciente.filter(function (m) {
+        var lista = _this134.tabelas.modelosOrientacaoPaciente.filter(function (m) {
           return m.id != item.id;
         });
 
@@ -42936,38 +43585,319 @@ Alpine.data('appProntuario', function (agendamento) {
         lista.sort(function (a, b) {
           return (a.name || '').localeCompare(b.name || '', 'pt-BR');
         });
-        _this129.tabelas.modelosOrientacaoPaciente = lista;
+        _this134.tabelas.modelosOrientacaoPaciente = lista;
 
-        _this129.selecionarModeloOrientacao(item);
+        _this134.selecionarModeloOrientacao(item);
 
         $('.modal-modelo-orientacao-paciente').modal('hide');
         toastr['success'](editar ? 'Modelo atualizado!' : 'Modelo criado!');
       })["catch"](function (err) {
-        var _err$response$data$me7, _err$response7, _err$response7$data;
+        var _err$response$data$me8, _err$response8, _err$response8$data;
 
-        toastr['error']((_err$response$data$me7 = (_err$response7 = err.response) === null || _err$response7 === void 0 ? void 0 : (_err$response7$data = _err$response7.data) === null || _err$response7$data === void 0 ? void 0 : _err$response7$data.message) !== null && _err$response$data$me7 !== void 0 ? _err$response$data$me7 : 'Erro ao salvar modelo.', 'Erro');
+        toastr['error']((_err$response$data$me8 = (_err$response8 = err.response) === null || _err$response8 === void 0 ? void 0 : (_err$response8$data = _err$response8.data) === null || _err$response8$data === void 0 ? void 0 : _err$response8$data.message) !== null && _err$response$data$me8 !== void 0 ? _err$response$data$me8 : 'Erro ao salvar modelo.', 'Erro');
       })["finally"](function () {
-        _this129.modalOrientacaoSalvando = false;
+        _this134.modalOrientacaoSalvando = false;
       });
     },
     excluirModeloOrientacao: function excluirModeloOrientacao() {
-      var _this130 = this;
+      var _this135 = this;
 
-      var modelo = this.modeloOrientacaoSelecionado();
-      if (!modelo || modelo.sistema) return;
-      if (!confirm('Excluir o modelo "' + modelo.name + '" da biblioteca?')) return;
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-modelo-orientacao-paciente/".concat(modelo.id)).then(function () {
-        _this130.tabelas.modelosOrientacaoPaciente = _this130.tabelas.modelosOrientacaoPaciente.filter(function (m) {
-          return m.id != modelo.id;
-        });
-        _this130.orientacaoModeloId = null;
-        _this130.orientacaoBusca = '';
-        toastr['success']('Modelo excluído!');
-      })["catch"](function (err) {
-        var _err$response$data$me8, _err$response8, _err$response8$data;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
+        var modelo;
+        return _regeneratorRuntime().wrap(function _callee9$(_context9) {
+          while (1) {
+            switch (_context9.prev = _context9.next) {
+              case 0:
+                modelo = _this135.modeloOrientacaoSelecionado();
 
-        toastr['error']((_err$response$data$me8 = (_err$response8 = err.response) === null || _err$response8 === void 0 ? void 0 : (_err$response8$data = _err$response8.data) === null || _err$response8$data === void 0 ? void 0 : _err$response8$data.message) !== null && _err$response$data$me8 !== void 0 ? _err$response$data$me8 : 'Erro ao excluir modelo.', 'Erro');
+                if (!(!modelo || modelo.sistema)) {
+                  _context9.next = 3;
+                  break;
+                }
+
+                return _context9.abrupt("return");
+
+              case 3:
+                _context9.next = 5;
+                return _this135.confirmarExclusao('Excluir o modelo "' + modelo.name + '" da biblioteca?');
+
+              case 5:
+                if (_context9.sent) {
+                  _context9.next = 7;
+                  break;
+                }
+
+                return _context9.abrupt("return");
+
+              case 7:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-modelo-orientacao-paciente/".concat(modelo.id)).then(function () {
+                  _this135.tabelas.modelosOrientacaoPaciente = _this135.tabelas.modelosOrientacaoPaciente.filter(function (m) {
+                    return m.id != modelo.id;
+                  });
+                  _this135.orientacaoModeloId = null;
+                  _this135.orientacaoBusca = '';
+                  toastr['success']('Modelo excluído!');
+                })["catch"](function (err) {
+                  var _err$response$data$me9, _err$response9, _err$response9$data;
+
+                  toastr['error']((_err$response$data$me9 = (_err$response9 = err.response) === null || _err$response9 === void 0 ? void 0 : (_err$response9$data = _err$response9.data) === null || _err$response9$data === void 0 ? void 0 : _err$response9$data.message) !== null && _err$response$data$me9 !== void 0 ? _err$response$data$me9 : 'Erro ao excluir modelo.', 'Erro');
+                });
+
+              case 8:
+              case "end":
+                return _context9.stop();
+            }
+          }
+        }, _callee9);
+      }))();
+    },
+    // ---------- Laudos ----------
+    laudoBusca: '',
+    laudoAberto: false,
+    laudoModeloId: null,
+    laudoEditandoId: null,
+    laudoSalvando: false,
+    laudoTemConteudo: false,
+    laudoObservacao: '',
+    laudoExibirNome: false,
+    modalLaudoModo: 'criar',
+    modalLaudoId: null,
+    modalLaudoNome: '',
+    modalLaudoSalvando: false,
+    _laudoEditor: function _laudoEditor() {
+      return $('textarea[name="laudo_descricao"]').next('.note-editor').find('.note-editable');
+    },
+    _laudoModalEditor: function _laudoModalEditor() {
+      return $('textarea[name="modelo_laudo"]').next('.note-editor').find('.note-editable');
+    },
+    // A descrição só é gravada ao clicar em Adicionar; aqui só atualiza o estado do botão
+    onLaudoDescricaoChange: function onLaudoDescricaoChange(html) {
+      this.laudoTemConteudo = this._htmlTemTexto(html);
+    },
+    modeloLaudoSelecionado: function modeloLaudoSelecionado() {
+      var _this136 = this;
+
+      return this.tabelas.modelosLaudo.find(function (m) {
+        return m.id == _this136.laudoModeloId;
+      }) || null;
+    },
+    modelosLaudoFiltrados: function modelosLaudoFiltrados() {
+      var _this$modeloLaudoSele;
+
+      var termo = (this.laudoBusca || '').toLowerCase().trim();
+      var lista = this.tabelas.modelosLaudo;
+      if (!termo || this.laudoModeloId && ((_this$modeloLaudoSele = this.modeloLaudoSelecionado()) === null || _this$modeloLaudoSele === void 0 ? void 0 : _this$modeloLaudoSele.nm_laudo) === this.laudoBusca) return lista;
+      return lista.filter(function (m) {
+        return (m.nm_laudo || '').toLowerCase().indexOf(termo) !== -1;
       });
+    },
+    selecionarModeloLaudo: function selecionarModeloLaudo(modelo) {
+      this.laudoModeloId = modelo.id;
+      this.laudoBusca = modelo.nm_laudo;
+      this.laudoAberto = false;
+
+      this._laudoEditor().html(modelo.template || '');
+
+      this.laudoTemConteudo = this._htmlTemTexto(modelo.template);
+    },
+    limparFormLaudo: function limparFormLaudo() {
+      this.laudoBusca = '';
+      this.laudoModeloId = null;
+      this.laudoEditandoId = null;
+      this.laudoTemConteudo = false;
+      this.laudoObservacao = '';
+      this.laudoExibirNome = false;
+
+      this._laudoEditor().html('');
+    },
+    adicionarLaudo: function adicionarLaudo() {
+      var _this137 = this;
+
+      var conteudo = this._laudoEditor().html() || '';
+      if (!this._htmlTemTexto(conteudo) || this.laudoSalvando) return;
+      var modelo = this.modeloLaudoSelecionado();
+      var editando = this.laudoEditandoId;
+      var titulo = modelo ? modelo.nm_laudo : (this.laudoBusca || '').trim() || 'Laudo';
+      var url = editando ? "/rpclinica/json/update-prontuario-laudo/".concat(this.Agendamento, "/").concat(editando) : "/rpclinica/json/store-prontuario-laudo/".concat(this.Agendamento);
+      this.laudoSalvando = true;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, {
+        titulo: titulo,
+        conteudo: conteudo,
+        observacao: this.laudoObservacao,
+        sn_exibir_nome: this.laudoExibirNome ? 1 : 0,
+        id_modelo: modelo ? modelo.id : null
+      }).then(function (res) {
+        var _res$data$retorno49;
+
+        _this137.prontuario.laudos = (_res$data$retorno49 = res.data.retorno) !== null && _res$data$retorno49 !== void 0 ? _res$data$retorno49 : [];
+        toastr['success'](editando ? 'Laudo atualizado!' : 'Laudo adicionado!');
+
+        _this137.limparFormLaudo();
+      })["catch"](function (err) {
+        var _err$response$data$me10, _err$response10, _err$response10$data;
+
+        toastr['error']((_err$response$data$me10 = (_err$response10 = err.response) === null || _err$response10 === void 0 ? void 0 : (_err$response10$data = _err$response10.data) === null || _err$response10$data === void 0 ? void 0 : _err$response10$data.message) !== null && _err$response$data$me10 !== void 0 ? _err$response$data$me10 : 'Erro ao salvar laudo.', 'Erro');
+      })["finally"](function () {
+        _this137.laudoSalvando = false;
+      });
+    },
+    editarLaudo: function editarLaudo(item) {
+      var _document$getElementB2;
+
+      this.laudoEditandoId = item.id;
+      this.laudoModeloId = item.id_modelo && this.tabelas.modelosLaudo.some(function (m) {
+        return m.id == item.id_modelo;
+      }) ? item.id_modelo : null;
+      this.laudoBusca = item.titulo;
+      this.laudoObservacao = item.observacao || '';
+      this.laudoExibirNome = !!item.sn_exibir_nome;
+
+      this._laudoEditor().html(item.conteudo || '');
+
+      this.laudoTemConteudo = this._htmlTemTexto(item.conteudo);
+      (_document$getElementB2 = document.getElementById('bloco-laudos')) === null || _document$getElementB2 === void 0 ? void 0 : _document$getElementB2.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    },
+    removerLaudo: function removerLaudo(id) {
+      var _this138 = this;
+
+      Swal.fire({
+        title: 'Confirmação',
+        text: 'Remover este laudo do atendimento?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#22BAA0',
+        cancelButtonColor: '#d33',
+        cancelButtonText: 'Não',
+        confirmButtonText: 'Sim'
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-laudo/".concat(_this138.Agendamento, "/").concat(id)).then(function (res) {
+          var _res$data$retorno50;
+
+          _this138.prontuario.laudos = (_res$data$retorno50 = res.data.retorno) !== null && _res$data$retorno50 !== void 0 ? _res$data$retorno50 : [];
+          if (_this138.laudoEditandoId == id) _this138.limparFormLaudo();
+          toastr['success']('Laudo removido!');
+        })["catch"](function (err) {
+          var _err$response$data$me11, _err$response11, _err$response11$data;
+
+          toastr['error']((_err$response$data$me11 = (_err$response11 = err.response) === null || _err$response11 === void 0 ? void 0 : (_err$response11$data = _err$response11.data) === null || _err$response11$data === void 0 ? void 0 : _err$response11$data.message) !== null && _err$response$data$me11 !== void 0 ? _err$response$data$me11 : 'Erro ao remover laudo.', 'Erro');
+        });
+      });
+    },
+    abrirModalModeloLaudo: function abrirModalModeloLaudo(modo) {
+      var modelo = this.modeloLaudoSelecionado();
+      if (modo === 'editar' && !modelo) return;
+      this.modalLaudoModo = modo;
+      this.modalLaudoId = modo === 'editar' ? modelo.id : null;
+      this.modalLaudoNome = modo === 'editar' ? modelo.nm_laudo : ''; // Ao criar, já sugere o texto que está na descrição
+
+      var texto = modo === 'editar' ? modelo.template || '' : this._laudoEditor().html() || '';
+      $('.modal-modelo-laudo').modal('show');
+
+      this._laudoModalEditor().html(texto);
+    },
+    salvarModeloLaudo: function salvarModeloLaudo() {
+      var _this139 = this;
+
+      var nome = (this.modalLaudoNome || '').trim();
+      var template = this._laudoModalEditor().html() || '';
+
+      if (!nome) {
+        toastr['error']('Informe o nome do modelo.', 'Erro');
+        return;
+      }
+
+      if (!this._htmlTemTexto(template)) {
+        toastr['error']('Informe o texto do laudo.', 'Erro');
+        return;
+      }
+
+      if (this.modalLaudoSalvando) return;
+      var editar = this.modalLaudoModo === 'editar';
+      var url = editar ? "/rpclinica/json/update-prontuario-modelo-laudo/".concat(this.modalLaudoId) : "/rpclinica/json/store-prontuario-modelo-laudo";
+      this.modalLaudoSalvando = true;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post(url, {
+        nm_laudo: nome,
+        template: template
+      }).then(function (res) {
+        var item = res.data.retorno;
+
+        var lista = _this139.tabelas.modelosLaudo.filter(function (m) {
+          return m.id != item.id;
+        });
+
+        lista.push(item);
+        lista.sort(function (a, b) {
+          return (a.nm_laudo || '').localeCompare(b.nm_laudo || '', 'pt-BR');
+        });
+        _this139.tabelas.modelosLaudo = lista;
+
+        _this139.selecionarModeloLaudo(item);
+
+        $('.modal-modelo-laudo').modal('hide');
+        toastr['success'](editar ? 'Modelo atualizado!' : 'Modelo criado!');
+      })["catch"](function (err) {
+        var _err$response$data$me12, _err$response12, _err$response12$data;
+
+        toastr['error']((_err$response$data$me12 = (_err$response12 = err.response) === null || _err$response12 === void 0 ? void 0 : (_err$response12$data = _err$response12.data) === null || _err$response12$data === void 0 ? void 0 : _err$response12$data.message) !== null && _err$response$data$me12 !== void 0 ? _err$response$data$me12 : 'Erro ao salvar modelo.', 'Erro');
+      })["finally"](function () {
+        _this139.modalLaudoSalvando = false;
+      });
+    },
+    excluirModeloLaudo: function excluirModeloLaudo() {
+      var _this140 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
+        var modelo;
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) {
+            switch (_context10.prev = _context10.next) {
+              case 0:
+                modelo = _this140.modeloLaudoSelecionado();
+
+                if (modelo) {
+                  _context10.next = 3;
+                  break;
+                }
+
+                return _context10.abrupt("return");
+
+              case 3:
+                _context10.next = 5;
+                return _this140.confirmarExclusao('Excluir o modelo "' + modelo.nm_laudo + '" da biblioteca?');
+
+              case 5:
+                if (_context10.sent) {
+                  _context10.next = 7;
+                  break;
+                }
+
+                return _context10.abrupt("return");
+
+              case 7:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-modelo-laudo/".concat(modelo.id)).then(function () {
+                  _this140.tabelas.modelosLaudo = _this140.tabelas.modelosLaudo.filter(function (m) {
+                    return m.id != modelo.id;
+                  });
+                  _this140.laudoModeloId = null;
+                  _this140.laudoBusca = '';
+                  toastr['success']('Modelo excluído!');
+                })["catch"](function (err) {
+                  var _err$response$data$me13, _err$response13, _err$response13$data;
+
+                  toastr['error']((_err$response$data$me13 = (_err$response13 = err.response) === null || _err$response13 === void 0 ? void 0 : (_err$response13$data = _err$response13.data) === null || _err$response13$data === void 0 ? void 0 : _err$response13$data.message) !== null && _err$response$data$me13 !== void 0 ? _err$response$data$me13 : 'Erro ao excluir modelo.', 'Erro');
+                });
+
+              case 8:
+              case "end":
+                return _context10.stop();
+            }
+          }
+        }, _callee10);
+      }))();
     },
     templatesAnotacaoCirurgicaFiltrados: function templatesAnotacaoCirurgicaFiltrados() {
       var termo = (this.anotacaoCirurgicaModeloBusca || '').toLowerCase().trim();
@@ -42983,7 +43913,7 @@ Alpine.data('appProntuario', function (agendamento) {
       $('textarea[name="anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html(item.template || '');
     },
     adicionarAnotacaoCirurgica: function adicionarAnotacaoCirurgica() {
-      var _this131 = this;
+      var _this141 = this;
 
       var conteudo = $('textarea[name="anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html() || '';
       var textoSemTags = conteudo.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
@@ -42995,32 +43925,57 @@ Alpine.data('appProntuario', function (agendamento) {
         var _res$data$retorno51;
 
         toastr['success']('Formulario atualizado com sucesso!');
-        _this131.loading = 'salvo';
-        _this131.prontuario.anotacaoCirurgica = (_res$data$retorno51 = res.data.retorno) !== null && _res$data$retorno51 !== void 0 ? _res$data$retorno51 : [];
-        _this131.anotacaoCirurgicaModeloBusca = '';
-        _this131.anotacaoCirurgicaModeloId = null;
+        _this141.loading = 'salvo';
+        _this141.prontuario.anotacaoCirurgica = (_res$data$retorno51 = res.data.retorno) !== null && _res$data$retorno51 !== void 0 ? _res$data$retorno51 : [];
+        _this141.anotacaoCirurgicaModeloBusca = '';
+        _this141.anotacaoCirurgicaModeloId = null;
         $('textarea[name="anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html('');
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
 
         if (err.response.data.notice == true) {
-          _this131.loading = 'neutro';
+          _this141.loading = 'neutro';
         } else {
-          _this131.loading = 'erro';
+          _this141.loading = 'erro';
         }
       });
     },
     removerAnotacaoCirurgica: function removerAnotacaoCirurgica(id) {
-      var _this132 = this;
+      var _this142 = this;
 
-      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-anotacao-cirurgica/".concat(this.Agendamento, "/").concat(id)).then(function (res) {
-        var _res$data$retorno52;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
+          while (1) {
+            switch (_context11.prev = _context11.next) {
+              case 0:
+                _context11.next = 2;
+                return _this142.confirmarExclusao('Excluir esta anotação cirúrgica?');
 
-        toastr['success']('Anotação excluída com sucesso!');
-        _this132.prontuario.anotacaoCirurgica = (_res$data$retorno52 = res.data.retorno) !== null && _res$data$retorno52 !== void 0 ? _res$data$retorno52 : [];
-      })["catch"](function (err) {
-        toastr['error'](err.response.data.message, 'Erro');
-      });
+              case 2:
+                if (_context11.sent) {
+                  _context11.next = 4;
+                  break;
+                }
+
+                return _context11.abrupt("return");
+
+              case 4:
+                axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-anotacao-cirurgica/".concat(_this142.Agendamento, "/").concat(id)).then(function (res) {
+                  var _res$data$retorno52;
+
+                  toastr['success']('Anotação excluída com sucesso!');
+                  _this142.prontuario.anotacaoCirurgica = (_res$data$retorno52 = res.data.retorno) !== null && _res$data$retorno52 !== void 0 ? _res$data$retorno52 : [];
+                })["catch"](function (err) {
+                  toastr['error'](err.response.data.message, 'Erro');
+                });
+
+              case 5:
+              case "end":
+                return _context11.stop();
+            }
+          }
+        }, _callee11);
+      }))();
     },
     abrirModalCriarTemplate: function abrirModalCriarTemplate() {
       this.modalTemplateCirurModo = 'criar';
@@ -43032,10 +43987,10 @@ Alpine.data('appProntuario', function (agendamento) {
       $('textarea[name="modelo_anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html('');
     },
     abrirModalEditarTemplate: function abrirModalEditarTemplate() {
-      var _this133 = this;
+      var _this143 = this;
 
       var template = this.tabelas.templatesAnotacaoCirurgica.find(function (item) {
-        return item.id == _this133.anotacaoCirurgicaModeloId;
+        return item.id == _this143.anotacaoCirurgicaModeloId;
       });
       if (!template) return;
       this.modalTemplateCirurModo = 'editar';
@@ -43047,7 +44002,7 @@ Alpine.data('appProntuario', function (agendamento) {
       $('textarea[name="modelo_anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html(template.template || '');
     },
     salvarModalTemplate: function salvarModalTemplate() {
-      var _this134 = this;
+      var _this144 = this;
 
       var nome = (this.modalTemplateCirurNome || '').trim();
 
@@ -43064,526 +44019,598 @@ Alpine.data('appProntuario', function (agendamento) {
       }).then(function (res) {
         var item = res.data.retorno;
 
-        if (_this134.modalTemplateCirurModo === 'editar') {
-          var idx = _this134.tabelas.templatesAnotacaoCirurgica.findIndex(function (t) {
+        if (_this144.modalTemplateCirurModo === 'editar') {
+          var idx = _this144.tabelas.templatesAnotacaoCirurgica.findIndex(function (t) {
             return t.id == item.id;
           });
 
-          if (idx !== -1) _this134.tabelas.templatesAnotacaoCirurgica.splice(idx, 1, item);
+          if (idx !== -1) _this144.tabelas.templatesAnotacaoCirurgica.splice(idx, 1, item);
         } else {
-          _this134.tabelas.templatesAnotacaoCirurgica.push(item);
+          _this144.tabelas.templatesAnotacaoCirurgica.push(item);
         }
 
-        _this134.anotacaoCirurgicaModeloId = item.id;
-        _this134.anotacaoCirurgicaModeloBusca = item.name;
+        _this144.anotacaoCirurgicaModeloId = item.id;
+        _this144.anotacaoCirurgicaModeloBusca = item.name;
         $('textarea[name="anotacao_cirurgica"]').next('.note-editor').find('.note-editable').html(item.template || '');
         $('.modal-template-anotacao-cirurgica').modal('hide');
-        _this134.modalTemplateCirurAberto = false;
+        _this144.modalTemplateCirurAberto = false;
         toastr['success']('Modelo salvo com sucesso!');
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     excluirTemplateSelecionado: function excluirTemplateSelecionado() {
-      var _this135 = this;
+      var _this145 = this;
 
       if (!this.anotacaoCirurgicaModeloId) return;
       var id = this.anotacaoCirurgicaModeloId;
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/delete-prontuario-template-anotacao-cirurgica/".concat(id)).then(function () {
         toastr['success']('Modelo excluído com sucesso!');
-        _this135.tabelas.templatesAnotacaoCirurgica = _this135.tabelas.templatesAnotacaoCirurgica.filter(function (t) {
+        _this145.tabelas.templatesAnotacaoCirurgica = _this145.tabelas.templatesAnotacaoCirurgica.filter(function (t) {
           return t.id != id;
         });
-        _this135.anotacaoCirurgicaModeloId = null;
-        _this135.anotacaoCirurgicaModeloBusca = '';
+        _this145.anotacaoCirurgicaModeloId = null;
+        _this145.anotacaoCirurgicaModeloBusca = '';
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
+
+    // ---------- Perfil de consulta (select da barra lateral) ----------
+    // O perfil escolhido tem itens? Sem itens (ou sem perfil), nenhum bloco é escondido.
+    get temPerfil() {
+      return this.menu_prontuario.some(function (grupo) {
+        var _grupo$itens;
+
+        return ((_grupo$itens = grupo.itens) !== null && _grupo$itens !== void 0 ? _grupo$itens : []).some(function (subitem) {
+          return subitem.itens_perfil && subitem.itens_perfil.id_menu_item;
+        });
+      });
+    },
+
+    // Bloco visível: está no perfil escolhido ou já foi preenchido neste atendimento (subitem.preenchido, do backend)
+    itemVisivelNoPerfil: function itemVisivelNoPerfil(subitem) {
+      return !this.temPerfil || !!(subitem.itens_perfil && subitem.itens_perfil.id_menu_item) || !!subitem.preenchido;
+    },
+    // Troca de perfil: marca em cada item do menu se ele faz parte do perfil e mostra/esconde os blocos
+    aplicarPerfilSelecionado: function aplicarPerfilSelecionado() {
+      var _this146 = this,
+          _perfil$itens;
+
+      var perfil = this.tabelas.perfilPersonalizado.find(function (p) {
+        return String(p.cd_pronturario_perfil) === String(_this146.perfilSelecionado);
+      });
+      var itensPerfil = new Set(((_perfil$itens = perfil === null || perfil === void 0 ? void 0 : perfil.itens) !== null && _perfil$itens !== void 0 ? _perfil$itens : []).map(function (item) {
+        return String(item.id_menu_item);
+      }));
+      this.menu_prontuario.forEach(function (grupo) {
+        var _grupo$itens2;
+
+        return ((_grupo$itens2 = grupo.itens) !== null && _grupo$itens2 !== void 0 ? _grupo$itens2 : []).forEach(function (subitem) {
+          subitem.itens_perfil = itensPerfil.has(String(subitem.id)) ? {
+            id_menu_item: subitem.id
+          } : null;
+        });
+      }); // data-target do item do menu => bloco visível? (calculado aqui, sem esperar o Alpine atualizar o DOM)
+
+      var visiveis = {};
+      this.menu_prontuario.forEach(function (grupo) {
+        var _grupo$itens3;
+
+        return ((_grupo$itens3 = grupo.itens) !== null && _grupo$itens3 !== void 0 ? _grupo$itens3 : []).forEach(function (subitem) {
+          visiveis[subitem.div_id] = _this146.itemVisivelNoPerfil(subitem);
+        });
+      });
+      this.$nextTick(function () {
+        if (window.prontuarioAplicarPerfilMenu) window.prontuarioAplicarPerfilMenu(visiveis);
+      });
+    },
     carregar: function carregar() {
-      var _this136 = this;
+      var _this147 = this;
 
       var inicioCarregamento = Date.now();
       axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/json-prontuario-eletronico/".concat(this.Agendamento)).then(function (res) {
-        var _res$data$antecedente, _res$data$cirurgias, _res$data$anestesias, _res$data$produtos_ol, _res$data$templates_a, _res$data$modelos_ori, _res$data$orientacoes, _res$data$alergias, _res$data$aparelho_ol, _res$data$aparelho_ce, _res$data$prontuario_, _res$data$cirurgias_a, _res$data$dados_cirur, _res$data$solicitacao, _res$data$exames_ofta, _res$data$pacotes_exa, _res$data$solicitacao2, _res$data$farmacos, _res$data$procediment, _res$data$templates_t, _res$data$tratamentos, _res$data$apa, _res$data$especialist, _res$data$encaminhame, _res$data$prescricoes, _res$data$dados_anest, _res$data$produtos_ut, _res$data$anotacoes_c, _res$data$intercorren, _res$data$diagnostico, _res$data$cids, _res$data$patologia_t, _res$data$habitos, _res$data$outros_medi, _res$data$prontuario_2, _res$data$pressao_int, _res$data$curvas_tens, _res$data$reflexos, _res$data$descricao, _res$data$biomicrosco, _res$data$mapeamento_, _res$data$tonometria, _res$data$refracoes, _res$data$receita_ocu, _res$data$lentes_cont, _res$data$biometria, _res$data$campo_visua, _res$data$oct_macula, _res$data$topografia, _res$data$tomografia_, _res$data$ceratometri, _res$data$mapeamento_2, _descricaoCoverTest$d, _descricaoInfAdiciona, _descricaoCampoConfro, _descricaoTesteSensib, _descricaoSolicitacao, _res$data$olhos, _res$data$menu;
+        var _res$data$perfil_pers, _this147$tabelas$perf, _res$data$antecedente, _res$data$cirurgias, _res$data$anestesias, _res$data$produtos_ol, _res$data$templates_a, _res$data$modelos_ori, _res$data$orientacoes, _res$data$modelos_lau, _res$data$laudos, _res$data$atestados, _res$data$paciente_cp, _res$data$complemento, _res$data$alergias, _res$data$aparelho_ol, _res$data$aparelho_ce, _res$data$prontuario_, _res$data$cirurgias_a, _res$data$dados_cirur, _res$data$solicitacao, _res$data$exames_ofta, _res$data$pacotes_exa, _res$data$solicitacao2, _res$data$farmacos, _res$data$procediment, _res$data$templates_t, _res$data$tratamentos, _res$data$apa, _res$data$especialist, _res$data$encaminhame, _res$data$prescricoes, _res$data$dados_anest, _res$data$produtos_ut, _res$data$anotacoes_c, _res$data$intercorren, _res$data$diagnostico, _res$data$patologia_t, _res$data$habitos, _res$data$outros_medi, _res$data$prontuario_2, _res$data$pressao_int, _res$data$curvas_tens, _res$data$reflexos, _res$data$descricao, _res$data$biomicrosco, _res$data$mapeamento_, _res$data$tonometria, _res$data$refracoes, _res$data$receita_ocu, _res$data$lentes_cont, _res$data$biometria, _res$data$campo_visua, _res$data$oct_macula, _res$data$topografia, _res$data$tomografia_, _res$data$ceratometri, _res$data$mapeamento_2, _descricaoCoverTest$d, _descricaoInfAdiciona, _descricaoCampoConfro, _descricaoTesteSensib, _descricaoSolicitacao, _res$data$olhos, _res$data$menu;
 
-        _this136.tabelas.antecedentes = (_res$data$antecedente = res.data.antecedentes) !== null && _res$data$antecedente !== void 0 ? _res$data$antecedente : [];
-        _this136.tabelas.cirurgias = (_res$data$cirurgias = res.data.cirurgias) !== null && _res$data$cirurgias !== void 0 ? _res$data$cirurgias : [];
-        _this136.tabelas.anestesias = (_res$data$anestesias = res.data.anestesias) !== null && _res$data$anestesias !== void 0 ? _res$data$anestesias : [];
-        _this136.tabelas.produtosOlho = (_res$data$produtos_ol = res.data.produtos_olho) !== null && _res$data$produtos_ol !== void 0 ? _res$data$produtos_ol : [];
-        _this136.tabelas.templatesAnotacaoCirurgica = (_res$data$templates_a = res.data.templates_anotacao_cirurgica) !== null && _res$data$templates_a !== void 0 ? _res$data$templates_a : [];
-        _this136.tabelas.modelosOrientacaoPaciente = (_res$data$modelos_ori = res.data.modelos_orientacao_paciente) !== null && _res$data$modelos_ori !== void 0 ? _res$data$modelos_ori : [];
-        _this136.prontuario.orientacoesPaciente = (_res$data$orientacoes = res.data.orientacoes_paciente) !== null && _res$data$orientacoes !== void 0 ? _res$data$orientacoes : [];
+        _this147.tabelas.perfilPersonalizado = (_res$data$perfil_pers = res.data.perfil_personalizado) !== null && _res$data$perfil_pers !== void 0 ? _res$data$perfil_pers : []; // Seleciona o perfil padrão (sn_padrao = 'S') depois que as opções do select forem criadas
+
+        var perfilPadrao = (_this147$tabelas$perf = _this147.tabelas.perfilPersonalizado.find(function (perfil) {
+          return perfil.sn_padrao == 'S';
+        })) !== null && _this147$tabelas$perf !== void 0 ? _this147$tabelas$perf : _this147.tabelas.perfilPersonalizado[0];
+
+        _this147.$nextTick(function () {
+          _this147.perfilSelecionado = perfilPadrao ? String(perfilPadrao.cd_pronturario_perfil) : '';
+
+          _this147.aplicarPerfilSelecionado();
+        });
+
+        _this147.tabelas.antecedentes = (_res$data$antecedente = res.data.antecedentes) !== null && _res$data$antecedente !== void 0 ? _res$data$antecedente : [];
+        _this147.tabelas.cirurgias = (_res$data$cirurgias = res.data.cirurgias) !== null && _res$data$cirurgias !== void 0 ? _res$data$cirurgias : [];
+        _this147.tabelas.anestesias = (_res$data$anestesias = res.data.anestesias) !== null && _res$data$anestesias !== void 0 ? _res$data$anestesias : [];
+        _this147.tabelas.produtosOlho = (_res$data$produtos_ol = res.data.produtos_olho) !== null && _res$data$produtos_ol !== void 0 ? _res$data$produtos_ol : [];
+        _this147.tabelas.templatesAnotacaoCirurgica = (_res$data$templates_a = res.data.templates_anotacao_cirurgica) !== null && _res$data$templates_a !== void 0 ? _res$data$templates_a : [];
+        _this147.tabelas.modelosOrientacaoPaciente = (_res$data$modelos_ori = res.data.modelos_orientacao_paciente) !== null && _res$data$modelos_ori !== void 0 ? _res$data$modelos_ori : [];
+        _this147.prontuario.orientacoesPaciente = (_res$data$orientacoes = res.data.orientacoes_paciente) !== null && _res$data$orientacoes !== void 0 ? _res$data$orientacoes : [];
+        _this147.tabelas.modelosLaudo = (_res$data$modelos_lau = res.data.modelos_laudo) !== null && _res$data$modelos_lau !== void 0 ? _res$data$modelos_lau : [];
+        _this147.prontuario.laudos = (_res$data$laudos = res.data.laudos) !== null && _res$data$laudos !== void 0 ? _res$data$laudos : [];
         $('textarea[name="mais_informacoes"]').next('.note-editor').find('.note-editable').html(res.data.mais_informacoes || '');
-        _this136.tabelas.alergias = (_res$data$alergias = res.data.alergias) !== null && _res$data$alergias !== void 0 ? _res$data$alergias : [];
-        _this136.tabelas.aparelhoOlho = (_res$data$aparelho_ol = res.data.aparelho_olho) !== null && _res$data$aparelho_ol !== void 0 ? _res$data$aparelho_ol : [];
-        _this136.tabelas.aparelhoCeratometria = (_res$data$aparelho_ce = res.data.aparelho_ceratometria) !== null && _res$data$aparelho_ce !== void 0 ? _res$data$aparelho_ce : [];
-        _this136.prontuario.antecedentes = (_res$data$prontuario_ = res.data.prontuario_antecedentes) !== null && _res$data$prontuario_ !== void 0 ? _res$data$prontuario_ : [];
-        _this136.prontuario.cirurgias = (_res$data$cirurgias_a = res.data.cirurgias_anteriores) !== null && _res$data$cirurgias_a !== void 0 ? _res$data$cirurgias_a : [];
-        _this136.prontuario.dadosCirurgia = (_res$data$dados_cirur = res.data.dados_cirurgia) !== null && _res$data$dados_cirur !== void 0 ? _res$data$dados_cirur : [];
-        _this136.prontuario.solicitacaoCirurgia = (_res$data$solicitacao = res.data.solicitacao_cirurgia) !== null && _res$data$solicitacao !== void 0 ? _res$data$solicitacao : [];
-        _this136.tabelas.exames = (_res$data$exames_ofta = res.data.exames_oftalmo) !== null && _res$data$exames_ofta !== void 0 ? _res$data$exames_ofta : [];
-        _this136.tabelas.pacotesExames = (_res$data$pacotes_exa = res.data.pacotes_exames) !== null && _res$data$pacotes_exa !== void 0 ? _res$data$pacotes_exa : [];
-        _this136.prontuario.solicitacaoExames = (_res$data$solicitacao2 = res.data.solicitacao_exames) !== null && _res$data$solicitacao2 !== void 0 ? _res$data$solicitacao2 : [];
-        _this136.tabelas.farmacos = (_res$data$farmacos = res.data.farmacos) !== null && _res$data$farmacos !== void 0 ? _res$data$farmacos : [];
-        _this136.tabelas.procedimentosOlho = (_res$data$procediment = res.data.procedimentos_olhos) !== null && _res$data$procediment !== void 0 ? _res$data$procediment : [];
-        _this136.tabelas.templatesTratamento = (_res$data$templates_t = res.data.templates_tratamento) !== null && _res$data$templates_t !== void 0 ? _res$data$templates_t : [];
-        _this136.prontuario.tratamentos = _this136.prepararTratamentos((_res$data$tratamentos = res.data.tratamentos) !== null && _res$data$tratamentos !== void 0 ? _res$data$tratamentos : []);
-        _this136.prontuario.apa = (_res$data$apa = res.data.apa) !== null && _res$data$apa !== void 0 ? _res$data$apa : [];
-        _this136.tabelas.especialistas = (_res$data$especialist = res.data.especialistas) !== null && _res$data$especialist !== void 0 ? _res$data$especialist : [];
-        _this136.prontuario.encaminhamento = (_res$data$encaminhame = res.data.encaminhamentos) !== null && _res$data$encaminhame !== void 0 ? _res$data$encaminhame : [];
-        _this136.prontuario.prescricoes = _this136.prepararPrescricoes((_res$data$prescricoes = res.data.prescricoes) !== null && _res$data$prescricoes !== void 0 ? _res$data$prescricoes : []);
-        _this136.prontuario.dadosAnestesia = (_res$data$dados_anest = res.data.dados_anestesia) !== null && _res$data$dados_anest !== void 0 ? _res$data$dados_anest : [];
-        _this136.prontuario.produtosUtilizados = (_res$data$produtos_ut = res.data.produtos_utilizados) !== null && _res$data$produtos_ut !== void 0 ? _res$data$produtos_ut : [];
-        _this136.prontuario.anotacaoCirurgica = (_res$data$anotacoes_c = res.data.anotacoes_cirurgicas) !== null && _res$data$anotacoes_c !== void 0 ? _res$data$anotacoes_c : [];
-        _this136.prontuario.intercorrencias = (_res$data$intercorren = res.data.intercorrencias) !== null && _res$data$intercorren !== void 0 ? _res$data$intercorren : [];
-        _this136.prontuario.diagnosticos = (_res$data$diagnostico = res.data.diagnosticos) !== null && _res$data$diagnostico !== void 0 ? _res$data$diagnostico : [];
-        _this136.prontuario.cids = (_res$data$cids = res.data.cids) !== null && _res$data$cids !== void 0 ? _res$data$cids : [];
-        _this136.prontuario.patologiaTratada = (_res$data$patologia_t = res.data.patologia_tratada) !== null && _res$data$patologia_t !== void 0 ? _res$data$patologia_t : [];
-        _this136.prontuario.habitos = (_res$data$habitos = res.data.habitos) !== null && _res$data$habitos !== void 0 ? _res$data$habitos : [];
-        _this136.prontuario.outrosMedicamentos = (_res$data$outros_medi = res.data.outros_medicamentos) !== null && _res$data$outros_medi !== void 0 ? _res$data$outros_medi : [];
-        _this136.prontuario.alergias = (_res$data$prontuario_2 = res.data.prontuario_alergias) !== null && _res$data$prontuario_2 !== void 0 ? _res$data$prontuario_2 : [];
-        _this136.prontuario.pressaoIntraocular = (_res$data$pressao_int = res.data.pressao_intraocular) !== null && _res$data$pressao_int !== void 0 ? _res$data$pressao_int : [];
-        _this136.prontuario.curvasTensionais = (_res$data$curvas_tens = res.data.curvas_tensionais) !== null && _res$data$curvas_tens !== void 0 ? _res$data$curvas_tens : [];
-        _this136.prontuario.reflexos = (_res$data$reflexos = res.data.reflexos) !== null && _res$data$reflexos !== void 0 ? _res$data$reflexos : [];
-        _this136.prontuario.descricao = (_res$data$descricao = res.data.descricao) !== null && _res$data$descricao !== void 0 ? _res$data$descricao : [];
-        _this136.prontuario.biomicroscopia = (_res$data$biomicrosco = res.data.biomicroscopia) !== null && _res$data$biomicrosco !== void 0 ? _res$data$biomicrosco : [];
-        _this136.prontuario.mapeamentoRetina = (_res$data$mapeamento_ = res.data.mapeamento_retina) !== null && _res$data$mapeamento_ !== void 0 ? _res$data$mapeamento_ : [];
-        _this136.prontuario.tonometria = (_res$data$tonometria = res.data.tonometria) !== null && _res$data$tonometria !== void 0 ? _res$data$tonometria : [];
-        _this136.prontuario.refracoes = (_res$data$refracoes = res.data.refracoes) !== null && _res$data$refracoes !== void 0 ? _res$data$refracoes : [];
+        _this147.retornoData = res.data.retorno_data || '';
 
-        _this136.carregarOculos((_res$data$receita_ocu = res.data.receita_oculos) !== null && _res$data$receita_ocu !== void 0 ? _res$data$receita_ocu : null);
+        _this147.carregarAtestados((_res$data$atestados = res.data.atestados) !== null && _res$data$atestados !== void 0 ? _res$data$atestados : null, (_res$data$paciente_cp = res.data.paciente_cpf) !== null && _res$data$paciente_cp !== void 0 ? _res$data$paciente_cp : '');
 
-        _this136.carregarLentesContato((_res$data$lentes_cont = res.data.lentes_contato) !== null && _res$data$lentes_cont !== void 0 ? _res$data$lentes_cont : null);
+        _this147.carregarComplementoGlaucoma((_res$data$complemento = res.data.complemento_glaucoma) !== null && _res$data$complemento !== void 0 ? _res$data$complemento : null);
 
-        _this136.prontuario.biometria = (_res$data$biometria = res.data.biometria) !== null && _res$data$biometria !== void 0 ? _res$data$biometria : [];
-        _this136.prontuario.campoVisual = (_res$data$campo_visua = res.data.campo_visual) !== null && _res$data$campo_visua !== void 0 ? _res$data$campo_visua : [];
-        _this136.prontuario.octMacula = (_res$data$oct_macula = res.data.oct_macula) !== null && _res$data$oct_macula !== void 0 ? _res$data$oct_macula : [];
-        _this136.prontuario.topografia = (_res$data$topografia = res.data.topografia) !== null && _res$data$topografia !== void 0 ? _res$data$topografia : [];
-        _this136.prontuario.tomografiaGalilei = (_res$data$tomografia_ = res.data.tomografia_galilei) !== null && _res$data$tomografia_ !== void 0 ? _res$data$tomografia_ : [];
-        _this136.prontuario.ceratometria = (_res$data$ceratometri = res.data.ceratometria) !== null && _res$data$ceratometri !== void 0 ? _res$data$ceratometri : [];
+        _this147.tabelas.alergias = (_res$data$alergias = res.data.alergias) !== null && _res$data$alergias !== void 0 ? _res$data$alergias : [];
+        _this147.tabelas.aparelhoOlho = (_res$data$aparelho_ol = res.data.aparelho_olho) !== null && _res$data$aparelho_ol !== void 0 ? _res$data$aparelho_ol : [];
+        _this147.tabelas.aparelhoCeratometria = (_res$data$aparelho_ce = res.data.aparelho_ceratometria) !== null && _res$data$aparelho_ce !== void 0 ? _res$data$aparelho_ce : [];
+        _this147.prontuario.antecedentes = (_res$data$prontuario_ = res.data.prontuario_antecedentes) !== null && _res$data$prontuario_ !== void 0 ? _res$data$prontuario_ : [];
+        _this147.prontuario.cirurgias = (_res$data$cirurgias_a = res.data.cirurgias_anteriores) !== null && _res$data$cirurgias_a !== void 0 ? _res$data$cirurgias_a : [];
+        _this147.prontuario.dadosCirurgia = (_res$data$dados_cirur = res.data.dados_cirurgia) !== null && _res$data$dados_cirur !== void 0 ? _res$data$dados_cirur : [];
+        _this147.prontuario.solicitacaoCirurgia = (_res$data$solicitacao = res.data.solicitacao_cirurgia) !== null && _res$data$solicitacao !== void 0 ? _res$data$solicitacao : [];
+        _this147.tabelas.exames = (_res$data$exames_ofta = res.data.exames_oftalmo) !== null && _res$data$exames_ofta !== void 0 ? _res$data$exames_ofta : [];
+        _this147.tabelas.pacotesExames = (_res$data$pacotes_exa = res.data.pacotes_exames) !== null && _res$data$pacotes_exa !== void 0 ? _res$data$pacotes_exa : [];
+        _this147.prontuario.solicitacaoExames = (_res$data$solicitacao2 = res.data.solicitacao_exames) !== null && _res$data$solicitacao2 !== void 0 ? _res$data$solicitacao2 : [];
+        _this147.tabelas.farmacos = (_res$data$farmacos = res.data.farmacos) !== null && _res$data$farmacos !== void 0 ? _res$data$farmacos : [];
+        _this147.tabelas.procedimentosOlho = (_res$data$procediment = res.data.procedimentos_olhos) !== null && _res$data$procediment !== void 0 ? _res$data$procediment : [];
+        _this147.tabelas.templatesTratamento = (_res$data$templates_t = res.data.templates_tratamento) !== null && _res$data$templates_t !== void 0 ? _res$data$templates_t : [];
+        _this147.prontuario.tratamentos = _this147.prepararTratamentos((_res$data$tratamentos = res.data.tratamentos) !== null && _res$data$tratamentos !== void 0 ? _res$data$tratamentos : []);
+        _this147.prontuario.apa = (_res$data$apa = res.data.apa) !== null && _res$data$apa !== void 0 ? _res$data$apa : [];
+        _this147.tabelas.especialistas = (_res$data$especialist = res.data.especialistas) !== null && _res$data$especialist !== void 0 ? _res$data$especialist : [];
+        _this147.prontuario.encaminhamento = (_res$data$encaminhame = res.data.encaminhamentos) !== null && _res$data$encaminhame !== void 0 ? _res$data$encaminhame : [];
+        _this147.prontuario.prescricoes = _this147.prepararPrescricoes((_res$data$prescricoes = res.data.prescricoes) !== null && _res$data$prescricoes !== void 0 ? _res$data$prescricoes : []);
+        _this147.prontuario.dadosAnestesia = (_res$data$dados_anest = res.data.dados_anestesia) !== null && _res$data$dados_anest !== void 0 ? _res$data$dados_anest : [];
+        _this147.prontuario.produtosUtilizados = (_res$data$produtos_ut = res.data.produtos_utilizados) !== null && _res$data$produtos_ut !== void 0 ? _res$data$produtos_ut : [];
+        _this147.prontuario.anotacaoCirurgica = (_res$data$anotacoes_c = res.data.anotacoes_cirurgicas) !== null && _res$data$anotacoes_c !== void 0 ? _res$data$anotacoes_c : [];
+        _this147.prontuario.intercorrencias = (_res$data$intercorren = res.data.intercorrencias) !== null && _res$data$intercorren !== void 0 ? _res$data$intercorren : [];
+        _this147.prontuario.diagnosticos = (_res$data$diagnostico = res.data.diagnosticos) !== null && _res$data$diagnostico !== void 0 ? _res$data$diagnostico : []; // Depois de carregarAtestados: preenche o CID do atestado com o predominante, se estiver vazio
 
-        if (_this136.prontuario.biomicroscopia.length) {
+        _this147.definirCids(res.data.cids);
+
+        _this147.prontuario.patologiaTratada = (_res$data$patologia_t = res.data.patologia_tratada) !== null && _res$data$patologia_t !== void 0 ? _res$data$patologia_t : [];
+        _this147.prontuario.habitos = (_res$data$habitos = res.data.habitos) !== null && _res$data$habitos !== void 0 ? _res$data$habitos : [];
+        _this147.prontuario.outrosMedicamentos = (_res$data$outros_medi = res.data.outros_medicamentos) !== null && _res$data$outros_medi !== void 0 ? _res$data$outros_medi : [];
+        _this147.prontuario.alergias = (_res$data$prontuario_2 = res.data.prontuario_alergias) !== null && _res$data$prontuario_2 !== void 0 ? _res$data$prontuario_2 : [];
+        _this147.prontuario.pressaoIntraocular = (_res$data$pressao_int = res.data.pressao_intraocular) !== null && _res$data$pressao_int !== void 0 ? _res$data$pressao_int : [];
+        _this147.prontuario.curvasTensionais = (_res$data$curvas_tens = res.data.curvas_tensionais) !== null && _res$data$curvas_tens !== void 0 ? _res$data$curvas_tens : [];
+        _this147.prontuario.reflexos = (_res$data$reflexos = res.data.reflexos) !== null && _res$data$reflexos !== void 0 ? _res$data$reflexos : [];
+        _this147.prontuario.descricao = (_res$data$descricao = res.data.descricao) !== null && _res$data$descricao !== void 0 ? _res$data$descricao : [];
+        _this147.prontuario.biomicroscopia = (_res$data$biomicrosco = res.data.biomicroscopia) !== null && _res$data$biomicrosco !== void 0 ? _res$data$biomicrosco : [];
+        _this147.prontuario.mapeamentoRetina = (_res$data$mapeamento_ = res.data.mapeamento_retina) !== null && _res$data$mapeamento_ !== void 0 ? _res$data$mapeamento_ : [];
+        _this147.prontuario.tonometria = (_res$data$tonometria = res.data.tonometria) !== null && _res$data$tonometria !== void 0 ? _res$data$tonometria : [];
+        _this147.prontuario.refracoes = (_res$data$refracoes = res.data.refracoes) !== null && _res$data$refracoes !== void 0 ? _res$data$refracoes : [];
+
+        _this147.carregarOculos((_res$data$receita_ocu = res.data.receita_oculos) !== null && _res$data$receita_ocu !== void 0 ? _res$data$receita_ocu : null);
+
+        _this147.carregarLentesContato((_res$data$lentes_cont = res.data.lentes_contato) !== null && _res$data$lentes_cont !== void 0 ? _res$data$lentes_cont : null);
+
+        _this147.prontuario.biometria = (_res$data$biometria = res.data.biometria) !== null && _res$data$biometria !== void 0 ? _res$data$biometria : [];
+        _this147.prontuario.campoVisual = (_res$data$campo_visua = res.data.campo_visual) !== null && _res$data$campo_visua !== void 0 ? _res$data$campo_visua : [];
+        _this147.prontuario.octMacula = (_res$data$oct_macula = res.data.oct_macula) !== null && _res$data$oct_macula !== void 0 ? _res$data$oct_macula : [];
+        _this147.prontuario.topografia = (_res$data$topografia = res.data.topografia) !== null && _res$data$topografia !== void 0 ? _res$data$topografia : [];
+        _this147.prontuario.tomografiaGalilei = (_res$data$tomografia_ = res.data.tomografia_galilei) !== null && _res$data$tomografia_ !== void 0 ? _res$data$tomografia_ : [];
+        _this147.prontuario.ceratometria = (_res$data$ceratometri = res.data.ceratometria) !== null && _res$data$ceratometri !== void 0 ? _res$data$ceratometri : [];
+
+        if (_this147.prontuario.biomicroscopia.length) {
           var _biomicroscopia$cilio, _biomicroscopia$cilio2, _biomicroscopia$conju, _biomicroscopia$conju2, _biomicroscopia$corne, _biomicroscopia$corne2, _biomicroscopia$camar, _biomicroscopia$camar2, _biomicroscopia$iris_, _biomicroscopia$iris_2, _biomicroscopia$pupil, _biomicroscopia$pupil2, _biomicroscopia$crist, _biomicroscopia$crist2, _biomicroscopia$vitre, _biomicroscopia$vitre2, _biomicroscopia$biomi, _biomicroscopia$biomi2;
 
-          var biomicroscopia = _this136.prontuario.biomicroscopia[0];
-          _this136.biomicroscopia.visualizacaoSimplificada = biomicroscopia.sn_simplificado === 'S';
-          _this136.biomicroscopia.campos.cilios.od = (_biomicroscopia$cilio = biomicroscopia.cilios_od) !== null && _biomicroscopia$cilio !== void 0 ? _biomicroscopia$cilio : '';
-          _this136.biomicroscopia.campos.cilios.oe = (_biomicroscopia$cilio2 = biomicroscopia.cilios_oe) !== null && _biomicroscopia$cilio2 !== void 0 ? _biomicroscopia$cilio2 : '';
-          _this136.biomicroscopia.campos.conjuntiva.od = (_biomicroscopia$conju = biomicroscopia.conjuntiva_od) !== null && _biomicroscopia$conju !== void 0 ? _biomicroscopia$conju : '';
-          _this136.biomicroscopia.campos.conjuntiva.oe = (_biomicroscopia$conju2 = biomicroscopia.conjuntiva_oe) !== null && _biomicroscopia$conju2 !== void 0 ? _biomicroscopia$conju2 : '';
-          _this136.biomicroscopia.campos.cornea.od = (_biomicroscopia$corne = biomicroscopia.cornea_od) !== null && _biomicroscopia$corne !== void 0 ? _biomicroscopia$corne : '';
-          _this136.biomicroscopia.campos.cornea.oe = (_biomicroscopia$corne2 = biomicroscopia.cornea_oe) !== null && _biomicroscopia$corne2 !== void 0 ? _biomicroscopia$corne2 : '';
-          _this136.biomicroscopia.campos.camaraAnterior.od = (_biomicroscopia$camar = biomicroscopia.camara_od) !== null && _biomicroscopia$camar !== void 0 ? _biomicroscopia$camar : '';
-          _this136.biomicroscopia.campos.camaraAnterior.oe = (_biomicroscopia$camar2 = biomicroscopia.camara_oe) !== null && _biomicroscopia$camar2 !== void 0 ? _biomicroscopia$camar2 : '';
-          _this136.biomicroscopia.campos.iris.od = (_biomicroscopia$iris_ = biomicroscopia.iris_od) !== null && _biomicroscopia$iris_ !== void 0 ? _biomicroscopia$iris_ : '';
-          _this136.biomicroscopia.campos.iris.oe = (_biomicroscopia$iris_2 = biomicroscopia.iris_oe) !== null && _biomicroscopia$iris_2 !== void 0 ? _biomicroscopia$iris_2 : '';
-          _this136.biomicroscopia.campos.pupila.od = (_biomicroscopia$pupil = biomicroscopia.pupila_od) !== null && _biomicroscopia$pupil !== void 0 ? _biomicroscopia$pupil : '';
-          _this136.biomicroscopia.campos.pupila.oe = (_biomicroscopia$pupil2 = biomicroscopia.pupila_oe) !== null && _biomicroscopia$pupil2 !== void 0 ? _biomicroscopia$pupil2 : '';
-          _this136.biomicroscopia.campos.cristalino.od = (_biomicroscopia$crist = biomicroscopia.cristalino_od) !== null && _biomicroscopia$crist !== void 0 ? _biomicroscopia$crist : '';
-          _this136.biomicroscopia.campos.cristalino.oe = (_biomicroscopia$crist2 = biomicroscopia.cristalino_oe) !== null && _biomicroscopia$crist2 !== void 0 ? _biomicroscopia$crist2 : '';
-          _this136.biomicroscopia.campos.vitreoAnterior.od = (_biomicroscopia$vitre = biomicroscopia.vitreo_od) !== null && _biomicroscopia$vitre !== void 0 ? _biomicroscopia$vitre : '';
-          _this136.biomicroscopia.campos.vitreoAnterior.oe = (_biomicroscopia$vitre2 = biomicroscopia.vitreo_oe) !== null && _biomicroscopia$vitre2 !== void 0 ? _biomicroscopia$vitre2 : '';
-          _this136.biomicroscopia.campos.fundo.od = (_biomicroscopia$biomi = biomicroscopia.biomicroscopia_od) !== null && _biomicroscopia$biomi !== void 0 ? _biomicroscopia$biomi : '';
-          _this136.biomicroscopia.campos.fundo.oe = (_biomicroscopia$biomi2 = biomicroscopia.biomicroscopia_oe) !== null && _biomicroscopia$biomi2 !== void 0 ? _biomicroscopia$biomi2 : '';
+          var biomicroscopia = _this147.prontuario.biomicroscopia[0];
+          _this147.biomicroscopia.visualizacaoSimplificada = biomicroscopia.sn_simplificado === 'S';
+          _this147.biomicroscopia.campos.cilios.od = (_biomicroscopia$cilio = biomicroscopia.cilios_od) !== null && _biomicroscopia$cilio !== void 0 ? _biomicroscopia$cilio : '';
+          _this147.biomicroscopia.campos.cilios.oe = (_biomicroscopia$cilio2 = biomicroscopia.cilios_oe) !== null && _biomicroscopia$cilio2 !== void 0 ? _biomicroscopia$cilio2 : '';
+          _this147.biomicroscopia.campos.conjuntiva.od = (_biomicroscopia$conju = biomicroscopia.conjuntiva_od) !== null && _biomicroscopia$conju !== void 0 ? _biomicroscopia$conju : '';
+          _this147.biomicroscopia.campos.conjuntiva.oe = (_biomicroscopia$conju2 = biomicroscopia.conjuntiva_oe) !== null && _biomicroscopia$conju2 !== void 0 ? _biomicroscopia$conju2 : '';
+          _this147.biomicroscopia.campos.cornea.od = (_biomicroscopia$corne = biomicroscopia.cornea_od) !== null && _biomicroscopia$corne !== void 0 ? _biomicroscopia$corne : '';
+          _this147.biomicroscopia.campos.cornea.oe = (_biomicroscopia$corne2 = biomicroscopia.cornea_oe) !== null && _biomicroscopia$corne2 !== void 0 ? _biomicroscopia$corne2 : '';
+          _this147.biomicroscopia.campos.camaraAnterior.od = (_biomicroscopia$camar = biomicroscopia.camara_od) !== null && _biomicroscopia$camar !== void 0 ? _biomicroscopia$camar : '';
+          _this147.biomicroscopia.campos.camaraAnterior.oe = (_biomicroscopia$camar2 = biomicroscopia.camara_oe) !== null && _biomicroscopia$camar2 !== void 0 ? _biomicroscopia$camar2 : '';
+          _this147.biomicroscopia.campos.iris.od = (_biomicroscopia$iris_ = biomicroscopia.iris_od) !== null && _biomicroscopia$iris_ !== void 0 ? _biomicroscopia$iris_ : '';
+          _this147.biomicroscopia.campos.iris.oe = (_biomicroscopia$iris_2 = biomicroscopia.iris_oe) !== null && _biomicroscopia$iris_2 !== void 0 ? _biomicroscopia$iris_2 : '';
+          _this147.biomicroscopia.campos.pupila.od = (_biomicroscopia$pupil = biomicroscopia.pupila_od) !== null && _biomicroscopia$pupil !== void 0 ? _biomicroscopia$pupil : '';
+          _this147.biomicroscopia.campos.pupila.oe = (_biomicroscopia$pupil2 = biomicroscopia.pupila_oe) !== null && _biomicroscopia$pupil2 !== void 0 ? _biomicroscopia$pupil2 : '';
+          _this147.biomicroscopia.campos.cristalino.od = (_biomicroscopia$crist = biomicroscopia.cristalino_od) !== null && _biomicroscopia$crist !== void 0 ? _biomicroscopia$crist : '';
+          _this147.biomicroscopia.campos.cristalino.oe = (_biomicroscopia$crist2 = biomicroscopia.cristalino_oe) !== null && _biomicroscopia$crist2 !== void 0 ? _biomicroscopia$crist2 : '';
+          _this147.biomicroscopia.campos.vitreoAnterior.od = (_biomicroscopia$vitre = biomicroscopia.vitreo_od) !== null && _biomicroscopia$vitre !== void 0 ? _biomicroscopia$vitre : '';
+          _this147.biomicroscopia.campos.vitreoAnterior.oe = (_biomicroscopia$vitre2 = biomicroscopia.vitreo_oe) !== null && _biomicroscopia$vitre2 !== void 0 ? _biomicroscopia$vitre2 : '';
+          _this147.biomicroscopia.campos.fundo.od = (_biomicroscopia$biomi = biomicroscopia.biomicroscopia_od) !== null && _biomicroscopia$biomi !== void 0 ? _biomicroscopia$biomi : '';
+          _this147.biomicroscopia.campos.fundo.oe = (_biomicroscopia$biomi2 = biomicroscopia.biomicroscopia_oe) !== null && _biomicroscopia$biomi2 !== void 0 ? _biomicroscopia$biomi2 : '';
 
-          if (_this136.biomicroscopia.visualizacaoSimplificada) {
+          if (_this147.biomicroscopia.visualizacaoSimplificada) {
             var _biomicroscopia$padra, _biomicroscopia$padra2;
 
-            _this136.biomicroscopia.campos.simplificado.od = (_biomicroscopia$padra = biomicroscopia.padrao_od) !== null && _biomicroscopia$padra !== void 0 ? _biomicroscopia$padra : '';
-            _this136.biomicroscopia.campos.simplificado.oe = (_biomicroscopia$padra2 = biomicroscopia.padrao_oe) !== null && _biomicroscopia$padra2 !== void 0 ? _biomicroscopia$padra2 : '';
+            _this147.biomicroscopia.campos.simplificado.od = (_biomicroscopia$padra = biomicroscopia.padrao_od) !== null && _biomicroscopia$padra !== void 0 ? _biomicroscopia$padra : '';
+            _this147.biomicroscopia.campos.simplificado.oe = (_biomicroscopia$padra2 = biomicroscopia.padrao_oe) !== null && _biomicroscopia$padra2 !== void 0 ? _biomicroscopia$padra2 : '';
           }
         }
 
-        _this136.prontuario.mapeamentoRetina = (_res$data$mapeamento_2 = res.data.mapeamento_retina) !== null && _res$data$mapeamento_2 !== void 0 ? _res$data$mapeamento_2 : [];
+        _this147.prontuario.mapeamentoRetina = (_res$data$mapeamento_2 = res.data.mapeamento_retina) !== null && _res$data$mapeamento_2 !== void 0 ? _res$data$mapeamento_2 : [];
 
-        if (_this136.prontuario.mapeamentoRetina.length) {
+        if (_this147.prontuario.mapeamentoRetina.length) {
           var _mapeamentoRetina$vit, _mapeamentoRetina$vit2, _mapeamentoRetina$dis, _mapeamentoRetina$dis2, _mapeamentoRetina$esc, _mapeamentoRetina$esc2, _mapeamentoRetina$mac, _mapeamentoRetina$mac2, _mapeamentoRetina$vas, _mapeamentoRetina$vas2, _mapeamentoRetina$ret, _mapeamentoRetina$ret2, _mapeamentoRetina$hip, _mapeamentoRetina$hip2;
 
-          var mapeamentoRetina = _this136.prontuario.mapeamentoRetina[0];
-          _this136.mapeamentoRetina.visualizacaoSimplificada = mapeamentoRetina.sn_simplificado === 'S';
-          _this136.mapeamentoRetina.campos.vitreo.od = (_mapeamentoRetina$vit = mapeamentoRetina.vitreo_od) !== null && _mapeamentoRetina$vit !== void 0 ? _mapeamentoRetina$vit : '';
-          _this136.mapeamentoRetina.campos.vitreo.oe = (_mapeamentoRetina$vit2 = mapeamentoRetina.vitreo_oe) !== null && _mapeamentoRetina$vit2 !== void 0 ? _mapeamentoRetina$vit2 : '';
-          _this136.mapeamentoRetina.campos.discoOptico.od = (_mapeamentoRetina$dis = mapeamentoRetina.disco_optico_od) !== null && _mapeamentoRetina$dis !== void 0 ? _mapeamentoRetina$dis : '';
-          _this136.mapeamentoRetina.campos.discoOptico.oe = (_mapeamentoRetina$dis2 = mapeamentoRetina.disco_optico_oe) !== null && _mapeamentoRetina$dis2 !== void 0 ? _mapeamentoRetina$dis2 : '';
-          _this136.mapeamentoRetina.campos.escavacao.od = (_mapeamentoRetina$esc = mapeamentoRetina.escavacao_od) !== null && _mapeamentoRetina$esc !== void 0 ? _mapeamentoRetina$esc : '';
-          _this136.mapeamentoRetina.campos.escavacao.oe = (_mapeamentoRetina$esc2 = mapeamentoRetina.escavacao_oe) !== null && _mapeamentoRetina$esc2 !== void 0 ? _mapeamentoRetina$esc2 : '';
-          _this136.mapeamentoRetina.campos.macula.od = (_mapeamentoRetina$mac = mapeamentoRetina.macula_od) !== null && _mapeamentoRetina$mac !== void 0 ? _mapeamentoRetina$mac : '';
-          _this136.mapeamentoRetina.campos.macula.oe = (_mapeamentoRetina$mac2 = mapeamentoRetina.macula_oe) !== null && _mapeamentoRetina$mac2 !== void 0 ? _mapeamentoRetina$mac2 : '';
-          _this136.mapeamentoRetina.campos.vasos.od = (_mapeamentoRetina$vas = mapeamentoRetina.vasos_od) !== null && _mapeamentoRetina$vas !== void 0 ? _mapeamentoRetina$vas : '';
-          _this136.mapeamentoRetina.campos.vasos.oe = (_mapeamentoRetina$vas2 = mapeamentoRetina.vasos_oe) !== null && _mapeamentoRetina$vas2 !== void 0 ? _mapeamentoRetina$vas2 : '';
-          _this136.mapeamentoRetina.campos.retina.od = (_mapeamentoRetina$ret = mapeamentoRetina.retina_od) !== null && _mapeamentoRetina$ret !== void 0 ? _mapeamentoRetina$ret : '';
-          _this136.mapeamentoRetina.campos.retina.oe = (_mapeamentoRetina$ret2 = mapeamentoRetina.retina_oe) !== null && _mapeamentoRetina$ret2 !== void 0 ? _mapeamentoRetina$ret2 : '';
-          _this136.mapeamentoRetina.campos.hipoteseDiagnostico.od = (_mapeamentoRetina$hip = mapeamentoRetina.hip_diag_od) !== null && _mapeamentoRetina$hip !== void 0 ? _mapeamentoRetina$hip : '';
-          _this136.mapeamentoRetina.campos.hipoteseDiagnostico.oe = (_mapeamentoRetina$hip2 = mapeamentoRetina.hip_diag_oe) !== null && _mapeamentoRetina$hip2 !== void 0 ? _mapeamentoRetina$hip2 : '';
+          var mapeamentoRetina = _this147.prontuario.mapeamentoRetina[0];
+          _this147.mapeamentoRetina.visualizacaoSimplificada = mapeamentoRetina.sn_simplificado === 'S';
+          _this147.mapeamentoRetina.campos.vitreo.od = (_mapeamentoRetina$vit = mapeamentoRetina.vitreo_od) !== null && _mapeamentoRetina$vit !== void 0 ? _mapeamentoRetina$vit : '';
+          _this147.mapeamentoRetina.campos.vitreo.oe = (_mapeamentoRetina$vit2 = mapeamentoRetina.vitreo_oe) !== null && _mapeamentoRetina$vit2 !== void 0 ? _mapeamentoRetina$vit2 : '';
+          _this147.mapeamentoRetina.campos.discoOptico.od = (_mapeamentoRetina$dis = mapeamentoRetina.disco_optico_od) !== null && _mapeamentoRetina$dis !== void 0 ? _mapeamentoRetina$dis : '';
+          _this147.mapeamentoRetina.campos.discoOptico.oe = (_mapeamentoRetina$dis2 = mapeamentoRetina.disco_optico_oe) !== null && _mapeamentoRetina$dis2 !== void 0 ? _mapeamentoRetina$dis2 : '';
+          _this147.mapeamentoRetina.campos.escavacao.od = (_mapeamentoRetina$esc = mapeamentoRetina.escavacao_od) !== null && _mapeamentoRetina$esc !== void 0 ? _mapeamentoRetina$esc : '';
+          _this147.mapeamentoRetina.campos.escavacao.oe = (_mapeamentoRetina$esc2 = mapeamentoRetina.escavacao_oe) !== null && _mapeamentoRetina$esc2 !== void 0 ? _mapeamentoRetina$esc2 : '';
+          _this147.mapeamentoRetina.campos.macula.od = (_mapeamentoRetina$mac = mapeamentoRetina.macula_od) !== null && _mapeamentoRetina$mac !== void 0 ? _mapeamentoRetina$mac : '';
+          _this147.mapeamentoRetina.campos.macula.oe = (_mapeamentoRetina$mac2 = mapeamentoRetina.macula_oe) !== null && _mapeamentoRetina$mac2 !== void 0 ? _mapeamentoRetina$mac2 : '';
+          _this147.mapeamentoRetina.campos.vasos.od = (_mapeamentoRetina$vas = mapeamentoRetina.vasos_od) !== null && _mapeamentoRetina$vas !== void 0 ? _mapeamentoRetina$vas : '';
+          _this147.mapeamentoRetina.campos.vasos.oe = (_mapeamentoRetina$vas2 = mapeamentoRetina.vasos_oe) !== null && _mapeamentoRetina$vas2 !== void 0 ? _mapeamentoRetina$vas2 : '';
+          _this147.mapeamentoRetina.campos.retina.od = (_mapeamentoRetina$ret = mapeamentoRetina.retina_od) !== null && _mapeamentoRetina$ret !== void 0 ? _mapeamentoRetina$ret : '';
+          _this147.mapeamentoRetina.campos.retina.oe = (_mapeamentoRetina$ret2 = mapeamentoRetina.retina_oe) !== null && _mapeamentoRetina$ret2 !== void 0 ? _mapeamentoRetina$ret2 : '';
+          _this147.mapeamentoRetina.campos.hipoteseDiagnostico.od = (_mapeamentoRetina$hip = mapeamentoRetina.hip_diag_od) !== null && _mapeamentoRetina$hip !== void 0 ? _mapeamentoRetina$hip : '';
+          _this147.mapeamentoRetina.campos.hipoteseDiagnostico.oe = (_mapeamentoRetina$hip2 = mapeamentoRetina.hip_diag_oe) !== null && _mapeamentoRetina$hip2 !== void 0 ? _mapeamentoRetina$hip2 : '';
 
-          if (_this136.mapeamentoRetina.visualizacaoSimplificada) {
+          if (_this147.mapeamentoRetina.visualizacaoSimplificada) {
             var _mapeamentoRetina$od, _mapeamentoRetina$oe;
 
-            _this136.mapeamentoRetina.campos.simplificado.od = (_mapeamentoRetina$od = mapeamentoRetina.od) !== null && _mapeamentoRetina$od !== void 0 ? _mapeamentoRetina$od : '';
-            _this136.mapeamentoRetina.campos.simplificado.oe = (_mapeamentoRetina$oe = mapeamentoRetina.oe) !== null && _mapeamentoRetina$oe !== void 0 ? _mapeamentoRetina$oe : '';
+            _this147.mapeamentoRetina.campos.simplificado.od = (_mapeamentoRetina$od = mapeamentoRetina.od) !== null && _mapeamentoRetina$od !== void 0 ? _mapeamentoRetina$od : '';
+            _this147.mapeamentoRetina.campos.simplificado.oe = (_mapeamentoRetina$oe = mapeamentoRetina.oe) !== null && _mapeamentoRetina$oe !== void 0 ? _mapeamentoRetina$oe : '';
           }
         }
 
-        if (_this136.prontuario.tonometria.length) {
+        if (_this147.prontuario.tonometria.length) {
           var _tonometria$cd_aparel, _tonometria$horario, _tonometria$od, _tonometria$oe;
 
-          var tonometria = _this136.prontuario.tonometria[0];
-          _this136.tonometria.aparelho = (_tonometria$cd_aparel = tonometria.cd_aparelho) !== null && _tonometria$cd_aparel !== void 0 ? _tonometria$cd_aparel : '';
-          _this136.tonometria.horario = ((_tonometria$horario = tonometria.horario) !== null && _tonometria$horario !== void 0 ? _tonometria$horario : '').slice(0, 5);
-          _this136.tonometria.od = (_tonometria$od = tonometria.od) !== null && _tonometria$od !== void 0 ? _tonometria$od : '';
-          _this136.tonometria.oe = (_tonometria$oe = tonometria.oe) !== null && _tonometria$oe !== void 0 ? _tonometria$oe : '';
+          var tonometria = _this147.prontuario.tonometria[0];
+          _this147.tonometria.aparelho = (_tonometria$cd_aparel = tonometria.cd_aparelho) !== null && _tonometria$cd_aparel !== void 0 ? _tonometria$cd_aparel : '';
+          _this147.tonometria.horario = ((_tonometria$horario = tonometria.horario) !== null && _tonometria$horario !== void 0 ? _tonometria$horario : '').slice(0, 5);
+          _this147.tonometria.od = (_tonometria$od = tonometria.od) !== null && _tonometria$od !== void 0 ? _tonometria$od : '';
+          _this147.tonometria.oe = (_tonometria$oe = tonometria.oe) !== null && _tonometria$oe !== void 0 ? _tonometria$oe : '';
         }
 
-        var refracaoDinamica = _this136.prontuario.refracoes.find(function (r) {
+        var refracaoDinamica = _this147.prontuario.refracoes.find(function (r) {
           return r.cd_exame === 'autoref_dinamica';
         });
 
         if (refracaoDinamica) {
           var _refracaoDinamica$esf, _refracaoDinamica$esf2, _refracaoDinamica$cil, _refracaoDinamica$cil2, _refracaoDinamica$eix, _refracaoDinamica$eix2, _refracaoDinamica$adi, _refracaoDinamica$adi2;
 
-          _this136.refracao.OD.esferico = (_refracaoDinamica$esf = refracaoDinamica.esferico_od) !== null && _refracaoDinamica$esf !== void 0 ? _refracaoDinamica$esf : '';
-          _this136.refracao.OE.esferico = (_refracaoDinamica$esf2 = refracaoDinamica.esferico_oe) !== null && _refracaoDinamica$esf2 !== void 0 ? _refracaoDinamica$esf2 : '';
-          _this136.refracao.OD.cilindrico = (_refracaoDinamica$cil = refracaoDinamica.cilindrico_od) !== null && _refracaoDinamica$cil !== void 0 ? _refracaoDinamica$cil : '';
-          _this136.refracao.OE.cilindrico = (_refracaoDinamica$cil2 = refracaoDinamica.cilindrico_oe) !== null && _refracaoDinamica$cil2 !== void 0 ? _refracaoDinamica$cil2 : '';
-          _this136.refracao.OD.eixo = (_refracaoDinamica$eix = refracaoDinamica.eixo_od) !== null && _refracaoDinamica$eix !== void 0 ? _refracaoDinamica$eix : '';
-          _this136.refracao.OE.eixo = (_refracaoDinamica$eix2 = refracaoDinamica.eixo_oe) !== null && _refracaoDinamica$eix2 !== void 0 ? _refracaoDinamica$eix2 : '';
-          _this136.refracao.OD.adicao = (_refracaoDinamica$adi = refracaoDinamica.adicao_od) !== null && _refracaoDinamica$adi !== void 0 ? _refracaoDinamica$adi : '';
-          _this136.refracao.OE.adicao = (_refracaoDinamica$adi2 = refracaoDinamica.adicao_oe) !== null && _refracaoDinamica$adi2 !== void 0 ? _refracaoDinamica$adi2 : '';
+          _this147.refracao.OD.esferico = (_refracaoDinamica$esf = refracaoDinamica.esferico_od) !== null && _refracaoDinamica$esf !== void 0 ? _refracaoDinamica$esf : '';
+          _this147.refracao.OE.esferico = (_refracaoDinamica$esf2 = refracaoDinamica.esferico_oe) !== null && _refracaoDinamica$esf2 !== void 0 ? _refracaoDinamica$esf2 : '';
+          _this147.refracao.OD.cilindrico = (_refracaoDinamica$cil = refracaoDinamica.cilindrico_od) !== null && _refracaoDinamica$cil !== void 0 ? _refracaoDinamica$cil : '';
+          _this147.refracao.OE.cilindrico = (_refracaoDinamica$cil2 = refracaoDinamica.cilindrico_oe) !== null && _refracaoDinamica$cil2 !== void 0 ? _refracaoDinamica$cil2 : '';
+          _this147.refracao.OD.eixo = (_refracaoDinamica$eix = refracaoDinamica.eixo_od) !== null && _refracaoDinamica$eix !== void 0 ? _refracaoDinamica$eix : '';
+          _this147.refracao.OE.eixo = (_refracaoDinamica$eix2 = refracaoDinamica.eixo_oe) !== null && _refracaoDinamica$eix2 !== void 0 ? _refracaoDinamica$eix2 : '';
+          _this147.refracao.OD.adicao = (_refracaoDinamica$adi = refracaoDinamica.adicao_od) !== null && _refracaoDinamica$adi !== void 0 ? _refracaoDinamica$adi : '';
+          _this147.refracao.OE.adicao = (_refracaoDinamica$adi2 = refracaoDinamica.adicao_oe) !== null && _refracaoDinamica$adi2 !== void 0 ? _refracaoDinamica$adi2 : '';
         }
 
-        var refracaoEstatica = _this136.prontuario.refracoes.find(function (r) {
+        var refracaoEstatica = _this147.prontuario.refracoes.find(function (r) {
           return r.cd_exame === 'autoref_estatica';
         });
 
         if (refracaoEstatica) {
           var _refracaoEstatica$esf, _refracaoEstatica$esf2, _refracaoEstatica$cil, _refracaoEstatica$cil2, _refracaoEstatica$eix, _refracaoEstatica$eix2, _refracaoEstatica$adi, _refracaoEstatica$adi2;
 
-          _this136.refracaoEstatica.OD.esferico = (_refracaoEstatica$esf = refracaoEstatica.esferico_od) !== null && _refracaoEstatica$esf !== void 0 ? _refracaoEstatica$esf : '';
-          _this136.refracaoEstatica.OE.esferico = (_refracaoEstatica$esf2 = refracaoEstatica.esferico_oe) !== null && _refracaoEstatica$esf2 !== void 0 ? _refracaoEstatica$esf2 : '';
-          _this136.refracaoEstatica.OD.cilindrico = (_refracaoEstatica$cil = refracaoEstatica.cilindrico_od) !== null && _refracaoEstatica$cil !== void 0 ? _refracaoEstatica$cil : '';
-          _this136.refracaoEstatica.OE.cilindrico = (_refracaoEstatica$cil2 = refracaoEstatica.cilindrico_oe) !== null && _refracaoEstatica$cil2 !== void 0 ? _refracaoEstatica$cil2 : '';
-          _this136.refracaoEstatica.OD.eixo = (_refracaoEstatica$eix = refracaoEstatica.eixo_od) !== null && _refracaoEstatica$eix !== void 0 ? _refracaoEstatica$eix : '';
-          _this136.refracaoEstatica.OE.eixo = (_refracaoEstatica$eix2 = refracaoEstatica.eixo_oe) !== null && _refracaoEstatica$eix2 !== void 0 ? _refracaoEstatica$eix2 : '';
-          _this136.refracaoEstatica.OD.adicao = (_refracaoEstatica$adi = refracaoEstatica.adicao_od) !== null && _refracaoEstatica$adi !== void 0 ? _refracaoEstatica$adi : '';
-          _this136.refracaoEstatica.OE.adicao = (_refracaoEstatica$adi2 = refracaoEstatica.adicao_oe) !== null && _refracaoEstatica$adi2 !== void 0 ? _refracaoEstatica$adi2 : '';
+          _this147.refracaoEstatica.OD.esferico = (_refracaoEstatica$esf = refracaoEstatica.esferico_od) !== null && _refracaoEstatica$esf !== void 0 ? _refracaoEstatica$esf : '';
+          _this147.refracaoEstatica.OE.esferico = (_refracaoEstatica$esf2 = refracaoEstatica.esferico_oe) !== null && _refracaoEstatica$esf2 !== void 0 ? _refracaoEstatica$esf2 : '';
+          _this147.refracaoEstatica.OD.cilindrico = (_refracaoEstatica$cil = refracaoEstatica.cilindrico_od) !== null && _refracaoEstatica$cil !== void 0 ? _refracaoEstatica$cil : '';
+          _this147.refracaoEstatica.OE.cilindrico = (_refracaoEstatica$cil2 = refracaoEstatica.cilindrico_oe) !== null && _refracaoEstatica$cil2 !== void 0 ? _refracaoEstatica$cil2 : '';
+          _this147.refracaoEstatica.OD.eixo = (_refracaoEstatica$eix = refracaoEstatica.eixo_od) !== null && _refracaoEstatica$eix !== void 0 ? _refracaoEstatica$eix : '';
+          _this147.refracaoEstatica.OE.eixo = (_refracaoEstatica$eix2 = refracaoEstatica.eixo_oe) !== null && _refracaoEstatica$eix2 !== void 0 ? _refracaoEstatica$eix2 : '';
+          _this147.refracaoEstatica.OD.adicao = (_refracaoEstatica$adi = refracaoEstatica.adicao_od) !== null && _refracaoEstatica$adi !== void 0 ? _refracaoEstatica$adi : '';
+          _this147.refracaoEstatica.OE.adicao = (_refracaoEstatica$adi2 = refracaoEstatica.adicao_oe) !== null && _refracaoEstatica$adi2 !== void 0 ? _refracaoEstatica$adi2 : '';
         }
 
-        var refracaoSugestiva = _this136.prontuario.refracoes.find(function (r) {
+        var refracaoSugestiva = _this147.prontuario.refracoes.find(function (r) {
           return r.cd_exame === 'refracao_dinamica';
         });
 
         if (refracaoSugestiva) {
           var _refracaoSugestiva$es, _refracaoSugestiva$es2, _refracaoSugestiva$ci, _refracaoSugestiva$ci2, _refracaoSugestiva$ei, _refracaoSugestiva$ei2, _refracaoSugestiva$dp, _refracaoSugestiva$dp2, _refracaoSugestiva$av, _refracaoSugestiva$av2, _refracaoSugestiva$ad, _refracaoSugestiva$ad2;
 
-          _this136.refracaoSugestiva.OD.esferico = (_refracaoSugestiva$es = refracaoSugestiva.esferico_od) !== null && _refracaoSugestiva$es !== void 0 ? _refracaoSugestiva$es : '';
-          _this136.refracaoSugestiva.OE.esferico = (_refracaoSugestiva$es2 = refracaoSugestiva.esferico_oe) !== null && _refracaoSugestiva$es2 !== void 0 ? _refracaoSugestiva$es2 : '';
-          _this136.refracaoSugestiva.OD.cilindrico = (_refracaoSugestiva$ci = refracaoSugestiva.cilindrico_od) !== null && _refracaoSugestiva$ci !== void 0 ? _refracaoSugestiva$ci : '';
-          _this136.refracaoSugestiva.OE.cilindrico = (_refracaoSugestiva$ci2 = refracaoSugestiva.cilindrico_oe) !== null && _refracaoSugestiva$ci2 !== void 0 ? _refracaoSugestiva$ci2 : '';
-          _this136.refracaoSugestiva.OD.eixo = (_refracaoSugestiva$ei = refracaoSugestiva.eixo_od) !== null && _refracaoSugestiva$ei !== void 0 ? _refracaoSugestiva$ei : '';
-          _this136.refracaoSugestiva.OE.eixo = (_refracaoSugestiva$ei2 = refracaoSugestiva.eixo_oe) !== null && _refracaoSugestiva$ei2 !== void 0 ? _refracaoSugestiva$ei2 : '';
-          _this136.refracaoSugestiva.OD.dp = (_refracaoSugestiva$dp = refracaoSugestiva.dp_od) !== null && _refracaoSugestiva$dp !== void 0 ? _refracaoSugestiva$dp : '';
-          _this136.refracaoSugestiva.OE.dp = (_refracaoSugestiva$dp2 = refracaoSugestiva.dp_oe) !== null && _refracaoSugestiva$dp2 !== void 0 ? _refracaoSugestiva$dp2 : '';
-          _this136.refracaoSugestiva.OD.av = (_refracaoSugestiva$av = refracaoSugestiva.av_od) !== null && _refracaoSugestiva$av !== void 0 ? _refracaoSugestiva$av : '';
-          _this136.refracaoSugestiva.OE.av = (_refracaoSugestiva$av2 = refracaoSugestiva.av_oe) !== null && _refracaoSugestiva$av2 !== void 0 ? _refracaoSugestiva$av2 : '';
-          _this136.refracaoSugestiva.OD.adicao = (_refracaoSugestiva$ad = refracaoSugestiva.adicao_od) !== null && _refracaoSugestiva$ad !== void 0 ? _refracaoSugestiva$ad : '';
-          _this136.refracaoSugestiva.OE.adicao = (_refracaoSugestiva$ad2 = refracaoSugestiva.adicao_oe) !== null && _refracaoSugestiva$ad2 !== void 0 ? _refracaoSugestiva$ad2 : '';
+          _this147.refracaoSugestiva.OD.esferico = (_refracaoSugestiva$es = refracaoSugestiva.esferico_od) !== null && _refracaoSugestiva$es !== void 0 ? _refracaoSugestiva$es : '';
+          _this147.refracaoSugestiva.OE.esferico = (_refracaoSugestiva$es2 = refracaoSugestiva.esferico_oe) !== null && _refracaoSugestiva$es2 !== void 0 ? _refracaoSugestiva$es2 : '';
+          _this147.refracaoSugestiva.OD.cilindrico = (_refracaoSugestiva$ci = refracaoSugestiva.cilindrico_od) !== null && _refracaoSugestiva$ci !== void 0 ? _refracaoSugestiva$ci : '';
+          _this147.refracaoSugestiva.OE.cilindrico = (_refracaoSugestiva$ci2 = refracaoSugestiva.cilindrico_oe) !== null && _refracaoSugestiva$ci2 !== void 0 ? _refracaoSugestiva$ci2 : '';
+          _this147.refracaoSugestiva.OD.eixo = (_refracaoSugestiva$ei = refracaoSugestiva.eixo_od) !== null && _refracaoSugestiva$ei !== void 0 ? _refracaoSugestiva$ei : '';
+          _this147.refracaoSugestiva.OE.eixo = (_refracaoSugestiva$ei2 = refracaoSugestiva.eixo_oe) !== null && _refracaoSugestiva$ei2 !== void 0 ? _refracaoSugestiva$ei2 : '';
+          _this147.refracaoSugestiva.OD.dp = (_refracaoSugestiva$dp = refracaoSugestiva.dp_od) !== null && _refracaoSugestiva$dp !== void 0 ? _refracaoSugestiva$dp : '';
+          _this147.refracaoSugestiva.OE.dp = (_refracaoSugestiva$dp2 = refracaoSugestiva.dp_oe) !== null && _refracaoSugestiva$dp2 !== void 0 ? _refracaoSugestiva$dp2 : '';
+          _this147.refracaoSugestiva.OD.av = (_refracaoSugestiva$av = refracaoSugestiva.av_od) !== null && _refracaoSugestiva$av !== void 0 ? _refracaoSugestiva$av : '';
+          _this147.refracaoSugestiva.OE.av = (_refracaoSugestiva$av2 = refracaoSugestiva.av_oe) !== null && _refracaoSugestiva$av2 !== void 0 ? _refracaoSugestiva$av2 : '';
+          _this147.refracaoSugestiva.OD.adicao = (_refracaoSugestiva$ad = refracaoSugestiva.adicao_od) !== null && _refracaoSugestiva$ad !== void 0 ? _refracaoSugestiva$ad : '';
+          _this147.refracaoSugestiva.OE.adicao = (_refracaoSugestiva$ad2 = refracaoSugestiva.adicao_oe) !== null && _refracaoSugestiva$ad2 !== void 0 ? _refracaoSugestiva$ad2 : '';
         }
 
-        var refracaoEstaticaSugestiva = _this136.prontuario.refracoes.find(function (r) {
+        var refracaoEstaticaSugestiva = _this147.prontuario.refracoes.find(function (r) {
           return r.cd_exame === 'refracao_estatica';
         });
 
         if (refracaoEstaticaSugestiva) {
           var _refracaoEstaticaSuge, _refracaoEstaticaSuge2, _refracaoEstaticaSuge3, _refracaoEstaticaSuge4, _refracaoEstaticaSuge5, _refracaoEstaticaSuge6, _refracaoEstaticaSuge7, _refracaoEstaticaSuge8, _refracaoEstaticaSuge9, _refracaoEstaticaSuge10, _refracaoEstaticaSuge11, _refracaoEstaticaSuge12;
 
-          _this136.refracaoEstaticaSugestiva.OD.esferico = (_refracaoEstaticaSuge = refracaoEstaticaSugestiva.esferico_od) !== null && _refracaoEstaticaSuge !== void 0 ? _refracaoEstaticaSuge : '';
-          _this136.refracaoEstaticaSugestiva.OE.esferico = (_refracaoEstaticaSuge2 = refracaoEstaticaSugestiva.esferico_oe) !== null && _refracaoEstaticaSuge2 !== void 0 ? _refracaoEstaticaSuge2 : '';
-          _this136.refracaoEstaticaSugestiva.OD.cilindrico = (_refracaoEstaticaSuge3 = refracaoEstaticaSugestiva.cilindrico_od) !== null && _refracaoEstaticaSuge3 !== void 0 ? _refracaoEstaticaSuge3 : '';
-          _this136.refracaoEstaticaSugestiva.OE.cilindrico = (_refracaoEstaticaSuge4 = refracaoEstaticaSugestiva.cilindrico_oe) !== null && _refracaoEstaticaSuge4 !== void 0 ? _refracaoEstaticaSuge4 : '';
-          _this136.refracaoEstaticaSugestiva.OD.eixo = (_refracaoEstaticaSuge5 = refracaoEstaticaSugestiva.eixo_od) !== null && _refracaoEstaticaSuge5 !== void 0 ? _refracaoEstaticaSuge5 : '';
-          _this136.refracaoEstaticaSugestiva.OE.eixo = (_refracaoEstaticaSuge6 = refracaoEstaticaSugestiva.eixo_oe) !== null && _refracaoEstaticaSuge6 !== void 0 ? _refracaoEstaticaSuge6 : '';
-          _this136.refracaoEstaticaSugestiva.OD.dp = (_refracaoEstaticaSuge7 = refracaoEstaticaSugestiva.dp_od) !== null && _refracaoEstaticaSuge7 !== void 0 ? _refracaoEstaticaSuge7 : '';
-          _this136.refracaoEstaticaSugestiva.OE.dp = (_refracaoEstaticaSuge8 = refracaoEstaticaSugestiva.dp_oe) !== null && _refracaoEstaticaSuge8 !== void 0 ? _refracaoEstaticaSuge8 : '';
-          _this136.refracaoEstaticaSugestiva.OD.av = (_refracaoEstaticaSuge9 = refracaoEstaticaSugestiva.av_od) !== null && _refracaoEstaticaSuge9 !== void 0 ? _refracaoEstaticaSuge9 : '';
-          _this136.refracaoEstaticaSugestiva.OE.av = (_refracaoEstaticaSuge10 = refracaoEstaticaSugestiva.av_oe) !== null && _refracaoEstaticaSuge10 !== void 0 ? _refracaoEstaticaSuge10 : '';
-          _this136.refracaoEstaticaSugestiva.OD.adicao = (_refracaoEstaticaSuge11 = refracaoEstaticaSugestiva.adicao_od) !== null && _refracaoEstaticaSuge11 !== void 0 ? _refracaoEstaticaSuge11 : '';
-          _this136.refracaoEstaticaSugestiva.OE.adicao = (_refracaoEstaticaSuge12 = refracaoEstaticaSugestiva.adicao_oe) !== null && _refracaoEstaticaSuge12 !== void 0 ? _refracaoEstaticaSuge12 : '';
+          _this147.refracaoEstaticaSugestiva.OD.esferico = (_refracaoEstaticaSuge = refracaoEstaticaSugestiva.esferico_od) !== null && _refracaoEstaticaSuge !== void 0 ? _refracaoEstaticaSuge : '';
+          _this147.refracaoEstaticaSugestiva.OE.esferico = (_refracaoEstaticaSuge2 = refracaoEstaticaSugestiva.esferico_oe) !== null && _refracaoEstaticaSuge2 !== void 0 ? _refracaoEstaticaSuge2 : '';
+          _this147.refracaoEstaticaSugestiva.OD.cilindrico = (_refracaoEstaticaSuge3 = refracaoEstaticaSugestiva.cilindrico_od) !== null && _refracaoEstaticaSuge3 !== void 0 ? _refracaoEstaticaSuge3 : '';
+          _this147.refracaoEstaticaSugestiva.OE.cilindrico = (_refracaoEstaticaSuge4 = refracaoEstaticaSugestiva.cilindrico_oe) !== null && _refracaoEstaticaSuge4 !== void 0 ? _refracaoEstaticaSuge4 : '';
+          _this147.refracaoEstaticaSugestiva.OD.eixo = (_refracaoEstaticaSuge5 = refracaoEstaticaSugestiva.eixo_od) !== null && _refracaoEstaticaSuge5 !== void 0 ? _refracaoEstaticaSuge5 : '';
+          _this147.refracaoEstaticaSugestiva.OE.eixo = (_refracaoEstaticaSuge6 = refracaoEstaticaSugestiva.eixo_oe) !== null && _refracaoEstaticaSuge6 !== void 0 ? _refracaoEstaticaSuge6 : '';
+          _this147.refracaoEstaticaSugestiva.OD.dp = (_refracaoEstaticaSuge7 = refracaoEstaticaSugestiva.dp_od) !== null && _refracaoEstaticaSuge7 !== void 0 ? _refracaoEstaticaSuge7 : '';
+          _this147.refracaoEstaticaSugestiva.OE.dp = (_refracaoEstaticaSuge8 = refracaoEstaticaSugestiva.dp_oe) !== null && _refracaoEstaticaSuge8 !== void 0 ? _refracaoEstaticaSuge8 : '';
+          _this147.refracaoEstaticaSugestiva.OD.av = (_refracaoEstaticaSuge9 = refracaoEstaticaSugestiva.av_od) !== null && _refracaoEstaticaSuge9 !== void 0 ? _refracaoEstaticaSuge9 : '';
+          _this147.refracaoEstaticaSugestiva.OE.av = (_refracaoEstaticaSuge10 = refracaoEstaticaSugestiva.av_oe) !== null && _refracaoEstaticaSuge10 !== void 0 ? _refracaoEstaticaSuge10 : '';
+          _this147.refracaoEstaticaSugestiva.OD.adicao = (_refracaoEstaticaSuge11 = refracaoEstaticaSugestiva.adicao_od) !== null && _refracaoEstaticaSuge11 !== void 0 ? _refracaoEstaticaSuge11 : '';
+          _this147.refracaoEstaticaSugestiva.OE.adicao = (_refracaoEstaticaSuge12 = refracaoEstaticaSugestiva.adicao_oe) !== null && _refracaoEstaticaSuge12 !== void 0 ? _refracaoEstaticaSuge12 : '';
         }
 
-        var descricaoCoverTest = _this136.prontuario.descricao.find(function (d) {
+        var descricaoCoverTest = _this147.prontuario.descricao.find(function (d) {
           return d.cd_exame_olho === 'cover_test';
         });
 
-        if (descricaoCoverTest) _this136.coverTest = (_descricaoCoverTest$d = descricaoCoverTest.ds_exame) !== null && _descricaoCoverTest$d !== void 0 ? _descricaoCoverTest$d : '';
+        if (descricaoCoverTest) _this147.coverTest = (_descricaoCoverTest$d = descricaoCoverTest.ds_exame) !== null && _descricaoCoverTest$d !== void 0 ? _descricaoCoverTest$d : '';
 
-        var descricaoInfAdicionais = _this136.prontuario.descricao.find(function (d) {
+        var descricaoInfAdicionais = _this147.prontuario.descricao.find(function (d) {
           return d.cd_exame_olho === 'inf_adicionais';
         });
 
-        if (descricaoInfAdicionais) _this136.informacoesAdicionais = (_descricaoInfAdiciona = descricaoInfAdicionais.ds_exame) !== null && _descricaoInfAdiciona !== void 0 ? _descricaoInfAdiciona : '';
+        if (descricaoInfAdicionais) _this147.informacoesAdicionais = (_descricaoInfAdiciona = descricaoInfAdicionais.ds_exame) !== null && _descricaoInfAdiciona !== void 0 ? _descricaoInfAdiciona : '';
 
-        var descricaoCampoConfrontacao = _this136.prontuario.descricao.find(function (d) {
+        var descricaoCampoConfrontacao = _this147.prontuario.descricao.find(function (d) {
           return d.cd_exame_olho === 'campo_confrontacao';
         });
 
-        if (descricaoCampoConfrontacao) _this136.campoConfrontacao = (_descricaoCampoConfro = descricaoCampoConfrontacao.ds_exame) !== null && _descricaoCampoConfro !== void 0 ? _descricaoCampoConfro : '';
+        if (descricaoCampoConfrontacao) _this147.campoConfrontacao = (_descricaoCampoConfro = descricaoCampoConfrontacao.ds_exame) !== null && _descricaoCampoConfro !== void 0 ? _descricaoCampoConfro : '';
 
-        var descricaoTesteSensibilidade = _this136.prontuario.descricao.find(function (d) {
+        var descricaoTesteSensibilidade = _this147.prontuario.descricao.find(function (d) {
           return d.cd_exame_olho === 'teste_sensibilidade';
         });
 
-        if (descricaoTesteSensibilidade) _this136.testeSensibilidadeMimicaFacial = (_descricaoTesteSensib = descricaoTesteSensibilidade.ds_exame) !== null && _descricaoTesteSensib !== void 0 ? _descricaoTesteSensib : '';
+        if (descricaoTesteSensibilidade) _this147.testeSensibilidadeMimicaFacial = (_descricaoTesteSensib = descricaoTesteSensibilidade.ds_exame) !== null && _descricaoTesteSensib !== void 0 ? _descricaoTesteSensib : '';
 
-        var descricaoSolicitacaoExamesObs = _this136.prontuario.descricao.find(function (d) {
+        var descricaoSolicitacaoExamesObs = _this147.prontuario.descricao.find(function (d) {
           return d.cd_exame_olho === 'solic_exames_obs';
         });
 
-        if (descricaoSolicitacaoExamesObs) _this136.solicitacaoExamesObservacao = (_descricaoSolicitacao = descricaoSolicitacaoExamesObs.ds_exame) !== null && _descricaoSolicitacao !== void 0 ? _descricaoSolicitacao : '';
+        if (descricaoSolicitacaoExamesObs) _this147.solicitacaoExamesObservacao = (_descricaoSolicitacao = descricaoSolicitacaoExamesObs.ds_exame) !== null && _descricaoSolicitacao !== void 0 ? _descricaoSolicitacao : '';
 
-        if (_this136.prontuario.reflexos.length) {
+        if (_this147.prontuario.reflexos.length) {
           var _reflexos$fotomotor_d, _reflexos$fotomotor_d2, _reflexos$consensual_, _reflexos$consensual_2, _reflexos$dpar_od, _reflexos$dpar_oe;
 
-          var reflexos = _this136.prontuario.reflexos[0];
-          _this136.reflexos.campos.fotomotorDireto.od = (_reflexos$fotomotor_d = reflexos.fotomotor_direto_od) !== null && _reflexos$fotomotor_d !== void 0 ? _reflexos$fotomotor_d : '';
-          _this136.reflexos.campos.fotomotorDireto.oe = (_reflexos$fotomotor_d2 = reflexos.fotomotor_direto_oe) !== null && _reflexos$fotomotor_d2 !== void 0 ? _reflexos$fotomotor_d2 : '';
-          _this136.reflexos.campos.consensual.od = (_reflexos$consensual_ = reflexos.consensual_od) !== null && _reflexos$consensual_ !== void 0 ? _reflexos$consensual_ : '';
-          _this136.reflexos.campos.consensual.oe = (_reflexos$consensual_2 = reflexos.consensual_oe) !== null && _reflexos$consensual_2 !== void 0 ? _reflexos$consensual_2 : '';
-          _this136.reflexos.campos.dpar.od = (_reflexos$dpar_od = reflexos.dpar_od) !== null && _reflexos$dpar_od !== void 0 ? _reflexos$dpar_od : '';
-          _this136.reflexos.campos.dpar.oe = (_reflexos$dpar_oe = reflexos.dpar_oe) !== null && _reflexos$dpar_oe !== void 0 ? _reflexos$dpar_oe : '';
+          var reflexos = _this147.prontuario.reflexos[0];
+          _this147.reflexos.campos.fotomotorDireto.od = (_reflexos$fotomotor_d = reflexos.fotomotor_direto_od) !== null && _reflexos$fotomotor_d !== void 0 ? _reflexos$fotomotor_d : '';
+          _this147.reflexos.campos.fotomotorDireto.oe = (_reflexos$fotomotor_d2 = reflexos.fotomotor_direto_oe) !== null && _reflexos$fotomotor_d2 !== void 0 ? _reflexos$fotomotor_d2 : '';
+          _this147.reflexos.campos.consensual.od = (_reflexos$consensual_ = reflexos.consensual_od) !== null && _reflexos$consensual_ !== void 0 ? _reflexos$consensual_ : '';
+          _this147.reflexos.campos.consensual.oe = (_reflexos$consensual_2 = reflexos.consensual_oe) !== null && _reflexos$consensual_2 !== void 0 ? _reflexos$consensual_2 : '';
+          _this147.reflexos.campos.dpar.od = (_reflexos$dpar_od = reflexos.dpar_od) !== null && _reflexos$dpar_od !== void 0 ? _reflexos$dpar_od : '';
+          _this147.reflexos.campos.dpar.oe = (_reflexos$dpar_oe = reflexos.dpar_oe) !== null && _reflexos$dpar_oe !== void 0 ? _reflexos$dpar_oe : '';
         }
 
-        _this136.prontuario.olhos = (_res$data$olhos = res.data.olhos) !== null && _res$data$olhos !== void 0 ? _res$data$olhos : [];
+        _this147.prontuario.olhos = (_res$data$olhos = res.data.olhos) !== null && _res$data$olhos !== void 0 ? _res$data$olhos : [];
 
-        var olhoAvsc = _this136.prontuario.olhos.find(function (o) {
+        var olhoAvsc = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'avsc';
         });
 
         if (olhoAvsc) {
           var _olhoAvsc$od, _olhoAvsc$oe;
 
-          _this136.avsc.olho_direito = (_olhoAvsc$od = olhoAvsc.od) !== null && _olhoAvsc$od !== void 0 ? _olhoAvsc$od : '';
-          _this136.avsc.olho_esquerdo = (_olhoAvsc$oe = olhoAvsc.oe) !== null && _olhoAvsc$oe !== void 0 ? _olhoAvsc$oe : '';
+          _this147.avsc.olho_direito = (_olhoAvsc$od = olhoAvsc.od) !== null && _olhoAvsc$od !== void 0 ? _olhoAvsc$od : '';
+          _this147.avsc.olho_esquerdo = (_olhoAvsc$oe = olhoAvsc.oe) !== null && _olhoAvsc$oe !== void 0 ? _olhoAvsc$oe : '';
         }
 
-        var olhoAvcc = _this136.prontuario.olhos.find(function (o) {
+        var olhoAvcc = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'avcc';
         });
 
         if (olhoAvcc) {
           var _olhoAvcc$od, _olhoAvcc$oe;
 
-          _this136.avcc.olho_direito = (_olhoAvcc$od = olhoAvcc.od) !== null && _olhoAvcc$od !== void 0 ? _olhoAvcc$od : '';
-          _this136.avcc.olho_esquerdo = (_olhoAvcc$oe = olhoAvcc.oe) !== null && _olhoAvcc$oe !== void 0 ? _olhoAvcc$oe : '';
+          _this147.avcc.olho_direito = (_olhoAvcc$od = olhoAvcc.od) !== null && _olhoAvcc$od !== void 0 ? _olhoAvcc$od : '';
+          _this147.avcc.olho_esquerdo = (_olhoAvcc$oe = olhoAvcc.oe) !== null && _olhoAvcc$oe !== void 0 ? _olhoAvcc$oe : '';
         }
 
-        var olhoGonioscopia = _this136.prontuario.olhos.find(function (o) {
+        var olhoGonioscopia = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'gonioscopia';
         });
 
         if (olhoGonioscopia) {
           var _olhoGonioscopia$od, _olhoGonioscopia$oe;
 
-          _this136.gonioscopia.od = (_olhoGonioscopia$od = olhoGonioscopia.od) !== null && _olhoGonioscopia$od !== void 0 ? _olhoGonioscopia$od : '';
-          _this136.gonioscopia.oe = (_olhoGonioscopia$oe = olhoGonioscopia.oe) !== null && _olhoGonioscopia$oe !== void 0 ? _olhoGonioscopia$oe : '';
+          _this147.gonioscopia.od = (_olhoGonioscopia$od = olhoGonioscopia.od) !== null && _olhoGonioscopia$od !== void 0 ? _olhoGonioscopia$od : '';
+          _this147.gonioscopia.oe = (_olhoGonioscopia$oe = olhoGonioscopia.oe) !== null && _olhoGonioscopia$oe !== void 0 ? _olhoGonioscopia$oe : '';
         }
 
-        var olhoEsquiascopia = _this136.prontuario.olhos.find(function (o) {
+        var olhoEsquiascopia = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'esquiascopia';
         });
 
         if (olhoEsquiascopia) {
           var _olhoEsquiascopia$od, _olhoEsquiascopia$oe;
 
-          _this136.esquiascopia.od = (_olhoEsquiascopia$od = olhoEsquiascopia.od) !== null && _olhoEsquiascopia$od !== void 0 ? _olhoEsquiascopia$od : '';
-          _this136.esquiascopia.oe = (_olhoEsquiascopia$oe = olhoEsquiascopia.oe) !== null && _olhoEsquiascopia$oe !== void 0 ? _olhoEsquiascopia$oe : '';
+          _this147.esquiascopia.od = (_olhoEsquiascopia$od = olhoEsquiascopia.od) !== null && _olhoEsquiascopia$od !== void 0 ? _olhoEsquiascopia$od : '';
+          _this147.esquiascopia.oe = (_olhoEsquiascopia$oe = olhoEsquiascopia.oe) !== null && _olhoEsquiascopia$oe !== void 0 ? _olhoEsquiascopia$oe : '';
         }
 
-        var olhoMotilidade = _this136.prontuario.olhos.find(function (o) {
+        var olhoMotilidade = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'motilidade-ocular';
         });
 
         if (olhoMotilidade) {
           var _olhoMotilidade$od, _olhoMotilidade$oe;
 
-          _this136.motilidadeOcularExtrinseca.od = (_olhoMotilidade$od = olhoMotilidade.od) !== null && _olhoMotilidade$od !== void 0 ? _olhoMotilidade$od : '';
-          _this136.motilidadeOcularExtrinseca.oe = (_olhoMotilidade$oe = olhoMotilidade.oe) !== null && _olhoMotilidade$oe !== void 0 ? _olhoMotilidade$oe : '';
+          _this147.motilidadeOcularExtrinseca.od = (_olhoMotilidade$od = olhoMotilidade.od) !== null && _olhoMotilidade$od !== void 0 ? _olhoMotilidade$od : '';
+          _this147.motilidadeOcularExtrinseca.oe = (_olhoMotilidade$oe = olhoMotilidade.oe) !== null && _olhoMotilidade$oe !== void 0 ? _olhoMotilidade$oe : '';
         }
 
-        var olhoRetinografia = _this136.prontuario.olhos.find(function (o) {
+        var olhoRetinografia = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'retinografia';
         });
 
         if (olhoRetinografia) {
           var _olhoRetinografia$od, _olhoRetinografia$oe;
 
-          _this136.retinografia.od = (_olhoRetinografia$od = olhoRetinografia.od) !== null && _olhoRetinografia$od !== void 0 ? _olhoRetinografia$od : '';
-          _this136.retinografia.oe = (_olhoRetinografia$oe = olhoRetinografia.oe) !== null && _olhoRetinografia$oe !== void 0 ? _olhoRetinografia$oe : '';
+          _this147.retinografia.od = (_olhoRetinografia$od = olhoRetinografia.od) !== null && _olhoRetinografia$od !== void 0 ? _olhoRetinografia$od : '';
+          _this147.retinografia.oe = (_olhoRetinografia$oe = olhoRetinografia.oe) !== null && _olhoRetinografia$oe !== void 0 ? _olhoRetinografia$oe : '';
         }
 
-        var olhoPaquimetria = _this136.prontuario.olhos.find(function (o) {
+        var olhoPaquimetria = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'paquimetria';
         });
 
         if (olhoPaquimetria) {
           var _olhoPaquimetria$od, _olhoPaquimetria$oe;
 
-          _this136.paquimetria.od = (_olhoPaquimetria$od = olhoPaquimetria.od) !== null && _olhoPaquimetria$od !== void 0 ? _olhoPaquimetria$od : '';
-          _this136.paquimetria.oe = (_olhoPaquimetria$oe = olhoPaquimetria.oe) !== null && _olhoPaquimetria$oe !== void 0 ? _olhoPaquimetria$oe : '';
+          _this147.paquimetria.od = (_olhoPaquimetria$od = olhoPaquimetria.od) !== null && _olhoPaquimetria$od !== void 0 ? _olhoPaquimetria$od : '';
+          _this147.paquimetria.oe = (_olhoPaquimetria$oe = olhoPaquimetria.oe) !== null && _olhoPaquimetria$oe !== void 0 ? _olhoPaquimetria$oe : '';
         }
 
-        var olhoOctNervoOptico = _this136.prontuario.olhos.find(function (o) {
+        var olhoOctNervoOptico = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'oct_nervo_optico';
         });
 
         if (olhoOctNervoOptico) {
           var _olhoOctNervoOptico$o, _olhoOctNervoOptico$o2;
 
-          _this136.octNervoOptico.od = (_olhoOctNervoOptico$o = olhoOctNervoOptico.od) !== null && _olhoOctNervoOptico$o !== void 0 ? _olhoOctNervoOptico$o : '';
-          _this136.octNervoOptico.oe = (_olhoOctNervoOptico$o2 = olhoOctNervoOptico.oe) !== null && _olhoOctNervoOptico$o2 !== void 0 ? _olhoOctNervoOptico$o2 : '';
+          _this147.octNervoOptico.od = (_olhoOctNervoOptico$o = olhoOctNervoOptico.od) !== null && _olhoOctNervoOptico$o !== void 0 ? _olhoOctNervoOptico$o : '';
+          _this147.octNervoOptico.oe = (_olhoOctNervoOptico$o2 = olhoOctNervoOptico.oe) !== null && _olhoOctNervoOptico$o2 !== void 0 ? _olhoOctNervoOptico$o2 : '';
         }
 
-        var olhoOctSegmentoAnterior = _this136.prontuario.olhos.find(function (o) {
+        var olhoOctSegmentoAnterior = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'oct_seg_anterior';
         });
 
         if (olhoOctSegmentoAnterior) {
           var _olhoOctSegmentoAnter, _olhoOctSegmentoAnter2;
 
-          _this136.octSegmentoAnterior.od = (_olhoOctSegmentoAnter = olhoOctSegmentoAnterior.od) !== null && _olhoOctSegmentoAnter !== void 0 ? _olhoOctSegmentoAnter : '';
-          _this136.octSegmentoAnterior.oe = (_olhoOctSegmentoAnter2 = olhoOctSegmentoAnterior.oe) !== null && _olhoOctSegmentoAnter2 !== void 0 ? _olhoOctSegmentoAnter2 : '';
+          _this147.octSegmentoAnterior.od = (_olhoOctSegmentoAnter = olhoOctSegmentoAnterior.od) !== null && _olhoOctSegmentoAnter !== void 0 ? _olhoOctSegmentoAnter : '';
+          _this147.octSegmentoAnterior.oe = (_olhoOctSegmentoAnter2 = olhoOctSegmentoAnterior.oe) !== null && _olhoOctSegmentoAnter2 !== void 0 ? _olhoOctSegmentoAnter2 : '';
         }
 
-        var olhoOctA = _this136.prontuario.olhos.find(function (o) {
+        var olhoOctA = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'oct_a';
         });
 
         if (olhoOctA) {
           var _olhoOctA$od, _olhoOctA$oe;
 
-          _this136.octA.od = (_olhoOctA$od = olhoOctA.od) !== null && _olhoOctA$od !== void 0 ? _olhoOctA$od : '';
-          _this136.octA.oe = (_olhoOctA$oe = olhoOctA.oe) !== null && _olhoOctA$oe !== void 0 ? _olhoOctA$oe : '';
+          _this147.octA.od = (_olhoOctA$od = olhoOctA.od) !== null && _olhoOctA$od !== void 0 ? _olhoOctA$od : '';
+          _this147.octA.oe = (_olhoOctA$oe = olhoOctA.oe) !== null && _olhoOctA$oe !== void 0 ? _olhoOctA$oe : '';
         }
 
-        var olhoTomografiaPentacam = _this136.prontuario.olhos.find(function (o) {
+        var olhoTomografiaPentacam = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'tomog_corn_pent';
         });
 
         if (olhoTomografiaPentacam) {
           var _olhoTomografiaPentac, _olhoTomografiaPentac2;
 
-          _this136.tomografiaCorneanaPentacam.od = (_olhoTomografiaPentac = olhoTomografiaPentacam.od) !== null && _olhoTomografiaPentac !== void 0 ? _olhoTomografiaPentac : '';
-          _this136.tomografiaCorneanaPentacam.oe = (_olhoTomografiaPentac2 = olhoTomografiaPentacam.oe) !== null && _olhoTomografiaPentac2 !== void 0 ? _olhoTomografiaPentac2 : '';
+          _this147.tomografiaCorneanaPentacam.od = (_olhoTomografiaPentac = olhoTomografiaPentacam.od) !== null && _olhoTomografiaPentac !== void 0 ? _olhoTomografiaPentac : '';
+          _this147.tomografiaCorneanaPentacam.oe = (_olhoTomografiaPentac2 = olhoTomografiaPentacam.oe) !== null && _olhoTomografiaPentac2 !== void 0 ? _olhoTomografiaPentac2 : '';
         }
 
-        var olhoMicroscopiaEspecular = _this136.prontuario.olhos.find(function (o) {
+        var olhoMicroscopiaEspecular = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'micro_esp_cornea';
         });
 
         if (olhoMicroscopiaEspecular) {
           var _olhoMicroscopiaEspec, _olhoMicroscopiaEspec2;
 
-          _this136.microscopiaEspecularCorneana.od = (_olhoMicroscopiaEspec = olhoMicroscopiaEspecular.od) !== null && _olhoMicroscopiaEspec !== void 0 ? _olhoMicroscopiaEspec : '';
-          _this136.microscopiaEspecularCorneana.oe = (_olhoMicroscopiaEspec2 = olhoMicroscopiaEspecular.oe) !== null && _olhoMicroscopiaEspec2 !== void 0 ? _olhoMicroscopiaEspec2 : '';
+          _this147.microscopiaEspecularCorneana.od = (_olhoMicroscopiaEspec = olhoMicroscopiaEspecular.od) !== null && _olhoMicroscopiaEspec !== void 0 ? _olhoMicroscopiaEspec : '';
+          _this147.microscopiaEspecularCorneana.oe = (_olhoMicroscopiaEspec2 = olhoMicroscopiaEspecular.oe) !== null && _olhoMicroscopiaEspec2 !== void 0 ? _olhoMicroscopiaEspec2 : '';
         }
 
-        var olhoIndocianinografia = _this136.prontuario.olhos.find(function (o) {
+        var olhoIndocianinografia = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'indocianinog_icg';
         });
 
         if (olhoIndocianinografia) {
           var _olhoIndocianinografi, _olhoIndocianinografi2;
 
-          _this136.indocianinografiaIcg.od = (_olhoIndocianinografi = olhoIndocianinografia.od) !== null && _olhoIndocianinografi !== void 0 ? _olhoIndocianinografi : '';
-          _this136.indocianinografiaIcg.oe = (_olhoIndocianinografi2 = olhoIndocianinografia.oe) !== null && _olhoIndocianinografi2 !== void 0 ? _olhoIndocianinografi2 : '';
+          _this147.indocianinografiaIcg.od = (_olhoIndocianinografi = olhoIndocianinografia.od) !== null && _olhoIndocianinografi !== void 0 ? _olhoIndocianinografi : '';
+          _this147.indocianinografiaIcg.oe = (_olhoIndocianinografi2 = olhoIndocianinografia.oe) !== null && _olhoIndocianinografi2 !== void 0 ? _olhoIndocianinografi2 : '';
         }
 
-        var olhoAngiofluoresceinografia = _this136.prontuario.olhos.find(function (o) {
+        var olhoAngiofluoresceinografia = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'angiofluoresc_afg';
         });
 
         if (olhoAngiofluoresceinografia) {
           var _olhoAngiofluorescein, _olhoAngiofluorescein2;
 
-          _this136.angiofluoresceinografiaAfg.od = (_olhoAngiofluorescein = olhoAngiofluoresceinografia.od) !== null && _olhoAngiofluorescein !== void 0 ? _olhoAngiofluorescein : '';
-          _this136.angiofluoresceinografiaAfg.oe = (_olhoAngiofluorescein2 = olhoAngiofluoresceinografia.oe) !== null && _olhoAngiofluorescein2 !== void 0 ? _olhoAngiofluorescein2 : '';
+          _this147.angiofluoresceinografiaAfg.od = (_olhoAngiofluorescein = olhoAngiofluoresceinografia.od) !== null && _olhoAngiofluorescein !== void 0 ? _olhoAngiofluorescein : '';
+          _this147.angiofluoresceinografiaAfg.oe = (_olhoAngiofluorescein2 = olhoAngiofluoresceinografia.oe) !== null && _olhoAngiofluorescein2 !== void 0 ? _olhoAngiofluorescein2 : '';
         }
 
-        var olhoUsgOcular = _this136.prontuario.olhos.find(function (o) {
+        var olhoUsgOcular = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'usg_ocular';
         });
 
         if (olhoUsgOcular) {
           var _olhoUsgOcular$od, _olhoUsgOcular$oe;
 
-          _this136.usgOcular.od = (_olhoUsgOcular$od = olhoUsgOcular.od) !== null && _olhoUsgOcular$od !== void 0 ? _olhoUsgOcular$od : '';
-          _this136.usgOcular.oe = (_olhoUsgOcular$oe = olhoUsgOcular.oe) !== null && _olhoUsgOcular$oe !== void 0 ? _olhoUsgOcular$oe : '';
+          _this147.usgOcular.od = (_olhoUsgOcular$od = olhoUsgOcular.od) !== null && _olhoUsgOcular$od !== void 0 ? _olhoUsgOcular$od : '';
+          _this147.usgOcular.oe = (_olhoUsgOcular$oe = olhoUsgOcular.oe) !== null && _olhoUsgOcular$oe !== void 0 ? _olhoUsgOcular$oe : '';
         }
 
-        var olhoErgCampoTotal = _this136.prontuario.olhos.find(function (o) {
+        var olhoErgCampoTotal = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'erg_campo_total';
         });
 
         if (olhoErgCampoTotal) {
           var _olhoErgCampoTotal$od, _olhoErgCampoTotal$oe;
 
-          _this136.eletrorretinogramaErgCampoTotal.od = (_olhoErgCampoTotal$od = olhoErgCampoTotal.od) !== null && _olhoErgCampoTotal$od !== void 0 ? _olhoErgCampoTotal$od : '';
-          _this136.eletrorretinogramaErgCampoTotal.oe = (_olhoErgCampoTotal$oe = olhoErgCampoTotal.oe) !== null && _olhoErgCampoTotal$oe !== void 0 ? _olhoErgCampoTotal$oe : '';
+          _this147.eletrorretinogramaErgCampoTotal.od = (_olhoErgCampoTotal$od = olhoErgCampoTotal.od) !== null && _olhoErgCampoTotal$od !== void 0 ? _olhoErgCampoTotal$od : '';
+          _this147.eletrorretinogramaErgCampoTotal.oe = (_olhoErgCampoTotal$oe = olhoErgCampoTotal.oe) !== null && _olhoErgCampoTotal$oe !== void 0 ? _olhoErgCampoTotal$oe : '';
         }
 
-        var olhoErgMultifocal = _this136.prontuario.olhos.find(function (o) {
+        var olhoErgMultifocal = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'erg_multifocal';
         });
 
         if (olhoErgMultifocal) {
           var _olhoErgMultifocal$od, _olhoErgMultifocal$oe;
 
-          _this136.eletrorretinogramaErgMultifocal.od = (_olhoErgMultifocal$od = olhoErgMultifocal.od) !== null && _olhoErgMultifocal$od !== void 0 ? _olhoErgMultifocal$od : '';
-          _this136.eletrorretinogramaErgMultifocal.oe = (_olhoErgMultifocal$oe = olhoErgMultifocal.oe) !== null && _olhoErgMultifocal$oe !== void 0 ? _olhoErgMultifocal$oe : '';
+          _this147.eletrorretinogramaErgMultifocal.od = (_olhoErgMultifocal$od = olhoErgMultifocal.od) !== null && _olhoErgMultifocal$od !== void 0 ? _olhoErgMultifocal$od : '';
+          _this147.eletrorretinogramaErgMultifocal.oe = (_olhoErgMultifocal$oe = olhoErgMultifocal.oe) !== null && _olhoErgMultifocal$oe !== void 0 ? _olhoErgMultifocal$oe : '';
         }
 
-        var olhoPve = _this136.prontuario.olhos.find(function (o) {
+        var olhoPve = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'pve';
         });
 
         if (olhoPve) {
           var _olhoPve$od, _olhoPve$oe;
 
-          _this136.potencialVisualEvocadoPve.od = (_olhoPve$od = olhoPve.od) !== null && _olhoPve$od !== void 0 ? _olhoPve$od : '';
-          _this136.potencialVisualEvocadoPve.oe = (_olhoPve$oe = olhoPve.oe) !== null && _olhoPve$oe !== void 0 ? _olhoPve$oe : '';
+          _this147.potencialVisualEvocadoPve.od = (_olhoPve$od = olhoPve.od) !== null && _olhoPve$od !== void 0 ? _olhoPve$od : '';
+          _this147.potencialVisualEvocadoPve.oe = (_olhoPve$oe = olhoPve.oe) !== null && _olhoPve$oe !== void 0 ? _olhoPve$oe : '';
         }
 
-        var olhoPveVarredura = _this136.prontuario.olhos.find(function (o) {
+        var olhoPveVarredura = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'pve_varredura';
         });
 
         if (olhoPveVarredura) {
           var _olhoPveVarredura$od, _olhoPveVarredura$oe;
 
-          _this136.pveVarredura.od = (_olhoPveVarredura$od = olhoPveVarredura.od) !== null && _olhoPveVarredura$od !== void 0 ? _olhoPveVarredura$od : '';
-          _this136.pveVarredura.oe = (_olhoPveVarredura$oe = olhoPveVarredura.oe) !== null && _olhoPveVarredura$oe !== void 0 ? _olhoPveVarredura$oe : '';
+          _this147.pveVarredura.od = (_olhoPveVarredura$od = olhoPveVarredura.od) !== null && _olhoPveVarredura$od !== void 0 ? _olhoPveVarredura$od : '';
+          _this147.pveVarredura.oe = (_olhoPveVarredura$oe = olhoPveVarredura.oe) !== null && _olhoPveVarredura$oe !== void 0 ? _olhoPveVarredura$oe : '';
         }
 
-        var olhoPotencialAcuidadeMacular = _this136.prontuario.olhos.find(function (o) {
+        var olhoPotencialAcuidadeMacular = _this147.prontuario.olhos.find(function (o) {
           return o.cd_exame_olho === 'pot_acuid_macular';
         });
 
         if (olhoPotencialAcuidadeMacular) {
           var _olhoPotencialAcuidad, _olhoPotencialAcuidad2;
 
-          _this136.potencialAcuidadeMacular.od = (_olhoPotencialAcuidad = olhoPotencialAcuidadeMacular.od) !== null && _olhoPotencialAcuidad !== void 0 ? _olhoPotencialAcuidad : '';
-          _this136.potencialAcuidadeMacular.oe = (_olhoPotencialAcuidad2 = olhoPotencialAcuidadeMacular.oe) !== null && _olhoPotencialAcuidad2 !== void 0 ? _olhoPotencialAcuidad2 : '';
+          _this147.potencialAcuidadeMacular.od = (_olhoPotencialAcuidad = olhoPotencialAcuidadeMacular.od) !== null && _olhoPotencialAcuidad !== void 0 ? _olhoPotencialAcuidad : '';
+          _this147.potencialAcuidadeMacular.oe = (_olhoPotencialAcuidad2 = olhoPotencialAcuidadeMacular.oe) !== null && _olhoPotencialAcuidad2 !== void 0 ? _olhoPotencialAcuidad2 : '';
         }
 
-        if (_this136.prontuario.curvasTensionais.length) {
+        if (_this147.prontuario.curvasTensionais.length) {
           var _curvaTensional$cd_ap, _curvaTensional$ds_la;
 
-          var curvaTensional = _this136.prontuario.curvasTensionais[0];
-          _this136.curvaTensional.aparelho = (_curvaTensional$cd_ap = curvaTensional.cd_aparelho) !== null && _curvaTensional$cd_ap !== void 0 ? _curvaTensional$cd_ap : '';
-          _this136.curvaTensional.laudo = (_curvaTensional$ds_la = curvaTensional.ds_laudo) !== null && _curvaTensional$ds_la !== void 0 ? _curvaTensional$ds_la : '';
+          var curvaTensional = _this147.prontuario.curvasTensionais[0];
+          _this147.curvaTensional.aparelho = (_curvaTensional$cd_ap = curvaTensional.cd_aparelho) !== null && _curvaTensional$cd_ap !== void 0 ? _curvaTensional$cd_ap : '';
+          _this147.curvaTensional.laudo = (_curvaTensional$ds_la = curvaTensional.ds_laudo) !== null && _curvaTensional$ds_la !== void 0 ? _curvaTensional$ds_la : '';
 
           if (curvaTensional.horas && curvaTensional.horas.length) {
-            _this136.curvaTensional.medicoes = curvaTensional.horas.map(function (hora) {
+            _this147.curvaTensional.medicoes = curvaTensional.horas.map(function (hora) {
               var _hora$horario, _hora$od, _hora$oe;
 
               return {
@@ -43594,13 +44621,13 @@ Alpine.data('appProntuario', function (agendamento) {
             });
           }
 
-          _this136.$nextTick(function () {
-            return _this136.renderCurvaTensionalChart();
+          _this147.$nextTick(function () {
+            return _this147.renderCurvaTensionalChart();
           });
         }
 
-        if (_this136.prontuario.pressaoIntraocular.length) {
-          _this136.pressaoIntraocular.medicoes = _this136.prontuario.pressaoIntraocular.map(function (medicao) {
+        if (_this147.prontuario.pressaoIntraocular.length) {
+          _this147.pressaoIntraocular.medicoes = _this147.prontuario.pressaoIntraocular.map(function (medicao) {
             var _medicao$cd_aparelho, _medicao$horario, _medicao$od, _medicao$oe;
 
             return {
@@ -43612,8 +44639,8 @@ Alpine.data('appProntuario', function (agendamento) {
           });
         }
 
-        if (_this136.prontuario.biometria.length) {
-          _this136.biometria.medidas = _this136.prontuario.biometria.map(function (medida) {
+        if (_this147.prontuario.biometria.length) {
+          _this147.biometria.medidas = _this147.prontuario.biometria.map(function (medida) {
             var _medida$descricao, _medida$od, _medida$oe;
 
             return {
@@ -43624,131 +44651,131 @@ Alpine.data('appProntuario', function (agendamento) {
           });
         }
 
-        if (_this136.prontuario.topografia.length) {
+        if (_this147.prontuario.topografia.length) {
           var _topografia$cd_aparel, _topografia$k1_curvat, _topografia$k1_raio_d, _topografia$k1_eixo_d, _topografia$k1_curvat2, _topografia$k1_raio_e, _topografia$k1_eixo_e, _topografia$k2_curvat, _topografia$k2_raio_d, _topografia$k2_eixo_d, _topografia$k2_curvat2, _topografia$k2_raio_e, _topografia$k2_eixo_e, _topografia$kmax_curv, _topografia$kmax_raio, _topografia$kmax_eixo, _topografia$kmax_curv2, _topografia$kmax_raio2, _topografia$kmax_eixo2, _topografia$cilindro_, _topografia$cilindro_2, _topografia$kmedio_d, _topografia$kmedio_e, _topografia$esp_corne, _topografia$esp_corne2, _topografia$pupila_d, _topografia$pupila_e, _topografia$cornea_d, _topografia$cornea_e, _topografia$kappa_d, _topografia$kappa_e, _topografia$nasal_d, _topografia$nasal_e, _topografia$temporal_, _topografia$temporal_2, _topografia$kpi_d, _topografia$kpi_e, _topografia$impressao, _topografia$impressao2;
 
-          var topografia = _this136.prontuario.topografia[0];
-          _this136.topografia.visualizacaoSimplificada = topografia.sn_simplificada === 'S';
-          _this136.topografia.aparelho = (_topografia$cd_aparel = topografia.cd_aparelho_olho) !== null && _topografia$cd_aparel !== void 0 ? _topografia$cd_aparel : '';
-          _this136.topografia.od.k1.curvatura = (_topografia$k1_curvat = topografia.k1_curvatura_d) !== null && _topografia$k1_curvat !== void 0 ? _topografia$k1_curvat : '';
-          _this136.topografia.od.k1.raio = (_topografia$k1_raio_d = topografia.k1_raio_d) !== null && _topografia$k1_raio_d !== void 0 ? _topografia$k1_raio_d : '';
-          _this136.topografia.od.k1.eixo = (_topografia$k1_eixo_d = topografia.k1_eixo_d) !== null && _topografia$k1_eixo_d !== void 0 ? _topografia$k1_eixo_d : '';
-          _this136.topografia.oe.k1.curvatura = (_topografia$k1_curvat2 = topografia.k1_curvatura_e) !== null && _topografia$k1_curvat2 !== void 0 ? _topografia$k1_curvat2 : '';
-          _this136.topografia.oe.k1.raio = (_topografia$k1_raio_e = topografia.k1_raio_e) !== null && _topografia$k1_raio_e !== void 0 ? _topografia$k1_raio_e : '';
-          _this136.topografia.oe.k1.eixo = (_topografia$k1_eixo_e = topografia.k1_eixo_e) !== null && _topografia$k1_eixo_e !== void 0 ? _topografia$k1_eixo_e : '';
-          _this136.topografia.od.k2.curvatura = (_topografia$k2_curvat = topografia.k2_curvatura_d) !== null && _topografia$k2_curvat !== void 0 ? _topografia$k2_curvat : '';
-          _this136.topografia.od.k2.raio = (_topografia$k2_raio_d = topografia.k2_raio_d) !== null && _topografia$k2_raio_d !== void 0 ? _topografia$k2_raio_d : '';
-          _this136.topografia.od.k2.eixo = (_topografia$k2_eixo_d = topografia.k2_eixo_d) !== null && _topografia$k2_eixo_d !== void 0 ? _topografia$k2_eixo_d : '';
-          _this136.topografia.oe.k2.curvatura = (_topografia$k2_curvat2 = topografia.k2_curvatura_e) !== null && _topografia$k2_curvat2 !== void 0 ? _topografia$k2_curvat2 : '';
-          _this136.topografia.oe.k2.raio = (_topografia$k2_raio_e = topografia.k2_raio_e) !== null && _topografia$k2_raio_e !== void 0 ? _topografia$k2_raio_e : '';
-          _this136.topografia.oe.k2.eixo = (_topografia$k2_eixo_e = topografia.k2_eixo_e) !== null && _topografia$k2_eixo_e !== void 0 ? _topografia$k2_eixo_e : '';
-          _this136.topografia.od.kmax.curvatura = (_topografia$kmax_curv = topografia.kmax_curvatura_d) !== null && _topografia$kmax_curv !== void 0 ? _topografia$kmax_curv : '';
-          _this136.topografia.od.kmax.raio = (_topografia$kmax_raio = topografia.kmax_raio_d) !== null && _topografia$kmax_raio !== void 0 ? _topografia$kmax_raio : '';
-          _this136.topografia.od.kmax.eixo = (_topografia$kmax_eixo = topografia.kmax_eixo_d) !== null && _topografia$kmax_eixo !== void 0 ? _topografia$kmax_eixo : '';
-          _this136.topografia.oe.kmax.curvatura = (_topografia$kmax_curv2 = topografia.kmax_curvatura_e) !== null && _topografia$kmax_curv2 !== void 0 ? _topografia$kmax_curv2 : '';
-          _this136.topografia.oe.kmax.raio = (_topografia$kmax_raio2 = topografia.kmax_raio_e) !== null && _topografia$kmax_raio2 !== void 0 ? _topografia$kmax_raio2 : '';
-          _this136.topografia.oe.kmax.eixo = (_topografia$kmax_eixo2 = topografia.kmax_eixo_e) !== null && _topografia$kmax_eixo2 !== void 0 ? _topografia$kmax_eixo2 : '';
-          _this136.topografia.od.cilindro = (_topografia$cilindro_ = topografia.cilindro_d) !== null && _topografia$cilindro_ !== void 0 ? _topografia$cilindro_ : '';
-          _this136.topografia.oe.cilindro = (_topografia$cilindro_2 = topografia.cilindro_e) !== null && _topografia$cilindro_2 !== void 0 ? _topografia$cilindro_2 : '';
-          _this136.topografia.od.kmedio = (_topografia$kmedio_d = topografia.kmedio_d) !== null && _topografia$kmedio_d !== void 0 ? _topografia$kmedio_d : '';
-          _this136.topografia.oe.kmedio = (_topografia$kmedio_e = topografia.kmedio_e) !== null && _topografia$kmedio_e !== void 0 ? _topografia$kmedio_e : '';
-          _this136.topografia.od.esp_central_cornea = (_topografia$esp_corne = topografia.esp_cornea_d) !== null && _topografia$esp_corne !== void 0 ? _topografia$esp_corne : '';
-          _this136.topografia.oe.esp_central_cornea = (_topografia$esp_corne2 = topografia.esp_cornea_e) !== null && _topografia$esp_corne2 !== void 0 ? _topografia$esp_corne2 : '';
-          _this136.topografia.od.diametro_pupila = (_topografia$pupila_d = topografia.pupila_d) !== null && _topografia$pupila_d !== void 0 ? _topografia$pupila_d : '';
-          _this136.topografia.oe.diametro_pupila = (_topografia$pupila_e = topografia.pupila_e) !== null && _topografia$pupila_e !== void 0 ? _topografia$pupila_e : '';
-          _this136.topografia.od.diametro_cornea = (_topografia$cornea_d = topografia.cornea_d) !== null && _topografia$cornea_d !== void 0 ? _topografia$cornea_d : '';
-          _this136.topografia.oe.diametro_cornea = (_topografia$cornea_e = topografia.cornea_e) !== null && _topografia$cornea_e !== void 0 ? _topografia$cornea_e : '';
-          _this136.topografia.od.ang_kappa = (_topografia$kappa_d = topografia.kappa_d) !== null && _topografia$kappa_d !== void 0 ? _topografia$kappa_d : '';
-          _this136.topografia.oe.ang_kappa = (_topografia$kappa_e = topografia.kappa_e) !== null && _topografia$kappa_e !== void 0 ? _topografia$kappa_e : '';
-          _this136.topografia.od.ang_nasal = (_topografia$nasal_d = topografia.nasal_d) !== null && _topografia$nasal_d !== void 0 ? _topografia$nasal_d : '';
-          _this136.topografia.oe.ang_nasal = (_topografia$nasal_e = topografia.nasal_e) !== null && _topografia$nasal_e !== void 0 ? _topografia$nasal_e : '';
-          _this136.topografia.od.ang_temporal = (_topografia$temporal_ = topografia.temporal_d) !== null && _topografia$temporal_ !== void 0 ? _topografia$temporal_ : '';
-          _this136.topografia.oe.ang_temporal = (_topografia$temporal_2 = topografia.temporal_e) !== null && _topografia$temporal_2 !== void 0 ? _topografia$temporal_2 : '';
-          _this136.topografia.od.kpi = (_topografia$kpi_d = topografia.kpi_d) !== null && _topografia$kpi_d !== void 0 ? _topografia$kpi_d : '';
-          _this136.topografia.oe.kpi = (_topografia$kpi_e = topografia.kpi_e) !== null && _topografia$kpi_e !== void 0 ? _topografia$kpi_e : '';
-          _this136.topografia.od.impressao = (_topografia$impressao = topografia.impressao_d) !== null && _topografia$impressao !== void 0 ? _topografia$impressao : '';
-          _this136.topografia.oe.impressao = (_topografia$impressao2 = topografia.impressao_e) !== null && _topografia$impressao2 !== void 0 ? _topografia$impressao2 : '';
+          var topografia = _this147.prontuario.topografia[0];
+          _this147.topografia.visualizacaoSimplificada = topografia.sn_simplificada === 'S';
+          _this147.topografia.aparelho = (_topografia$cd_aparel = topografia.cd_aparelho_olho) !== null && _topografia$cd_aparel !== void 0 ? _topografia$cd_aparel : '';
+          _this147.topografia.od.k1.curvatura = (_topografia$k1_curvat = topografia.k1_curvatura_d) !== null && _topografia$k1_curvat !== void 0 ? _topografia$k1_curvat : '';
+          _this147.topografia.od.k1.raio = (_topografia$k1_raio_d = topografia.k1_raio_d) !== null && _topografia$k1_raio_d !== void 0 ? _topografia$k1_raio_d : '';
+          _this147.topografia.od.k1.eixo = (_topografia$k1_eixo_d = topografia.k1_eixo_d) !== null && _topografia$k1_eixo_d !== void 0 ? _topografia$k1_eixo_d : '';
+          _this147.topografia.oe.k1.curvatura = (_topografia$k1_curvat2 = topografia.k1_curvatura_e) !== null && _topografia$k1_curvat2 !== void 0 ? _topografia$k1_curvat2 : '';
+          _this147.topografia.oe.k1.raio = (_topografia$k1_raio_e = topografia.k1_raio_e) !== null && _topografia$k1_raio_e !== void 0 ? _topografia$k1_raio_e : '';
+          _this147.topografia.oe.k1.eixo = (_topografia$k1_eixo_e = topografia.k1_eixo_e) !== null && _topografia$k1_eixo_e !== void 0 ? _topografia$k1_eixo_e : '';
+          _this147.topografia.od.k2.curvatura = (_topografia$k2_curvat = topografia.k2_curvatura_d) !== null && _topografia$k2_curvat !== void 0 ? _topografia$k2_curvat : '';
+          _this147.topografia.od.k2.raio = (_topografia$k2_raio_d = topografia.k2_raio_d) !== null && _topografia$k2_raio_d !== void 0 ? _topografia$k2_raio_d : '';
+          _this147.topografia.od.k2.eixo = (_topografia$k2_eixo_d = topografia.k2_eixo_d) !== null && _topografia$k2_eixo_d !== void 0 ? _topografia$k2_eixo_d : '';
+          _this147.topografia.oe.k2.curvatura = (_topografia$k2_curvat2 = topografia.k2_curvatura_e) !== null && _topografia$k2_curvat2 !== void 0 ? _topografia$k2_curvat2 : '';
+          _this147.topografia.oe.k2.raio = (_topografia$k2_raio_e = topografia.k2_raio_e) !== null && _topografia$k2_raio_e !== void 0 ? _topografia$k2_raio_e : '';
+          _this147.topografia.oe.k2.eixo = (_topografia$k2_eixo_e = topografia.k2_eixo_e) !== null && _topografia$k2_eixo_e !== void 0 ? _topografia$k2_eixo_e : '';
+          _this147.topografia.od.kmax.curvatura = (_topografia$kmax_curv = topografia.kmax_curvatura_d) !== null && _topografia$kmax_curv !== void 0 ? _topografia$kmax_curv : '';
+          _this147.topografia.od.kmax.raio = (_topografia$kmax_raio = topografia.kmax_raio_d) !== null && _topografia$kmax_raio !== void 0 ? _topografia$kmax_raio : '';
+          _this147.topografia.od.kmax.eixo = (_topografia$kmax_eixo = topografia.kmax_eixo_d) !== null && _topografia$kmax_eixo !== void 0 ? _topografia$kmax_eixo : '';
+          _this147.topografia.oe.kmax.curvatura = (_topografia$kmax_curv2 = topografia.kmax_curvatura_e) !== null && _topografia$kmax_curv2 !== void 0 ? _topografia$kmax_curv2 : '';
+          _this147.topografia.oe.kmax.raio = (_topografia$kmax_raio2 = topografia.kmax_raio_e) !== null && _topografia$kmax_raio2 !== void 0 ? _topografia$kmax_raio2 : '';
+          _this147.topografia.oe.kmax.eixo = (_topografia$kmax_eixo2 = topografia.kmax_eixo_e) !== null && _topografia$kmax_eixo2 !== void 0 ? _topografia$kmax_eixo2 : '';
+          _this147.topografia.od.cilindro = (_topografia$cilindro_ = topografia.cilindro_d) !== null && _topografia$cilindro_ !== void 0 ? _topografia$cilindro_ : '';
+          _this147.topografia.oe.cilindro = (_topografia$cilindro_2 = topografia.cilindro_e) !== null && _topografia$cilindro_2 !== void 0 ? _topografia$cilindro_2 : '';
+          _this147.topografia.od.kmedio = (_topografia$kmedio_d = topografia.kmedio_d) !== null && _topografia$kmedio_d !== void 0 ? _topografia$kmedio_d : '';
+          _this147.topografia.oe.kmedio = (_topografia$kmedio_e = topografia.kmedio_e) !== null && _topografia$kmedio_e !== void 0 ? _topografia$kmedio_e : '';
+          _this147.topografia.od.esp_central_cornea = (_topografia$esp_corne = topografia.esp_cornea_d) !== null && _topografia$esp_corne !== void 0 ? _topografia$esp_corne : '';
+          _this147.topografia.oe.esp_central_cornea = (_topografia$esp_corne2 = topografia.esp_cornea_e) !== null && _topografia$esp_corne2 !== void 0 ? _topografia$esp_corne2 : '';
+          _this147.topografia.od.diametro_pupila = (_topografia$pupila_d = topografia.pupila_d) !== null && _topografia$pupila_d !== void 0 ? _topografia$pupila_d : '';
+          _this147.topografia.oe.diametro_pupila = (_topografia$pupila_e = topografia.pupila_e) !== null && _topografia$pupila_e !== void 0 ? _topografia$pupila_e : '';
+          _this147.topografia.od.diametro_cornea = (_topografia$cornea_d = topografia.cornea_d) !== null && _topografia$cornea_d !== void 0 ? _topografia$cornea_d : '';
+          _this147.topografia.oe.diametro_cornea = (_topografia$cornea_e = topografia.cornea_e) !== null && _topografia$cornea_e !== void 0 ? _topografia$cornea_e : '';
+          _this147.topografia.od.ang_kappa = (_topografia$kappa_d = topografia.kappa_d) !== null && _topografia$kappa_d !== void 0 ? _topografia$kappa_d : '';
+          _this147.topografia.oe.ang_kappa = (_topografia$kappa_e = topografia.kappa_e) !== null && _topografia$kappa_e !== void 0 ? _topografia$kappa_e : '';
+          _this147.topografia.od.ang_nasal = (_topografia$nasal_d = topografia.nasal_d) !== null && _topografia$nasal_d !== void 0 ? _topografia$nasal_d : '';
+          _this147.topografia.oe.ang_nasal = (_topografia$nasal_e = topografia.nasal_e) !== null && _topografia$nasal_e !== void 0 ? _topografia$nasal_e : '';
+          _this147.topografia.od.ang_temporal = (_topografia$temporal_ = topografia.temporal_d) !== null && _topografia$temporal_ !== void 0 ? _topografia$temporal_ : '';
+          _this147.topografia.oe.ang_temporal = (_topografia$temporal_2 = topografia.temporal_e) !== null && _topografia$temporal_2 !== void 0 ? _topografia$temporal_2 : '';
+          _this147.topografia.od.kpi = (_topografia$kpi_d = topografia.kpi_d) !== null && _topografia$kpi_d !== void 0 ? _topografia$kpi_d : '';
+          _this147.topografia.oe.kpi = (_topografia$kpi_e = topografia.kpi_e) !== null && _topografia$kpi_e !== void 0 ? _topografia$kpi_e : '';
+          _this147.topografia.od.impressao = (_topografia$impressao = topografia.impressao_d) !== null && _topografia$impressao !== void 0 ? _topografia$impressao : '';
+          _this147.topografia.oe.impressao = (_topografia$impressao2 = topografia.impressao_e) !== null && _topografia$impressao2 !== void 0 ? _topografia$impressao2 : '';
         }
 
-        if (_this136.prontuario.ceratometria.length) {
+        if (_this147.prontuario.ceratometria.length) {
           var _ceratometria$id_apar, _ceratometria$k1_curv, _ceratometria$k1_curv2, _ceratometria$k1_eixo, _ceratometria$k1_eixo2, _ceratometria$k2_curv, _ceratometria$k2_curv2, _ceratometria$k2_eixo, _ceratometria$k2_eixo2, _ceratometria$cilindr, _ceratometria$cilindr2, _ceratometria$cilindr3, _ceratometria$cilindr4, _ceratometria$kmax_d, _ceratometria$kmax_e, _ceratometria$impress, _ceratometria$impress2;
 
-          var ceratometria = _this136.prontuario.ceratometria[0];
-          _this136.ceratometria.aparelho = (_ceratometria$id_apar = ceratometria.id_aparelho_ceratometria) !== null && _ceratometria$id_apar !== void 0 ? _ceratometria$id_apar : '';
+          var ceratometria = _this147.prontuario.ceratometria[0];
+          _this147.ceratometria.aparelho = (_ceratometria$id_apar = ceratometria.id_aparelho_ceratometria) !== null && _ceratometria$id_apar !== void 0 ? _ceratometria$id_apar : '';
 
-          var aparelhoCeratometria = _this136.tabelas.aparelhoCeratometria.find(function (item) {
-            return item.id === _this136.ceratometria.aparelho;
+          var aparelhoCeratometria = _this147.tabelas.aparelhoCeratometria.find(function (item) {
+            return item.id === _this147.ceratometria.aparelho;
           });
 
-          _this136.ceratometriaAparelhoBusca = aparelhoCeratometria ? aparelhoCeratometria.nm_aparelho : '';
-          _this136.ceratometria.od.k1_curvatura = (_ceratometria$k1_curv = ceratometria.k1_curvatura_d) !== null && _ceratometria$k1_curv !== void 0 ? _ceratometria$k1_curv : '';
-          _this136.ceratometria.oe.k1_curvatura = (_ceratometria$k1_curv2 = ceratometria.k1_curvatura_e) !== null && _ceratometria$k1_curv2 !== void 0 ? _ceratometria$k1_curv2 : '';
-          _this136.ceratometria.od.k1_eixo = (_ceratometria$k1_eixo = ceratometria.k1_eixo_d) !== null && _ceratometria$k1_eixo !== void 0 ? _ceratometria$k1_eixo : '';
-          _this136.ceratometria.oe.k1_eixo = (_ceratometria$k1_eixo2 = ceratometria.k1_eixo_e) !== null && _ceratometria$k1_eixo2 !== void 0 ? _ceratometria$k1_eixo2 : '';
-          _this136.ceratometria.od.k2_curvatura = (_ceratometria$k2_curv = ceratometria.k2_curvatura_d) !== null && _ceratometria$k2_curv !== void 0 ? _ceratometria$k2_curv : '';
-          _this136.ceratometria.oe.k2_curvatura = (_ceratometria$k2_curv2 = ceratometria.k2_curvatura_e) !== null && _ceratometria$k2_curv2 !== void 0 ? _ceratometria$k2_curv2 : '';
-          _this136.ceratometria.od.k2_eixo = (_ceratometria$k2_eixo = ceratometria.k2_eixo_d) !== null && _ceratometria$k2_eixo !== void 0 ? _ceratometria$k2_eixo : '';
-          _this136.ceratometria.oe.k2_eixo = (_ceratometria$k2_eixo2 = ceratometria.k2_eixo_e) !== null && _ceratometria$k2_eixo2 !== void 0 ? _ceratometria$k2_eixo2 : '';
-          _this136.ceratometria.od.cilindro_curvatura = (_ceratometria$cilindr = ceratometria.cilindro_curvatura_d) !== null && _ceratometria$cilindr !== void 0 ? _ceratometria$cilindr : '';
-          _this136.ceratometria.oe.cilindro_curvatura = (_ceratometria$cilindr2 = ceratometria.cilindro_curvatura_e) !== null && _ceratometria$cilindr2 !== void 0 ? _ceratometria$cilindr2 : '';
-          _this136.ceratometria.od.cilindro_eixo = (_ceratometria$cilindr3 = ceratometria.cilindro_eixo_d) !== null && _ceratometria$cilindr3 !== void 0 ? _ceratometria$cilindr3 : '';
-          _this136.ceratometria.oe.cilindro_eixo = (_ceratometria$cilindr4 = ceratometria.cilindro_eixo_e) !== null && _ceratometria$cilindr4 !== void 0 ? _ceratometria$cilindr4 : '';
-          _this136.ceratometria.od.kmax = (_ceratometria$kmax_d = ceratometria.kmax_d) !== null && _ceratometria$kmax_d !== void 0 ? _ceratometria$kmax_d : '';
-          _this136.ceratometria.oe.kmax = (_ceratometria$kmax_e = ceratometria.kmax_e) !== null && _ceratometria$kmax_e !== void 0 ? _ceratometria$kmax_e : '';
-          _this136.ceratometria.od.impressao = (_ceratometria$impress = ceratometria.impressao_d) !== null && _ceratometria$impress !== void 0 ? _ceratometria$impress : '';
-          _this136.ceratometria.oe.impressao = (_ceratometria$impress2 = ceratometria.impressao_e) !== null && _ceratometria$impress2 !== void 0 ? _ceratometria$impress2 : '';
+          _this147.ceratometriaAparelhoBusca = aparelhoCeratometria ? aparelhoCeratometria.nm_aparelho : '';
+          _this147.ceratometria.od.k1_curvatura = (_ceratometria$k1_curv = ceratometria.k1_curvatura_d) !== null && _ceratometria$k1_curv !== void 0 ? _ceratometria$k1_curv : '';
+          _this147.ceratometria.oe.k1_curvatura = (_ceratometria$k1_curv2 = ceratometria.k1_curvatura_e) !== null && _ceratometria$k1_curv2 !== void 0 ? _ceratometria$k1_curv2 : '';
+          _this147.ceratometria.od.k1_eixo = (_ceratometria$k1_eixo = ceratometria.k1_eixo_d) !== null && _ceratometria$k1_eixo !== void 0 ? _ceratometria$k1_eixo : '';
+          _this147.ceratometria.oe.k1_eixo = (_ceratometria$k1_eixo2 = ceratometria.k1_eixo_e) !== null && _ceratometria$k1_eixo2 !== void 0 ? _ceratometria$k1_eixo2 : '';
+          _this147.ceratometria.od.k2_curvatura = (_ceratometria$k2_curv = ceratometria.k2_curvatura_d) !== null && _ceratometria$k2_curv !== void 0 ? _ceratometria$k2_curv : '';
+          _this147.ceratometria.oe.k2_curvatura = (_ceratometria$k2_curv2 = ceratometria.k2_curvatura_e) !== null && _ceratometria$k2_curv2 !== void 0 ? _ceratometria$k2_curv2 : '';
+          _this147.ceratometria.od.k2_eixo = (_ceratometria$k2_eixo = ceratometria.k2_eixo_d) !== null && _ceratometria$k2_eixo !== void 0 ? _ceratometria$k2_eixo : '';
+          _this147.ceratometria.oe.k2_eixo = (_ceratometria$k2_eixo2 = ceratometria.k2_eixo_e) !== null && _ceratometria$k2_eixo2 !== void 0 ? _ceratometria$k2_eixo2 : '';
+          _this147.ceratometria.od.cilindro_curvatura = (_ceratometria$cilindr = ceratometria.cilindro_curvatura_d) !== null && _ceratometria$cilindr !== void 0 ? _ceratometria$cilindr : '';
+          _this147.ceratometria.oe.cilindro_curvatura = (_ceratometria$cilindr2 = ceratometria.cilindro_curvatura_e) !== null && _ceratometria$cilindr2 !== void 0 ? _ceratometria$cilindr2 : '';
+          _this147.ceratometria.od.cilindro_eixo = (_ceratometria$cilindr3 = ceratometria.cilindro_eixo_d) !== null && _ceratometria$cilindr3 !== void 0 ? _ceratometria$cilindr3 : '';
+          _this147.ceratometria.oe.cilindro_eixo = (_ceratometria$cilindr4 = ceratometria.cilindro_eixo_e) !== null && _ceratometria$cilindr4 !== void 0 ? _ceratometria$cilindr4 : '';
+          _this147.ceratometria.od.kmax = (_ceratometria$kmax_d = ceratometria.kmax_d) !== null && _ceratometria$kmax_d !== void 0 ? _ceratometria$kmax_d : '';
+          _this147.ceratometria.oe.kmax = (_ceratometria$kmax_e = ceratometria.kmax_e) !== null && _ceratometria$kmax_e !== void 0 ? _ceratometria$kmax_e : '';
+          _this147.ceratometria.od.impressao = (_ceratometria$impress = ceratometria.impressao_d) !== null && _ceratometria$impress !== void 0 ? _ceratometria$impress : '';
+          _this147.ceratometria.oe.impressao = (_ceratometria$impress2 = ceratometria.impressao_e) !== null && _ceratometria$impress2 !== void 0 ? _ceratometria$impress2 : '';
         }
 
-        if (_this136.prontuario.tomografiaGalilei.length) {
+        if (_this147.prontuario.tomografiaGalilei.length) {
           var _tomografiaGalilei$as, _tomografiaGalilei$as2, _tomografiaGalilei$cu, _tomografiaGalilei$cu2, _tomografiaGalilei$pl, _tomografiaGalilei$pl2, _tomografiaGalilei$fi, _tomografiaGalilei$fi2, _tomografiaGalilei$ka, _tomografiaGalilei$ka2, _tomografiaGalilei$kp, _tomografiaGalilei$kp2, _tomografiaGalilei$km, _tomografiaGalilei$km2, _tomografiaGalilei$km3, _tomografiaGalilei$km4, _tomografiaGalilei$la, _tomografiaGalilei$la2;
 
-          var tomografiaGalilei = _this136.prontuario.tomografiaGalilei[0];
-          _this136.tomografiaCorneanaGalilei.od.astigmatismo = (_tomografiaGalilei$as = tomografiaGalilei.astigmatismo_d) !== null && _tomografiaGalilei$as !== void 0 ? _tomografiaGalilei$as : '';
-          _this136.tomografiaCorneanaGalilei.oe.astigmatismo = (_tomografiaGalilei$as2 = tomografiaGalilei.astigmatismo_e) !== null && _tomografiaGalilei$as2 !== void 0 ? _tomografiaGalilei$as2 : '';
-          _this136.tomografiaCorneanaGalilei.od.curvo = (_tomografiaGalilei$cu = tomografiaGalilei.curvo_d) !== null && _tomografiaGalilei$cu !== void 0 ? _tomografiaGalilei$cu : '';
-          _this136.tomografiaCorneanaGalilei.oe.curvo = (_tomografiaGalilei$cu2 = tomografiaGalilei.curvo_e) !== null && _tomografiaGalilei$cu2 !== void 0 ? _tomografiaGalilei$cu2 : '';
-          _this136.tomografiaCorneanaGalilei.od.plano = (_tomografiaGalilei$pl = tomografiaGalilei.plano_d) !== null && _tomografiaGalilei$pl !== void 0 ? _tomografiaGalilei$pl : '';
-          _this136.tomografiaCorneanaGalilei.oe.plano = (_tomografiaGalilei$pl2 = tomografiaGalilei.plano_e) !== null && _tomografiaGalilei$pl2 !== void 0 ? _tomografiaGalilei$pl2 : '';
-          _this136.tomografiaCorneanaGalilei.od.fino = (_tomografiaGalilei$fi = tomografiaGalilei.fino_d) !== null && _tomografiaGalilei$fi !== void 0 ? _tomografiaGalilei$fi : '';
-          _this136.tomografiaCorneanaGalilei.oe.fino = (_tomografiaGalilei$fi2 = tomografiaGalilei.fino_e) !== null && _tomografiaGalilei$fi2 !== void 0 ? _tomografiaGalilei$fi2 : '';
-          _this136.tomografiaCorneanaGalilei.od.kappa = (_tomografiaGalilei$ka = tomografiaGalilei.kappa_d) !== null && _tomografiaGalilei$ka !== void 0 ? _tomografiaGalilei$ka : '';
-          _this136.tomografiaCorneanaGalilei.oe.kappa = (_tomografiaGalilei$ka2 = tomografiaGalilei.kappa_e) !== null && _tomografiaGalilei$ka2 !== void 0 ? _tomografiaGalilei$ka2 : '';
-          _this136.tomografiaCorneanaGalilei.od.kpi = (_tomografiaGalilei$kp = tomografiaGalilei.kpi_d) !== null && _tomografiaGalilei$kp !== void 0 ? _tomografiaGalilei$kp : '';
-          _this136.tomografiaCorneanaGalilei.oe.kpi = (_tomografiaGalilei$kp2 = tomografiaGalilei.kpi_e) !== null && _tomografiaGalilei$kp2 !== void 0 ? _tomografiaGalilei$kp2 : '';
-          _this136.tomografiaCorneanaGalilei.od.kmax = (_tomografiaGalilei$km = tomografiaGalilei.kmax_d) !== null && _tomografiaGalilei$km !== void 0 ? _tomografiaGalilei$km : '';
-          _this136.tomografiaCorneanaGalilei.oe.kmax = (_tomografiaGalilei$km2 = tomografiaGalilei.kmax_e) !== null && _tomografiaGalilei$km2 !== void 0 ? _tomografiaGalilei$km2 : '';
-          _this136.tomografiaCorneanaGalilei.od.kmedio = (_tomografiaGalilei$km3 = tomografiaGalilei.kmedio_d) !== null && _tomografiaGalilei$km3 !== void 0 ? _tomografiaGalilei$km3 : '';
-          _this136.tomografiaCorneanaGalilei.oe.kmedio = (_tomografiaGalilei$km4 = tomografiaGalilei.kmedio_e) !== null && _tomografiaGalilei$km4 !== void 0 ? _tomografiaGalilei$km4 : '';
-          _this136.tomografiaCorneanaGalilei.od.laudo = (_tomografiaGalilei$la = tomografiaGalilei.laudo_d) !== null && _tomografiaGalilei$la !== void 0 ? _tomografiaGalilei$la : '';
-          _this136.tomografiaCorneanaGalilei.oe.laudo = (_tomografiaGalilei$la2 = tomografiaGalilei.laudo_e) !== null && _tomografiaGalilei$la2 !== void 0 ? _tomografiaGalilei$la2 : '';
+          var tomografiaGalilei = _this147.prontuario.tomografiaGalilei[0];
+          _this147.tomografiaCorneanaGalilei.od.astigmatismo = (_tomografiaGalilei$as = tomografiaGalilei.astigmatismo_d) !== null && _tomografiaGalilei$as !== void 0 ? _tomografiaGalilei$as : '';
+          _this147.tomografiaCorneanaGalilei.oe.astigmatismo = (_tomografiaGalilei$as2 = tomografiaGalilei.astigmatismo_e) !== null && _tomografiaGalilei$as2 !== void 0 ? _tomografiaGalilei$as2 : '';
+          _this147.tomografiaCorneanaGalilei.od.curvo = (_tomografiaGalilei$cu = tomografiaGalilei.curvo_d) !== null && _tomografiaGalilei$cu !== void 0 ? _tomografiaGalilei$cu : '';
+          _this147.tomografiaCorneanaGalilei.oe.curvo = (_tomografiaGalilei$cu2 = tomografiaGalilei.curvo_e) !== null && _tomografiaGalilei$cu2 !== void 0 ? _tomografiaGalilei$cu2 : '';
+          _this147.tomografiaCorneanaGalilei.od.plano = (_tomografiaGalilei$pl = tomografiaGalilei.plano_d) !== null && _tomografiaGalilei$pl !== void 0 ? _tomografiaGalilei$pl : '';
+          _this147.tomografiaCorneanaGalilei.oe.plano = (_tomografiaGalilei$pl2 = tomografiaGalilei.plano_e) !== null && _tomografiaGalilei$pl2 !== void 0 ? _tomografiaGalilei$pl2 : '';
+          _this147.tomografiaCorneanaGalilei.od.fino = (_tomografiaGalilei$fi = tomografiaGalilei.fino_d) !== null && _tomografiaGalilei$fi !== void 0 ? _tomografiaGalilei$fi : '';
+          _this147.tomografiaCorneanaGalilei.oe.fino = (_tomografiaGalilei$fi2 = tomografiaGalilei.fino_e) !== null && _tomografiaGalilei$fi2 !== void 0 ? _tomografiaGalilei$fi2 : '';
+          _this147.tomografiaCorneanaGalilei.od.kappa = (_tomografiaGalilei$ka = tomografiaGalilei.kappa_d) !== null && _tomografiaGalilei$ka !== void 0 ? _tomografiaGalilei$ka : '';
+          _this147.tomografiaCorneanaGalilei.oe.kappa = (_tomografiaGalilei$ka2 = tomografiaGalilei.kappa_e) !== null && _tomografiaGalilei$ka2 !== void 0 ? _tomografiaGalilei$ka2 : '';
+          _this147.tomografiaCorneanaGalilei.od.kpi = (_tomografiaGalilei$kp = tomografiaGalilei.kpi_d) !== null && _tomografiaGalilei$kp !== void 0 ? _tomografiaGalilei$kp : '';
+          _this147.tomografiaCorneanaGalilei.oe.kpi = (_tomografiaGalilei$kp2 = tomografiaGalilei.kpi_e) !== null && _tomografiaGalilei$kp2 !== void 0 ? _tomografiaGalilei$kp2 : '';
+          _this147.tomografiaCorneanaGalilei.od.kmax = (_tomografiaGalilei$km = tomografiaGalilei.kmax_d) !== null && _tomografiaGalilei$km !== void 0 ? _tomografiaGalilei$km : '';
+          _this147.tomografiaCorneanaGalilei.oe.kmax = (_tomografiaGalilei$km2 = tomografiaGalilei.kmax_e) !== null && _tomografiaGalilei$km2 !== void 0 ? _tomografiaGalilei$km2 : '';
+          _this147.tomografiaCorneanaGalilei.od.kmedio = (_tomografiaGalilei$km3 = tomografiaGalilei.kmedio_d) !== null && _tomografiaGalilei$km3 !== void 0 ? _tomografiaGalilei$km3 : '';
+          _this147.tomografiaCorneanaGalilei.oe.kmedio = (_tomografiaGalilei$km4 = tomografiaGalilei.kmedio_e) !== null && _tomografiaGalilei$km4 !== void 0 ? _tomografiaGalilei$km4 : '';
+          _this147.tomografiaCorneanaGalilei.od.laudo = (_tomografiaGalilei$la = tomografiaGalilei.laudo_d) !== null && _tomografiaGalilei$la !== void 0 ? _tomografiaGalilei$la : '';
+          _this147.tomografiaCorneanaGalilei.oe.laudo = (_tomografiaGalilei$la2 = tomografiaGalilei.laudo_e) !== null && _tomografiaGalilei$la2 !== void 0 ? _tomografiaGalilei$la2 : '';
         }
 
-        if (_this136.prontuario.octMacula.length) {
+        if (_this147.prontuario.octMacula.length) {
           var _octMacula$resultado_, _octMacula$obs_od, _octMacula$resultado_2, _octMacula$obs_oe;
 
-          var octMacula = _this136.prontuario.octMacula[0];
-          _this136.octMacula.od.resultado = (_octMacula$resultado_ = octMacula.resultado_od) !== null && _octMacula$resultado_ !== void 0 ? _octMacula$resultado_ : '';
-          _this136.octMacula.od.observacao = (_octMacula$obs_od = octMacula.obs_od) !== null && _octMacula$obs_od !== void 0 ? _octMacula$obs_od : '';
-          _this136.octMacula.oe.resultado = (_octMacula$resultado_2 = octMacula.resultado_oe) !== null && _octMacula$resultado_2 !== void 0 ? _octMacula$resultado_2 : '';
-          _this136.octMacula.oe.observacao = (_octMacula$obs_oe = octMacula.obs_oe) !== null && _octMacula$obs_oe !== void 0 ? _octMacula$obs_oe : '';
+          var octMacula = _this147.prontuario.octMacula[0];
+          _this147.octMacula.od.resultado = (_octMacula$resultado_ = octMacula.resultado_od) !== null && _octMacula$resultado_ !== void 0 ? _octMacula$resultado_ : '';
+          _this147.octMacula.od.observacao = (_octMacula$obs_od = octMacula.obs_od) !== null && _octMacula$obs_od !== void 0 ? _octMacula$obs_od : '';
+          _this147.octMacula.oe.resultado = (_octMacula$resultado_2 = octMacula.resultado_oe) !== null && _octMacula$resultado_2 !== void 0 ? _octMacula$resultado_2 : '';
+          _this147.octMacula.oe.observacao = (_octMacula$obs_oe = octMacula.obs_oe) !== null && _octMacula$obs_oe !== void 0 ? _octMacula$obs_oe : '';
         }
 
-        if (_this136.prontuario.campoVisual.length) {
+        if (_this147.prontuario.campoVisual.length) {
           var _campoVisual$id_apare, _campoVisual$obs, _campoVisual$md_d, _campoVisual$md_e, _campoVisual$psd_d, _campoVisual$psd_e, _campoVisual$laudo_d, _campoVisual$laudo_e;
 
-          var campoVisual = _this136.prontuario.campoVisual[0];
-          _this136.campoVisual.aparelho = (_campoVisual$id_apare = campoVisual.id_aparelho) !== null && _campoVisual$id_apare !== void 0 ? _campoVisual$id_apare : '';
-          _this136.campoVisual.observacao = (_campoVisual$obs = campoVisual.obs) !== null && _campoVisual$obs !== void 0 ? _campoVisual$obs : '';
-          _this136.campoVisual.od.md = (_campoVisual$md_d = campoVisual.md_d) !== null && _campoVisual$md_d !== void 0 ? _campoVisual$md_d : '';
-          _this136.campoVisual.oe.md = (_campoVisual$md_e = campoVisual.md_e) !== null && _campoVisual$md_e !== void 0 ? _campoVisual$md_e : '';
-          _this136.campoVisual.od.psd = (_campoVisual$psd_d = campoVisual.psd_d) !== null && _campoVisual$psd_d !== void 0 ? _campoVisual$psd_d : '';
-          _this136.campoVisual.oe.psd = (_campoVisual$psd_e = campoVisual.psd_e) !== null && _campoVisual$psd_e !== void 0 ? _campoVisual$psd_e : '';
-          _this136.campoVisual.od.laudo = (_campoVisual$laudo_d = campoVisual.laudo_d) !== null && _campoVisual$laudo_d !== void 0 ? _campoVisual$laudo_d : '';
-          _this136.campoVisual.oe.laudo = (_campoVisual$laudo_e = campoVisual.laudo_e) !== null && _campoVisual$laudo_e !== void 0 ? _campoVisual$laudo_e : '';
+          var campoVisual = _this147.prontuario.campoVisual[0];
+          _this147.campoVisual.aparelho = (_campoVisual$id_apare = campoVisual.id_aparelho) !== null && _campoVisual$id_apare !== void 0 ? _campoVisual$id_apare : '';
+          _this147.campoVisual.observacao = (_campoVisual$obs = campoVisual.obs) !== null && _campoVisual$obs !== void 0 ? _campoVisual$obs : '';
+          _this147.campoVisual.od.md = (_campoVisual$md_d = campoVisual.md_d) !== null && _campoVisual$md_d !== void 0 ? _campoVisual$md_d : '';
+          _this147.campoVisual.oe.md = (_campoVisual$md_e = campoVisual.md_e) !== null && _campoVisual$md_e !== void 0 ? _campoVisual$md_e : '';
+          _this147.campoVisual.od.psd = (_campoVisual$psd_d = campoVisual.psd_d) !== null && _campoVisual$psd_d !== void 0 ? _campoVisual$psd_d : '';
+          _this147.campoVisual.oe.psd = (_campoVisual$psd_e = campoVisual.psd_e) !== null && _campoVisual$psd_e !== void 0 ? _campoVisual$psd_e : '';
+          _this147.campoVisual.od.laudo = (_campoVisual$laudo_d = campoVisual.laudo_d) !== null && _campoVisual$laudo_d !== void 0 ? _campoVisual$laudo_d : '';
+          _this147.campoVisual.oe.laudo = (_campoVisual$laudo_e = campoVisual.laudo_e) !== null && _campoVisual$laudo_e !== void 0 ? _campoVisual$laudo_e : '';
         }
 
-        _this136.menu_prontuario = (_res$data$menu = res.data.menu) !== null && _res$data$menu !== void 0 ? _res$data$menu : [];
-        console.log(_this136.menu_prontuario);
+        _this147.menu_prontuario = (_res$data$menu = res.data.menu) !== null && _res$data$menu !== void 0 ? _res$data$menu : [];
+        console.log(_this147.menu_prontuario);
       })["catch"](function (err) {
         //console.error(err);
         toastr['error'](err.response.data.message, 'Erro');
@@ -43756,26 +44783,26 @@ Alpine.data('appProntuario', function (agendamento) {
         var decorrido = Date.now() - inicioCarregamento;
         var restante = Math.max(400 - decorrido, 0);
         setTimeout(function () {
-          _this136.carregandoPagina = false;
+          _this147.carregandoPagina = false;
         }, restante);
       });
     },
     saveItem: function saveItem(item, descricao) {
-      var _this137 = this;
+      var _this148 = this;
 
       this.loading = 'salvando';
       console.log(item, descricao);
       return axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/prontuario-eletronico-saveitem/".concat(item), {
         descricao: descricao
       }).then(function (res) {
-        _this137.loading = 'salvo';
+        _this148.loading = 'salvo';
         return res.data;
       })["catch"](function (err) {
         toastr['error'](err.response.data.message, 'Erro');
       });
     },
     saveText: function saveText(blocoId, conteudo) {
-      var _this138 = this;
+      var _this149 = this;
 
       this.loading = 'salvando';
       axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/prontuario-eletronico-savetext/".concat(this.Agendamento, "/").concat(blocoId), {
@@ -43784,22 +44811,131 @@ Alpine.data('appProntuario', function (agendamento) {
       })["catch"](function (err) {
         //console.error(err);
         toastr['error'](err.response.data.message, 'Erro');
-        _this138.loading = 'erro';
+        _this149.loading = 'erro';
       })["finally"](function () {
-        _this138.loading = 'salvo';
+        _this149.loading = 'salvo';
       });
     },
     modalHistorico: function modalHistorico(tipo) {
-      var _this139 = this;
+      var _this150 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/prontuario-eletronico-historico/".concat(tipo, "/").concat(this.Paciente, "/").concat(this.Agendamento)).then(function (res) {
-        _this139.historicoModalHtml = res.data.conteudo;
-        _this139.historicoModalTitle = res.data.title;
+        _this150.historicoModalHtml = res.data.conteudo;
+        _this150.historicoModalTitle = res.data.title;
         $('.modal-historico').modal('show');
       })["catch"](function (err) {
         //console.error(err);
         toastr['error'](err.response.data.message, 'Erro');
       })["finally"](function () {});
+    },
+    // Abre o PDF do documento em uma nova aba
+    impressaoDocumentos: function impressaoDocumentos(tipo) {
+      window.open("/rpclinica/json/prontuario-eletronico-impressao/".concat(tipo, "/").concat(this.Agendamento), '_blank');
+    },
+    // Modal "Impressão de documentos": carrega o registro de atendimento e os documentos preenchidos (já marcados)
+    abrirModalImpressao: function abrirModalImpressao() {
+      var _this151 = this;
+
+      this.documentosImpressao = [];
+      this.carregandoDocumentosImpressao = true;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/prontuario-eletronico-documentos-impressao/".concat(this.Agendamento)).then(function (res) {
+        var _res$data$documentos;
+
+        _this151.documentosImpressao = ((_res$data$documentos = res.data.documentos) !== null && _res$data$documentos !== void 0 ? _res$data$documentos : []).map(function (doc) {
+          return _objectSpread(_objectSpread({}, doc), {}, {
+            selecionado: !!doc.marcado
+          });
+        });
+      })["catch"](function (err) {
+        var _err$response$data$me14, _err$response14, _err$response14$data;
+
+        toastr['error']((_err$response$data$me14 = (_err$response14 = err.response) === null || _err$response14 === void 0 ? void 0 : (_err$response14$data = _err$response14.data) === null || _err$response14$data === void 0 ? void 0 : _err$response14$data.message) !== null && _err$response$data$me14 !== void 0 ? _err$response$data$me14 : 'Não foi possível carregar os documentos.', 'Erro');
+      })["finally"](function () {
+        _this151.carregandoDocumentosImpressao = false;
+      });
+    },
+    // Abre numa nova aba um PDF só com os documentos marcados, na ordem da lista
+    imprimirDocumentosSelecionados: function imprimirDocumentosSelecionados() {
+      var tipos = this.documentosImpressao.filter(function (doc) {
+        return doc.selecionado;
+      }).map(function (doc) {
+        return doc.tipo;
+      });
+
+      if (!tipos.length) {
+        toastr['warning']('Selecione pelo menos um documento para imprimir.');
+        return;
+      }
+
+      window.open("/rpclinica/json/prontuario-eletronico-impressao-lote/".concat(this.Agendamento, "?tipos=").concat(encodeURIComponent(tipos.join(','))), '_blank');
+      $('#modal-imprimir-documentos').modal('hide');
+    },
+    // Depois do "Excluir": a tela do bloco volta ao estado inicial (vazio)
+    limparEstadoDoBloco: function limparEstadoDoBloco(tipo) {
+      var _ESTADO_DOS_BLOCOS$ti,
+          _this152 = this;
+
+      // Editores de texto do bloco: limpa direto o conteúdo, sem disparar o salvamento automático do summernote
+      var bloco = document.getElementById(tipo);
+      if (bloco) $(bloco).find('.note-editable').html('');
+      ((_ESTADO_DOS_BLOCOS$ti = ESTADO_DOS_BLOCOS[tipo]) !== null && _ESTADO_DOS_BLOCOS$ti !== void 0 ? _ESTADO_DOS_BLOCOS$ti : []).forEach(function (chave) {
+        if (chave.startsWith('prontuario.')) {
+          var _this152$prontuario$l;
+
+          var lista = chave.slice('prontuario.'.length);
+          _this152.prontuario[lista] = LISTAS_DO_PACIENTE.includes(lista) ? ((_this152$prontuario$l = _this152.prontuario[lista]) !== null && _this152$prontuario$l !== void 0 ? _this152$prontuario$l : []).filter(function (item) {
+            return String(item.cd_agendamento) !== String(_this152.Agendamento);
+          }) : [];
+        } else if (chave in _this152.estadoInicialBlocos) {
+          _this152[chave] = JSON.parse(JSON.stringify(_this152.estadoInicialBlocos[chave]));
+        }
+      }); // Blocos com valores iniciais montados na carga (datas de hoje, CPF, linhas de medicamentos, gráfico)
+
+      if (tipo === 'bloco-atestados-declaracoes') this.carregarAtestados(null, this.pacienteCpf);
+      if (tipo === 'bloco-complemento-glaucoma') this.carregarComplementoGlaucoma(null);
+      if (tipo === 'bloco-curva-tensional') this.$nextTick(function () {
+        return _this152.renderCurvaTensionalChart();
+      });
+    },
+    // Botão "Excluir" do cabeçalho do bloco: tipo = id do bloco (ex.: 'bloco-historia-doenca-atual').
+    // Apaga o que o bloco salvou neste atendimento, limpa a tela do bloco e fecha o bloco (no menu fica fa-plus).
+    excluirFormulario: function excluirFormulario(tipo) {
+      var _this153 = this;
+
+      return Swal.fire({
+        title: 'Confirmação',
+        text: 'Deseja realmente excluir este formulário?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#22BAA0',
+        cancelButtonColor: '#d33',
+        cancelButtonText: 'Não',
+        confirmButtonText: 'Sim'
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        return axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/prontuario-eletronico-excluir-formulario/".concat(_this153.Agendamento, "/").concat(tipo)).then(function () {
+          _this153.limparEstadoDoBloco(tipo); // Sem conteúdo, o bloco deixa de ficar visível só por estar preenchido (troca de perfil)
+          // (o div_id do menu pode apontar para um elemento dentro do bloco, ex.: #form-microscopia-especular-corneana)
+
+
+          _this153.menu_prontuario.forEach(function (grupo) {
+            var _grupo$itens4;
+
+            return ((_grupo$itens4 = grupo.itens) !== null && _grupo$itens4 !== void 0 ? _grupo$itens4 : []).forEach(function (subitem) {
+              var alvo = subitem.div_id ? document.querySelector(subitem.div_id) : null;
+              var blocoDoItem = alvo ? alvo.closest('.prontuario-scroll-target') || alvo : null;
+              if (subitem.div_id === "#".concat(tipo) || blocoDoItem && blocoDoItem.id === tipo) subitem.preenchido = false;
+            });
+          });
+
+          if (window.prontuarioEsconderBloco) window.prontuarioEsconderBloco(tipo);
+          toastr['success']('Formulário excluído.', 'Sucesso');
+        })["catch"](function (err) {
+          var _err$response$data$me15, _err$response15, _err$response15$data;
+
+          toastr['error']((_err$response$data$me15 = (_err$response15 = err.response) === null || _err$response15 === void 0 ? void 0 : (_err$response15$data = _err$response15.data) === null || _err$response15$data === void 0 ? void 0 : _err$response15$data.message) !== null && _err$response$data$me15 !== void 0 ? _err$response$data$me15 : 'Não foi possível excluir o formulário.', 'Erro');
+        });
+      });
     }
   };
 });

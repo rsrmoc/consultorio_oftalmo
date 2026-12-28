@@ -18,7 +18,7 @@ class ProntuarioMenu extends Model
     ];
 
     public function itens() {
-        return $this->hasMany(ProntuarioMenuItens::class, 'cd_menu', 'id')
+        return $this->hasMany(ProntuarioMenuItens::class, 'cd_menu', 'id') 
         ->where('sn_ativo','S')
         ->orderBy('order_item');
     }

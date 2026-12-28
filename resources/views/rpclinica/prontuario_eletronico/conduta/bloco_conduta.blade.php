@@ -11,10 +11,10 @@
                         x-on:click="modalHistorico('bloco-solicitacao-exames')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-solicitacao-exames')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-solicitacao-exames')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -139,10 +139,10 @@
                         x-on:click="modalHistorico('bloco-solicitacao-tratamento')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-solicitacao-tratamento')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-solicitacao-tratamento')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -621,10 +621,10 @@
                         x-on:click="modalHistorico('bloco-apa')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-apa')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-apa')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -698,10 +698,10 @@
                         x-on:click="modalHistorico('bloco-solicitacao-cirurgia')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-solicitacao-cirurgia')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-solicitacao-cirurgia')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -818,10 +818,10 @@
                         x-on:click="modalHistorico('bloco-encaminhamento')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-encaminhamento')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-encaminhamento')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -929,7 +929,7 @@
                     </template>
                 </div>
             </template>
-        </form>
+        </form><br>
     </div>
 </div>
 
@@ -945,10 +945,10 @@
                         x-on:click="modalHistorico('bloco-prescricao-medicamentosa')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-prescricao-medicamentosa')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-prescricao-medicamentosa')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1022,10 +1022,10 @@
                         <div style="border: 1px solid #eee; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background-color: #fafafa;">
                             <div style="display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 14px;">
                                 <label style="font-weight: normal; margin-bottom: 0; white-space: nowrap;">
-                                    <input type="checkbox" x-model="item.antimicrobiano" @change="atualizarPrescricao(item)"> Antimicrobiano
+                                    <input type="checkbox" class="switchery prontuario-checkbox" x-model="item.antimicrobiano" @change="atualizarPrescricao(item)"> Antimicrobiano
                                 </label>
                                 <label style="font-weight: normal; margin-bottom: 0; white-space: nowrap;">
-                                    <input type="checkbox" x-model="item.controle_especial" @change="atualizarPrescricao(item)"> Controle especial
+                                    <input type="checkbox" class="switchery prontuario-checkbox" x-model="item.controle_especial" @change="atualizarPrescricao(item)"> Controle especial
                                 </label>
 
                                 <a href="javascript:void(0);" title="Editar nome do medicamento" @click="togglePrescricaoEdicaoTitulo(item)">
@@ -1185,7 +1185,7 @@
                     </div>
                 </div>
             </template>
-        </form>
+        </form><br>
     </div>
 </div>
 
@@ -1201,10 +1201,10 @@
                         x-on:click="modalHistorico('bloco-receita-oculos')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-receita-oculos')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-receita-oculos')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1334,15 +1334,25 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="form-group">
+                <div class="col-md-5">
+                    {{-- Multisseleção: lista com caixas de marcar no lugar do select simples --}}
+                    <div class="form-group" style="position: relative;" @click.outside="oculosTratamentoAberto = false">
                         <label class="control-label">Tratamento da lente</label>
-                        <select class="form-control" x-model="oculos.tratamento" @change="salvarOculos()">
-                            <option value="">Selecionar</option>
+                        <div class="form-control" style="cursor: pointer; height: auto; min-height: 34px; padding-right: 24px; position: relative;"
+                            :title="oculos.tratamento.join(', ')" @click="oculosTratamentoAberto = !oculosTratamentoAberto">
+                            <span x-show="oculos.tratamento.length <= 0" class="text-muted">Selecionar</span>
+                            <span x-show="oculos.tratamento.length > 0" x-text="oculos.tratamento.join(', ')"></span>
+                            <i class="fa fa-caret-down" style="position: absolute; right: 10px; top: 10px;"></i>
+                        </div>
+                        <ul class="prontuario-antecedente-dropdown" x-show="oculosTratamentoAberto" style="display: none;">
                             <template x-for="op in oculosTratamentos" :key="op">
-                                <option :value="op" x-text="op" :selected="op == oculos.tratamento"></option>
+                                <li @click="alternarOculosTratamento(op)">
+                                    <i class="fa" :class="oculos.tratamento.includes(op) ? 'fa-check-square-o text-success' : 'fa-square-o text-muted'"
+                                        style="width: 16px;"></i>
+                                    <span x-text="op"></span>
+                                </li>
                             </template>
-                        </select>
+                        </ul>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -1369,7 +1379,7 @@
                 <textarea class="summernote-prontuario" name="oculos_instrucoes" data-onchange="onOculosInstrucoesChange"
                     data-placeholder="Instruções da receita"></textarea>
             </div><br>
-        </form>
+        </form><br>
     </div>
 </div>
 
@@ -1385,10 +1395,10 @@
                         x-on:click="modalHistorico('bloco-lentes-contato')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-lentes-contato')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-lentes-contato')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1529,7 +1539,7 @@
                 </div>
             </div>
             <br>
-        </form>
+        </form><br>
     </div>
 </div>
 
@@ -1545,10 +1555,10 @@
                         x-on:click="modalHistorico('bloco-orientacao-paciente')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-orientacao-paciente')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);"  data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-orientacao-paciente')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1664,7 +1674,7 @@
                     </template>
                 </div>
             </template>
-        </form>
+        </form><br>
     </div>
 </div>
 
@@ -1680,10 +1690,10 @@
                         x-on:click="modalHistorico('bloco-mais-informacoes')" title="Histórico">
                         <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Baixar">
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
                         <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
                     </a>
-                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir">
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-mais-informacoes')">
                         <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1697,6 +1707,452 @@
             {{-- Salvo automaticamente pelo summernote (saveText do bloco) --}}
             <textarea class="summernote-prontuario" name="mais_informacoes" data-placeholder="Digite o conteúdo..."></textarea>
             <br>
-        </form>
+        </form><br>
+    </div>
+</div>
+
+
+{{-- Retorno --}}
+<div id="bloco-retorno" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Retorno</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-retorno')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('registro_atendimento_clinico')" data-toggle="tooltip" title="Imprimir">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-retorno')">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-retorno" x-on:submit.prevent>
+            @csrf
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px;">
+                <template x-for="periodo in retornoPeriodos" :key="periodo.label">
+                    <button type="button" class="btn btn-sm" style="border-radius: 20px; padding: 6px 12px;"
+                        :class="retornoData && retornoData === calcularDataRetorno(periodo) ? 'btn-success' : 'btn-default'"
+                        @click="definirRetornoPeriodo(periodo)" x-text="periodo.label"></button>
+                </template>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="control-label">Data de retorno</label>
+                        <input type="date" class="form-control" x-model="retornoData" @change="salvarRetorno()">
+                    </div>
+                </div>
+            </div>
+        </form><br>
+    </div>
+</div>
+
+
+{{-- Atestados / Declarações --}}
+<div id="bloco-atestados-declaracoes" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Atestados / Declarações</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-atestados-declaracoes')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-atestados-declaracoes')" data-toggle="tooltip" title="Imprimir">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-atestados-declaracoes')">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-atestados-declaracoes" x-on:submit.prevent>
+            @csrf
+
+            <style>
+                #bloco-atestados-declaracoes .atest-check { display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin: 0 0 10px; }
+                /* Visual do checkbox: classe global .prontuario-checkbox (prontuario.blade.php) */
+                #bloco-atestados-declaracoes .atest-check input[type=checkbox] { margin: 0; }
+                #bloco-atestados-declaracoes .atest-cid select.form-control { display: block; width: 100%; }
+                #bloco-atestados-declaracoes .atest-cid .control-label { display: block; }
+                #bloco-atestados-declaracoes .atest-secao { border-left: 2px solid #e5e5e5; padding: 2px 0 2px 16px; margin: 0 0 14px 6px; }
+                #bloco-atestados-declaracoes .atest-chip { border: 1px solid #ddd; border-radius: 16px; padding: 4px 14px; background: #fff; color: #666; margin: 0 6px 6px 0; }
+                #bloco-atestados-declaracoes .atest-chip.ativo { background: #e7edff; border-color: #c5d3ff; color: #3b5bdb; }
+            </style>
+
+            {{-- class="switchery": evita o plugin Uniform do tema, que não acompanha o :checked do Alpine --}}
+
+            {{-- Atestado de afastamento --}}
+            <label class="atest-check">
+                <input type="checkbox" class="switchery prontuario-checkbox" :checked="atestados.afastamento.ativo" @change="toggleAtestado('afastamento', $event.target.checked)">
+                Emitir atestado de afastamento
+            </label>
+            <div class="atest-secao" x-show="atestados.afastamento.ativo" style="display: none;">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label">Data</label>
+                            <input type="date" class="form-control" x-model="atestados.afastamento.data" @change="salvarAtestados()">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label">CPF do paciente</label>
+                            <input type="text" class="form-control" maxlength="14" placeholder="000.000.000-00"
+                                x-model="atestados.afastamento.cpf"
+                                @input="atestados.afastamento.cpf = mascaraCpf($event.target.value); salvarAtestados()">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Período de afastamento</label>
+                            <input type="text" class="form-control" maxlength="100" placeholder="Ex.: 7 dias"
+                                x-model="atestados.afastamento.periodo" @input="salvarAtestados()">
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            {{-- Mesma busca do campo "Informe o CID" do bloco CID (/rpclinica/json/buscar-cid) --}}
+                            <div class="atest-cid" style="position: relative;" @click.outside="if (atestadoCidAberto) fecharBuscaCidAtestado()">
+                                <label class="control-label">CID</label>
+                                <input type="text" class="form-control" autocomplete="off"
+                                    placeholder="Buscar CID (código ou descrição)"
+                                    x-model="atestadoCidBusca"
+                                    @focus="atestadoCidAberto = true; $event.target.select()"
+                                    @input="buscarCidAtestado()"
+                                    @keydown.escape="fecharBuscaCidAtestado()">
+
+                                <ul class="prontuario-antecedente-dropdown" x-show="atestadoCidAberto && atestadoCidSugestoes().length > 0"
+                                    style="display: none; max-height: 260px; overflow-y: auto;">
+                                    <template x-if="atestadoCidMostrandoDiagnostico()">
+                                        <li class="text-muted" style="cursor: default; font-size: 11px; text-transform: uppercase; background: #f7f7f7;">CIDs do diagnóstico</li>
+                                    </template>
+                                    <template x-for="item in atestadoCidSugestoes()" :key="item.cd_cid">
+                                        <li @click="selecionarCidAtestado(item)"
+                                            :style="{ background: item.cd_cid === atestados.afastamento.cd_cid ? '#eef3ff' : '' }">
+                                            <span x-text="item.cd_cid + ' - ' + item.ds_cid"></span>
+                                            <span x-show="item.predominante" class="label label-success" style="margin-left: 6px;">Predominante</span>
+                                        </li>
+                                    </template>
+                                </ul>
+
+                                <a href="javascript:void(0);" class="text-danger" style="font-size: 12px;" x-show="atestados.afastamento.cd_cid"
+                                    @click="selecionarCidAtestado(null)">Limpar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <label class="control-label" style="display: block;">Afastar de</label>
+                <template x-for="local in atestadoLocais" :key="local">
+                    <button type="button" class="btn btn-sm atest-chip" :class="{ ativo: atestados.afastamento.locais.includes(local) }"
+                        @click="toggleLocalAfastamento(local)" x-text="local"></button>
+                </template>
+            </div>
+
+            {{-- Declaração de comparecimento --}}
+            <label class="atest-check">
+                <input type="checkbox" class="switchery prontuario-checkbox" :checked="atestados.comparecimento.ativo" @change="toggleAtestado('comparecimento', $event.target.checked)">
+                Declaração de comparecimento
+            </label>
+            {{-- Horários também valem para a declaração de acompanhante --}}
+            <div class="atest-secao" x-show="atestados.comparecimento.ativo || atestados.acompanhante.ativo" style="display: none;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Data</label>
+                            <input type="date" class="form-control" x-model="atestados.comparecimento.data" @change="salvarAtestados()">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Horário de chegada</label>
+                            <input type="time" class="form-control" x-model="atestados.comparecimento.chegada" @change="salvarAtestados()">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Horário de saída</label>
+                            <input type="time" class="form-control" x-model="atestados.comparecimento.saida" @change="salvarAtestados()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Declaração para acompanhante --}}
+            <label class="atest-check">
+                <input type="checkbox" class="switchery prontuario-checkbox" :checked="atestados.acompanhante.ativo" @change="toggleAtestado('acompanhante', $event.target.checked)">
+                Declaração para acompanhante
+            </label>
+            {{-- Sem data própria: usa a data da declaração de comparecimento (bloco acima) --}}
+            <div class="atest-secao" x-show="atestados.acompanhante.ativo" style="display: none;">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="form-group">
+                            <label class="control-label">Nome do acompanhante</label>
+                            <input type="text" class="form-control" maxlength="255"
+                                x-model="atestados.acompanhante.nome" @input="salvarAtestados()">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">CPF do acompanhante</label>
+                            <input type="text" class="form-control" maxlength="14" placeholder="000.000.000-00"
+                                x-model="atestados.acompanhante.cpf"
+                                @input="atestados.acompanhante.cpf = mascaraCpf($event.target.value); salvarAtestados()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="control-label">Mais informações</label>
+                <textarea class="form-control" rows="3" x-model="atestados.maisInformacoes" @input="salvarAtestados()"></textarea>
+            </div>
+        </form><br>
+    </div>
+</div>
+
+
+{{-- Laudos --}}
+<div id="bloco-laudos" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Laudos</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-laudos')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-laudos')" data-toggle="tooltip" title="Imprimir">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-laudos')">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-laudos" x-on:submit.prevent>
+            @csrf
+
+            <template x-if="prontuario.laudos.length <= 0">
+                <p class="text-muted" style="margin-bottom: 12px;">Nenhum laudo.</p>
+            </template>
+
+            <template x-if="prontuario.laudos.length > 0">
+                {{-- x-if renderiza só o primeiro elemento filho: manter este wrapper --}}
+                <div style="margin-bottom: 6px;">
+                    <template x-for="item in prontuario.laudos" :key="item.id">
+                        <div style="border: 1px solid #eee; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; background-color: #fafafa; display: flex; gap: 12px;"
+                            :style="{ borderColor: laudoEditandoId == item.id ? '#9fb6f5' : '' }">
+                            <div style="flex: 1; min-width: 0;">
+                                <strong x-text="item.titulo"></strong>
+                                <div style="max-height: 220px; overflow-y: auto; margin-top: 4px;" x-html="item.conteudo"></div>
+                                <div x-show="item.observacao" class="text-muted" style="margin-top: 4px;" x-text="item.observacao"></div>
+                            </div>
+                            <div style="display: flex; gap: 14px; align-items: flex-start; white-space: nowrap;">
+                                <a style="cursor: pointer; color: #12AFCB; font-weight: 900;" href="javascript:void(0);" @click="editarLaudo(item)"> <i class="fa fa-pencil text-info"></i> </a>
+                                <a style="cursor: pointer; color: #f25656; font-weight: 900;" href="javascript:void(0);" @click="removerLaudo(item.id)"> <i class="fa fa-trash" style="margin-right: 4px;"></i> </a>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <div class="row">
+                <div class="col-md-8" style="position: relative;">
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label class="control-label" style="margin-bottom: 0px;">Modelo de laudo</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" autocomplete="off" placeholder="Pesquisar laudo médico"
+                                x-model="laudoBusca" @focus="laudoAberto = true"
+                                @input="laudoAberto = true; laudoModeloId = null"
+                                @click.outside="laudoAberto = false"
+                                @keydown.escape="laudoAberto = false">
+                            <span class="input-group-addon"><i class="fa fa-search" style="margin-right: 0px;"></i></span>
+                        </div>
+                        <ul class="prontuario-antecedente-dropdown" x-show="laudoAberto" style="display: none; max-height: 260px; overflow-y: auto;">
+                            <template x-for="modelo in modelosLaudoFiltrados()" :key="modelo.id">
+                                <li @click="selecionarModeloLaudo(modelo)" :style="{ background: modelo.id == laudoModeloId ? '#eef3ff' : '' }"
+                                    x-text="modelo.nm_laudo"></li>
+                            </template>
+                            <template x-if="modelosLaudoFiltrados().length <= 0">
+                                <li class="text-muted" style="cursor: default;">Nenhum modelo encontrado.</li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <button type="button" class="btn btn-default btn-sm" @click="abrirModalModeloLaudo('criar')">
+                            <i class="fa fa-plus"></i> Criar modelo
+                        </button>
+                        <template x-if="laudoModeloId">
+                            <button type="button" class="btn btn-default btn-sm" @click="abrirModalModeloLaudo('editar')">
+                                <i class="fa fa-pencil"></i> Editar modelo
+                            </button>
+                        </template>
+                        <template x-if="laudoModeloId">
+                            <button type="button" class="btn btn-default btn-sm" style="color: #d9534f;" @click="excluirModeloLaudo()">
+                                <i class="fa fa-trash"></i> Excluir modelo
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" style="margin-bottom: 0px;">Descrição do laudo</label>
+                <textarea class="summernote-prontuario" name="laudo_descricao"
+                    data-onchange="onLaudoDescricaoChange"
+                    data-placeholder="Digite o conteúdo..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" style="margin-bottom: 0px;">Observação</label>
+                <textarea class="form-control" x-model="laudoObservacao" rows="4"
+                    data-placeholder="Digite o conteúdo..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin: 0;">
+                    <input type="checkbox" class="switchery prontuario-checkbox" x-model="laudoExibirNome">
+                    Exibir nome do laudo na impressão
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-success btn-sm" :disabled="!laudoTemConteudo || laudoSalvando"
+                    @click="adicionarLaudo()">
+                    <i class="fa fa-spinner fa-spin" x-show="laudoSalvando"></i>
+                    <span x-text="laudoEditandoId ? 'Salvar alteração' : 'Adicionar laudo'"></span>
+                </button>
+                <button type="button" class="btn btn-default btn-sm" x-show="laudoEditandoId" @click="limparFormLaudo()">Cancelar edição</button>
+            </div>
+        </form><br>
+    </div>
+</div>
+
+
+{{-- Complemento de glaucoma --}}
+<div id="bloco-complemento-glaucoma" class="panel panel-white prontuario-scroll-target">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="panel-title">Complemento de glaucoma</h3>
+                <div class="panel-control">
+                    <a href="javascript:void(0);" data-toggle="tooltip"
+                        x-on:click="modalHistorico('bloco-complemento-glaucoma')" title="Histórico">
+                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" x-on:click="impressaoDocumentos('bloco-complemento-glaucoma')" data-toggle="tooltip" title="Imprimir">
+                        <span class="glyphicon glyphicon-print" aria-hidden="true"></span>
+                    </a>
+                    <a href="javascript:void(0);" data-toggle="tooltip" title="Excluir" x-on:click="excluirFormulario('bloco-complemento-glaucoma')">
+                        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <form  id="form-complemento-glaucoma" x-on:submit.prevent>
+            @csrf
+
+            <style>
+                #form-complemento-glaucoma .glauc-tabela { width: 100%; border-collapse: separate; border-spacing: 6px 6px; margin-left: -6px; }
+                #form-complemento-glaucoma .glauc-tabela th { font-weight: normal; color: #666; font-size: 12px; padding: 0 0 0 2px; }
+                #form-complemento-glaucoma .glauc-tabela td { padding: 0; }
+                #form-complemento-glaucoma .glauc-sn { border-radius: 20px; padding: 5px 14px; }
+            </style>
+
+            <label class="control-label">Medicamentos</label>
+            <div class="table-responsive" style="border: 0; margin-bottom: 10px;">
+                <table class="glauc-tabela">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">Medicamento</th>
+                            <th>1º Mês</th>
+                            <th>2º Mês</th>
+                            <th>3º Mês</th>
+                            <th>Posologia</th>
+                            <th style="width: 80px;">Olho(s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="(linha, i) in complementoGlaucoma.medicamentos" :key="i">
+                            <tr>
+                                <td>
+                                    <select class="form-control" style="min-width: 170px;" x-model="linha.medicamento" @change="salvarComplementoGlaucoma()" :title="linha.medicamento">
+                                        <option value="" :selected="!linha.medicamento">Selecionar</option>
+                                        <template x-for="op in glaucomaMedicamentosOpcoes" :key="op">
+                                            <option :value="op" x-text="op" :selected="op === linha.medicamento"></option>
+                                        </template>
+                                    </select>
+                                </td>
+                                <td><input type="text" class="form-control" maxlength="50" style="min-width: 80px;" x-model="linha.mes1" @input="salvarComplementoGlaucoma()"></td>
+                                <td><input type="text" class="form-control" maxlength="50" style="min-width: 80px;" x-model="linha.mes2" @input="salvarComplementoGlaucoma()"></td>
+                                <td><input type="text" class="form-control" maxlength="50" style="min-width: 80px;" x-model="linha.mes3" @input="salvarComplementoGlaucoma()"></td>
+                                <td><input type="text" class="form-control" maxlength="255" style="min-width: 100px;" x-model="linha.posologia" @input="salvarComplementoGlaucoma()"></td>
+                                <td>
+                                    <select class="form-control" style="min-width: 70px;" x-model="linha.olho" @change="salvarComplementoGlaucoma()">
+                                        <option value="" :selected="!linha.olho">—</option>
+                                        <template x-for="op in ['OE', 'OD', 'AO']" :key="op">
+                                            <option :value="op" x-text="op" :selected="op === linha.olho"></option>
+                                        </template>
+                                    </select>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Anamnese</label>
+                <textarea class="form-control" rows="3" placeholder="Descrever" x-model="complementoGlaucoma.anamnese" @input="salvarComplementoGlaucoma()"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 8px;">
+                <label class="control-label" style="display: block;">Paciente realizou tratamento prévio ou está em tratamento da doença</label>
+                <button type="button" class="btn btn-sm glauc-sn" :class="complementoGlaucoma.tratamentoPrevio === true ? 'btn-success' : 'btn-default'"
+                    @click="definirSimNaoGlaucoma('tratamentoPrevio', true)">Sim</button>
+                <button type="button" class="btn btn-sm glauc-sn" :class="complementoGlaucoma.tratamentoPrevio === false ? 'btn-success' : 'btn-default'"
+                    @click="definirSimNaoGlaucoma('tratamentoPrevio', false)">Não</button>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Relatar</label>
+                <textarea class="form-control" rows="3" placeholder="Descrever" x-model="complementoGlaucoma.relato"
+                    :disabled="complementoGlaucoma.tratamentoPrevio !== true" @input="salvarComplementoGlaucoma()"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="control-label" style="display: block;">O paciente é considerado incapaz?</label>
+                <button type="button" class="btn btn-sm glauc-sn" :class="complementoGlaucoma.incapaz === true ? 'btn-success' : 'btn-default'"
+                    @click="definirSimNaoGlaucoma('incapaz', true)">Sim</button>
+                <button type="button" class="btn btn-sm glauc-sn" :class="complementoGlaucoma.incapaz === false ? 'btn-success' : 'btn-default'"
+                    @click="definirSimNaoGlaucoma('incapaz', false)">Não</button>
+            </div>
+
+        </form><br>
     </div>
 </div>

@@ -24,8 +24,11 @@
                     <ul class="sub-menu" style="display: block">
 
                         @if ((auth()->guard('rpclinica')->user()->cd_profissional)  && auth()->guard('rpclinica')->user()->profissional)
-                            <li class="{{ cssRouteMenu('perfil.profissional') }}">
+                            {{-- <li class="{{ cssRouteMenu('perfil.profissional') }}">
                                 <a href="{{ route('perfil-profi.listar') }}">Perfil profissional</a>
+                            </li> --}}
+                            <li class="{{ cssRouteMenu('config-consulta.listar') }}">
+                                <a href="{{ route('config-consulta.listar') }}">Configurações da consulta</a>
                             </li>
                         @endif
 

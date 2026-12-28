@@ -46,6 +46,33 @@ class ProntuarioMapeamentoRetina extends Model
         return $this->belongsTo('App\Model\rpclinica\Agendamento', 'cd_agendamento', 'cd_agendamento');
     }
 
+    /**
+     * Linhas para impressão: [rótulo, olho direito, olho esquerdo].
+     * Segue o modo da tela (simplificado = um resultado por olho; completo = por estrutura)
+     * e só traz as linhas com algum valor.
+     */
+    function linhasImpressao(): array
+    {
+        $campos = $this->sn_simplificado === 'S'
+            ? ['Resultado' => ['od', 'oe']]
+            : [
+                'Vítreo' => ['vitreo_od', 'vitreo_oe'],
+                'Disco óptico' => ['disco_optico_od', 'disco_optico_oe'],
+                'Escavação' => ['escavacao_od', 'escavacao_oe'],
+                'Mácula' => ['macula_od', 'macula_oe'],
+                'Vasos' => ['vasos_od', 'vasos_oe'],
+                'Retina' => ['retina_od', 'retina_oe'],
+                'Hipótese diagnóstica' => ['hip_diag_od', 'hip_diag_oe'],
+            ];
+        $preenchido = function ($v) { return $v !== null && trim((string) $v) !== ''; };
+        $linhas = [];
+        foreach ($campos as $rotulo => [$colOd, $colOe]) {
+            if ($preenchido($this->{$colOd}) || $preenchido($this->{$colOe})) {
+                $linhas[] = [$rotulo, $this->{$colOd}, $this->{$colOe}];
+            }
+        }
+        return $linhas;
+    }
 
 
 }
