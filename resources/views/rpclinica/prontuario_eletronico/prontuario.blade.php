@@ -103,6 +103,143 @@
             overflow-y: auto;
         }
 
+        /* ---------- Histórico de atendimentos (coluna da direita) ---------- */
+        .prontuario-historico .historico-vazio {
+            font-style: italic;
+            margin: 0;
+        }
+
+        .prontuario-historico .historico-item {
+            position: relative;
+            background: #fbfbfb;
+            border: 1px solid #eee;
+            border-left: 3px solid #dbf5f3;
+            border-radius: 6px;
+            padding: 4px 26px 4px 8px;
+            margin-bottom: 5px;
+            line-height: 1.25;
+        }
+
+        .prontuario-historico .historico-abrir {
+            position: absolute;
+            top: 4px;
+            right: 8px;
+            color: #009688;
+            font-size: 13px;
+        }
+
+        .prontuario-historico .historico-abrir:hover {
+            color: #00796b;
+        }
+
+        .prontuario-historico .historico-data {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .prontuario-historico .historico-codigo,
+        .prontuario-historico .historico-profissional {
+            font-size: 12px;
+            color: #6b7280;
+            word-break: break-word;
+        }
+
+        /* Nome longo: corta com "..." em vez de quebrar a linha (nome completo no title) */
+        .prontuario-historico .historico-profissional {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: normal;
+        }
+
+        .prontuario-historico .historico-situacao {
+            display: inline-block;
+            margin-top: 0;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Cabeçalho compacto numa linha (o tema fixa .modal-header em 55px com overflow hidden) */
+        .modal-historico-atendimento .modal-header {
+            height: auto;
+            min-height: 0;
+            overflow: visible;
+            padding: 12px 20px 10px 20px;
+            border-bottom: 1px solid #eee !important;
+        }
+
+        .modal-historico-atendimento .modal-header .close {
+            margin-top: 0;
+        }
+
+        .modal-historico-atendimento .modal-title {
+            font-size: 15px;
+            line-height: 1.2;
+            padding-right: 20px;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-info {
+            display: block;
+            margin-top: 0;
+            line-height: 1.2;
+            font-size: 13px;
+            font-weight: normal;
+            color: #6b7280;
+        }
+
+        .modal-historico-atendimento .modal-header+.modal-body {
+            padding-top: 12px;
+        }
+
+        .modal-historico-atendimento .modal-body {
+            max-height: calc(100vh - 220px);
+            overflow-y: auto;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-grupo {
+            margin: 18px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #dbf5f3;
+            color: #009688;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-grupo:first-child {
+            margin-top: 0;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-bloco {
+            margin-bottom: 14px;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-titulo {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-titulo {
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-imprimir {
+            position: absolute;
+            top: 0;
+            right: 4px;
+            color: #009688;
+            font-size: 14px;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-imprimir:hover {
+            color: #00796b;
+        }
+
+        .modal-historico-atendimento .historico-atendimento-corpo .table {
+            margin-bottom: 0;
+        }
+
         .prontuario-conteudo {
             position: fixed;
             top: calc(60px + var(--prontuario-title-h, 125px));
@@ -596,7 +733,7 @@
             max-width: calc(100% - 20px);
         }
 
-   
+
 
         .modal-impressao-documentos .modal-header {
             text-align: center;
@@ -622,7 +759,7 @@
 
         .modal-impressao-documentos .impressao-aviso {
             background: #f1f3f5;
-            border-radius: 6px;
+
             padding: 12px 16px;
             color: #4b5563;
             font-size: 13px;
@@ -687,6 +824,140 @@
         .modal-impressao-documentos .impressao-botao:focus {
             background: #1e40af;
             border-color: #1e40af;
+        }
+
+        /* Modal "Trocar o tipo de consulta?" (troca de perfil no select da barra lateral) */
+        .modal-trocar-perfil {
+            width: 455px;
+            max-width: calc(100% - 20px);
+        }
+
+
+
+        /* ---------- Modal "Finalizar depois" ---------- */
+        .modal-finalizar-depois {
+            width: 420px;
+            max-width: calc(100% - 20px);
+        }
+
+        .modal-finalizar-depois .modal-header {
+            height: auto;
+            text-align: center;
+            padding: 20px 25px 4px 25px;
+        }
+
+        .modal-finalizar-depois .modal-title {
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .modal-finalizar-depois .finalizar-depois-subtitulo {
+            margin: 4px 0 0;
+            color: #4b5563;
+            font-size: 13px;
+        }
+
+        .modal-finalizar-depois .modal-header+.modal-body {
+            padding: 16px 25px 6px 25px;
+        }
+
+        .modal-finalizar-depois .finalizar-depois-opcao {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 6px;
+            font-weight: normal;
+            font-size: 13px;
+            color: #111827;
+            cursor: pointer;
+        }
+
+        .modal-finalizar-depois .finalizar-depois-opcao input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        /* Botões centralizados */
+        .modal-finalizar-depois .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px 20px 25px;
+            border-top: 0;
+        }
+
+        /* clearfix do Bootstrap viraria item do flex e desalinharia os botões */
+        .modal-finalizar-depois .modal-footer:before,
+        .modal-finalizar-depois .modal-footer:after {
+            display: none;
+        }
+
+        /* Confirmar (esquerda) e Cancelar consulta (direita) com a mesma largura */
+        .modal-finalizar-depois .modal-footer .btn {
+            width: 150px;
+            margin: 0;
+            height: 26px;
+            padding: 0 10px;
+            font-size: 13px;
+            line-height: 24px;
+        }
+
+        .modal-trocar-perfil .modal-header {
+            text-align: center;
+            border-bottom: 0;
+            padding: 22px 25px 4px 25px;
+        }
+
+        .modal-trocar-perfil .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .modal-trocar-perfil .modal-body {
+            padding: 4px 25px 0 25px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .modal-trocar-perfil .modal-footer {
+            border-top: 0;
+            padding: 20px 25px 20px 25px;
+        }
+
+        .modal-trocar-perfil .trocar-perfil-cancelar {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            color: #111827;
+            padding: 8px 16px;
+        }
+
+        .modal-trocar-perfil .trocar-perfil-cancelar:hover,
+        .modal-trocar-perfil .trocar-perfil-cancelar:focus {
+            background: #f9fafb;
+        }
+
+        .modal-trocar-perfil .trocar-perfil-confirmar {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: 600;
+            padding: 8px 16px;
+            margin-left: 8px;
+        }
+
+        .modal-trocar-perfil .trocar-perfil-confirmar:hover,
+        .modal-trocar-perfil .trocar-perfil-confirmar:focus {
+            background: #1e40af;
+            border-color: #1e40af;
+            color: #fff;
         }
 
         /* Botões do topo, da direita para a esquerda: Finalizar, Imprimir, Status */
@@ -804,6 +1075,11 @@
             outline: none;
             color: inherit;
         }
+        .checkout__summary tbody td {
+            padding: 0.10em 0;
+            font-weight: 700;
+            font-size: 1em;
+        }
     </style>
 
     <div x-data="appProntuario({{ $agendamento }})">
@@ -818,31 +1094,32 @@
             <div class="checkout__order">
                 <div class="checkout__order-inner">
                     <table class="checkout__summary">
-                        <thead>
-                            <tr>
-                                <th>Prontuário </th>
-                                <th>23565</th>
-                            </tr>
-                        </thead>
 
                         <tbody>
                             <tr>
-                                <td colspan="2" style="text-align: -webkit-left;"> <span>Paciente:</span> xxxx</td>
+                                <td colspan="2" style="text-align: -webkit-left;"> &nbsp;</td>
                             </tr>
                             <tr>
-                                <td colspan="2" style="text-align: -webkit-left;"> <span>Atendimento:</span> xxxx</td>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Prontuário:</span>  <b x-html="dadosAgendamento.paciente.cd_paciente"></b> </td>
                             </tr>
                             <tr>
-                                <td colspan="2" style="text-align: -webkit-left;"> <span>Profissional:</span> xxxx</td>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Paciente:</span> <b x-html="dadosAgendamento.paciente.nm_paciente"></b></td>
                             </tr>
                             <tr>
-                                <td colspan="2" style="text-align: -webkit-left;"> <span>Data Atend.:</span> xxxx</td>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Atendimento:</span> <b x-html="dadosAgendamento.cd_agendamento ?? ''"></b></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Profissional:</span> <b x-html="dadosAgendamento.profissional.nm_profissional ?? ''"></b></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: -webkit-left;"> <span>Data Atend.:</span> <b x-text="formatarData(dadosAgendamento.dt_agenda)"></b></td>
                             </tr>
                         </tbody>
                     </table>
-                    <a href="javascript:void(0);" class="btn btn-default checkout__cancel"><i class="fa fa-print"></i>
-                        Imprimir</a>
-                    <a href="javascript:void(0);" class="btn btn-success"><i class="fa fa-check"></i> Finalizar</a>
+                    {{-- <a href="javascript:void(0);" class="btn btn-default checkout__cancel"><i class="fa fa-print"></i>
+                        Imprimir</a> --}}
+                    <a href="javascript:void(0);" x-on:click="finalizarConsulta" class="btn btn-success"><i class="fa fa-check"></i> Finalizar</a>
+                    <a href="javascript:void(0);" x-on:click="abrirFinalizarDepois()" class="btn btn-default"><i class="fa fa-clock-o"></i> Finalizar depois</a>
                     <a href="javascript:void(0);" class="checkout__close checkout__cancel"><i
                             class="icon fa fa-times"></i>Close</a>
                 </div>
@@ -910,9 +1187,10 @@
                             <h3 class="panel-title">Consulta</h3>
                         </div>
                         <div class="panel-body">
-                            {{-- perfilSelecionado: carregar() preenche com o perfil sn_padrao = 'S'; trocar atualiza os blocos do menu --}}
+                            {{-- perfilSelecionado: carregar() preenche com o perfil sn_padrao = 'S'.
+                                 Trocar pede confirmação (modal-trocar-perfil) antes de atualizar os blocos do menu --}}
                             <select class="form-control" style="width: 100%;" x-model="perfilSelecionado"
-                                x-on:change="aplicarPerfilSelecionado()">
+                                x-on:change="pedirTrocaPerfil()">
                                 <template x-for="perfil in (tabelas.perfilPersonalizado.length ? tabelas.perfilPersonalizado : [{ cd_pronturario_perfil: '', nm_perfil: 'Personalizada' }])"
                                     :key="perfil.cd_pronturario_perfil">
                                     <option :value="perfil.cd_pronturario_perfil" x-text="perfil.nm_perfil"></option>
@@ -1080,7 +1358,23 @@
                             <h3 class="panel-title">Historico</h3>
                         </div>
                         <div class="panel-body">
+                            <template x-if="!historicoGeral.length">
+                                <p class="text-muted historico-vazio">Nenhum atendimento anterior.</p>
+                            </template>
 
+                            <template x-for="item in historicoGeral" :key="item.cd_agendamento">
+                                <div class="historico-item">
+                                    <a href="javascript:void(0);" class="historico-abrir" title="Ver atendimento"
+                                        x-on:click="abrirHistoricoAtendimento(item)">
+                                        <span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>
+                                    </a>
+                                    <div class="historico-data" x-text="   'Atd.: ' + item.cd_agendamento + ' - ' + formatarData(item.dt_agenda)"></div>
+                                    <div class="historico-profissional" style="text-transform: capitalize;" x-text="(item.profissional?.nm_profissional ?? '—').toLowerCase()" x-bind:title="item.profissional?.nm_profissional ?? ''"></div>
+                                    <span class="historico-situacao" style="padding-right: 5px;"
+                                        x-bind:style="'color: ' + (item.situacao?.color ?? '#6b7280')"
+                                        x-html="(item.situacao?.icone ?? '') + ' ' + (item.situacao?.nm_situacao ?? '')"></span>
+                                </div>
+                            </template>
                         </div>
                     </div>
                 </div>
@@ -1088,7 +1382,63 @@
         </div>
 
 
-        {{-- modal Imprimir Documentos --}} 
+        {{-- modal Trocar o tipo de consulta (troca de perfil no select da barra lateral) --}}
+        {{-- modal Finalizar depois: sair do prontuário sem finalizar a consulta --}}
+        <div class="modal fade" id="modal-finalizar-depois" tabindex="-1" role="dialog"
+            aria-labelledby="titulo-finalizar-depois" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-finalizar-depois">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span
+                                aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="titulo-finalizar-depois">Finalizar depois</h4>
+                        <p class="finalizar-depois-subtitulo">Selecione uma situação para essa consulta</p>
+                    </div>
+                    <div class="modal-body">
+                        <template x-for="opcao in opcoesFinalizarDepois" :key="opcao.acao">
+                            <label class="finalizar-depois-opcao">
+                                <input type="radio" name="finalizar_depois_acao" x-bind:value="opcao.acao"
+                                    x-model="finalizarDepoisAcao">
+                                <span x-text="opcao.titulo"></span>
+                            </label>
+                        </template>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" x-bind:disabled="salvandoFinalizarDepois"
+                            x-on:click="confirmarFinalizarDepois()">
+                            <i class="fa fa-circle-o-notch fa-spin" x-show="salvandoFinalizarDepois"></i>
+                            Confirmar
+                        </button>
+                        <button type="button" class="btn btn-danger" x-bind:disabled="salvandoFinalizarDepois"
+                            x-on:click="cancelarConsultaFinalizarDepois()">Cancelar consulta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modal-trocar-perfil" tabindex="-1" role="dialog" aria-labelledby="titulo-trocar-perfil"
+            aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-trocar-perfil">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span
+                                aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="titulo-trocar-perfil">Trocar o tipo de consulta?</h4>
+                    </div>
+                    <div class="modal-body">
+                        A lista de fichas volta ao padrão do novo tipo de consulta: a ficha que você abriu e ainda não
+                        preencheu será oculta. Os dados já preenchidos continuam salvos.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success"
+                            x-on:click="confirmarTrocaPerfil()">Trocar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- modal Imprimir Documentos --}}
         <div class="modal fade" id="modal-imprimir-documentos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true" style="display: none;">
             <div class="modal-dialog modal-impressao-documentos">
@@ -1145,6 +1495,51 @@
 
 
         {{-- modal Historico --}}
+        {{-- Histórico: conteúdo completo de um atendimento anterior (Registro de atendimento clínico em PDF) --}}
+        <div class="modal fade modal-historico-atendimento" id="modal-historico-atendimento" tabindex="-1" role="dialog"
+            aria-labelledby="titulo-historico-atendimento" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span
+                                aria-hidden="true">×</span></button>
+                        <h4 class="modal-title" id="titulo-historico-atendimento">
+                            <span x-text="'Atendimento ' + (historicoAtendimento?.cd_agendamento ?? '')"></span>
+                            <small x-text="formatarData(historicoAtendimento?.dt_agenda)"></small>
+                            <span class="historico-atendimento-info">
+                                <span style="text-transform: capitalize;"
+                                    x-text="(historicoAtendimento?.profissional?.nm_profissional ?? '—').toLowerCase()"></span>
+                                <template x-if="historicoAtendimento?.situacao">
+                                    <span>
+                                        &middot;
+                                        <span x-bind:style="'font-weight: 600; color: ' + (historicoAtendimento.situacao.color ?? '#6b7280')"
+                                            x-html="(historicoAtendimento.situacao.icone ?? '') + ' ' + (historicoAtendimento.situacao.nm_situacao ?? '')"></span>
+                                    </span>
+                                </template>
+                            </span>
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <template x-if="historicoAtendimentoCarregando">
+                            <div class="text-center text-muted" style="padding: 30px 0;">
+                                <i class="fa fa-circle-o-notch fa-spin"></i> Carregando atendimento...
+                            </div>
+                        </template>
+                        <template x-if="!historicoAtendimentoCarregando">
+                            <div x-html="historicoAtendimentoHtml"></div>
+                        </template>
+                    </div>
+                    <div class="modal-footer">
+                        <a class="btn btn-default" x-bind:href="historicoAtendimentoUrl" target="_blank"
+                            x-show="historicoAtendimentoUrl">
+                            <i class="fa fa-print"></i> Imprimir registro do atendimento
+                        </a>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="modal fade modal-historico" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
             aria-hidden="true" style="display: none;">
             <div class="modal-dialog modal-lg">
@@ -1634,9 +2029,14 @@
             function ajustarHistorico() {
                 if (!col || !painel) return;
                 var rect = col.getBoundingClientRect();
-                painel.style.width = (rect.width - 5) + 'px';
-                painel.style.maxWidth = (rect.width - 5) + 'px';
-                painel.style.right = (document.documentElement.clientWidth - rect.right) + 'px';
+                var larguraTela = document.documentElement.clientWidth;
+                // A coluna pode passar da borda da tela (margem negativa da .row);
+                // limita o painel à área visível para não cortar o lado direito.
+                var direita = Math.min(rect.right, larguraTela - 5);
+                var largura = direita - rect.left - 5;
+                painel.style.width = largura + 'px';
+                painel.style.maxWidth = largura + 'px';
+                painel.style.right = (larguraTela - direita) + 'px';
             }
 
             ajustarHistorico();

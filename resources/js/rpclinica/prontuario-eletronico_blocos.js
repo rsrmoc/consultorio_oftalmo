@@ -90,6 +90,11 @@ Alpine.data('appProntuario', (agendamento) => ({
     Paciente: agendamento.cd_paciente,
     historicoModalHtml: '',
     historicoModalTitle: '',
+    historicoGeral: [],
+    historicoAtendimento: null,
+    historicoAtendimentoUrl: '',
+    historicoAtendimentoHtml: '',
+    historicoAtendimentoCarregando: false,
     tabelas: {
         antecedentes: [],
         cirurgias: [],
@@ -110,6 +115,21 @@ Alpine.data('appProntuario', (agendamento) => ({
         perfilPersonalizado: [],
     },
     perfilSelecionado: '',
+    // Perfil com o menu aplicado e o escolhido no select aguardando a confirmação (modal-trocar-perfil)
+    perfilAplicado: '',
+    perfilPendente: '',
+    finalizandoConsulta: false,
+    // Modal "Finalizar depois" (sair do prontuário sem finalizar a consulta)
+    opcoesFinalizarDepois: [
+        { acao: 'dilatando', titulo: 'Paciente dilatando' },
+        { acao: 'exame', titulo: 'Paciente em exames' },
+        { acao: 'liberar', titulo: 'Liberar paciente e finalizar consulta depois' },
+        { acao: 'manter', titulo: 'Sair e manter consulta em andamento' },
+    ],
+    finalizarDepoisAcao: 'manter',
+    salvandoFinalizarDepois: false,
+    saidaDestino: null,   // link que o usuário clicou (vai para lá depois de confirmar)
+    saidaLiberada: false, // true quando a saída já foi tratada: não intercepta mais nem avisa ao fechar a aba
     antecedenteBusca: '',
     antecedenteAberto: false,
     antecedenteId: null,
@@ -308,6 +328,119 @@ Alpine.data('appProntuario', (agendamento) => ({
       new Set(Object.values(ESTADO_DOS_BLOCOS).flat().filter((chave) => !chave.startsWith('prontuario.')))
         .forEach((chave) => { this.estadoInicialBlocos[chave] = JSON.parse(JSON.stringify(this[chave])); });
       this.carregar();
+      this.monitorarSaidaProntuario();
+    },
+
+    consultaFinalizada() {
+        return this.dadosAgendamento?.sn_finalizado === 'S';
+    },
+
+    // Sair do prontuário sem finalizar: links que saem da página abrem o modal "Finalizar depois";
+    // fechar/recarregar a aba mostra o aviso padrão do navegador (ele não permite modal próprio)
+    monitorarSaidaProntuario() {
+        document.addEventListener('click', (e) => {
+            if (this.saidaLiberada || this.consultaFinalizada()) return;
+            if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+            const link = e.target.closest('a[href]');
+            if (!link || link.closest('.modal')) return;
+            if (link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-toggle')) return;
+
+            const href = (link.getAttribute('href') || '').trim();
+            if (!href || href.startsWith('#') || href.toLowerCase().startsWith('javascript:')) return;
+
+            const destino = new URL(link.href, window.location.href);
+            if (!['http:', 'https:'].includes(destino.protocol)) return;
+            // só muda o #: continua na página
+            if (destino.origin === window.location.origin && destino.pathname === window.location.pathname
+                && destino.search === window.location.search) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            this.abrirFinalizarDepois(destino.href);
+        }, true);
+
+        window.addEventListener('beforeunload', (e) => {
+            if (this.saidaLiberada || this.consultaFinalizada()) return;
+            e.preventDefault();
+            e.returnValue = '';
+        });
+    },
+
+    abrirFinalizarDepois(destino = null) {
+        if (this.consultaFinalizada()) {
+            toastr['info']('Esta consulta já foi finalizada.', 'Aviso');
+            return;
+        }
+        this.saidaDestino = destino;
+        this.finalizarDepoisAcao = 'manter';
+        // fecha o painel "Finalizar atendimento", se estiver aberto
+        document.querySelectorAll('.checkout--active').forEach((el) => el.classList.remove('checkout--active'));
+        $('#modal-finalizar-depois').modal('show');
+    },
+
+    // Grava a opção escolhida e sai: para o link clicado ou, pelo botão, para a lista de prontuários
+    enviarFinalizarDepois(acao) {
+        if (this.salvandoFinalizarDepois) return Promise.resolve();
+        this.salvandoFinalizarDepois = true;
+        return axios.post(`/rpclinica/json/prontuario-eletronico-finalizar-depois/${this.Agendamento}`, { acao })
+            .then((res) => {
+                toastr['success'](res.data?.message ?? 'Situação atualizada.', 'Sucesso');
+                this.saidaLiberada = true;
+                $('#modal-finalizar-depois').modal('hide');
+                window.location.href = this.saidaDestino || res.data?.redirect || '/rpclinica/lista-prontuario';
+            })
+            .catch((err) => {
+                this.salvandoFinalizarDepois = false;
+                toastr['error'](err.response?.data?.message ?? 'Não foi possível atualizar a situação da consulta.', 'Erro');
+            });
+    },
+
+    confirmarFinalizarDepois() {
+        if (!this.finalizarDepoisAcao) {
+            toastr['warning']('Selecione uma opção.', 'Aviso');
+            return;
+        }
+
+        // Liberar o paciente exige o CID (o servidor também valida)
+        if (this.finalizarDepoisAcao === 'liberar' && !(this.prontuario.cids || []).length) {
+            const modal = $('#modal-finalizar-depois');
+            // fecha o modal antes do Swal (o foco do modal do Bootstrap atrapalha o Swal) e reabre depois
+            modal.modal('hide');
+            Swal.fire({
+                title: 'CID obrigatório',
+                text: 'Não é permitido liberar o paciente sem informar o CID. Informe ao menos um CID antes de liberar.',
+                icon: 'warning',
+                confirmButtonColor: '#22BAA0',
+                confirmButtonText: 'Ok'
+            }).then(() => modal.modal('show'));
+            return;
+        }
+
+        this.enviarFinalizarDepois(this.finalizarDepoisAcao);
+    },
+
+    cancelarConsultaFinalizarDepois() {
+        if (this.salvandoFinalizarDepois) return;
+        const modal = $('#modal-finalizar-depois');
+        // fecha o modal antes do Swal (o foco do modal do Bootstrap atrapalha os botões do Swal)
+        modal.modal('hide');
+        Swal.fire({
+            title: 'Cancelar consulta',
+            text: 'Tem certeza que deseja cancelar esta consulta? O atendimento não poderá mais ser aberto.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6b7280',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim, cancelar'
+        }).then((result) => {
+            if (!result.isConfirmed) {
+                modal.modal('show');
+                return;
+            }
+            this.enviarFinalizarDepois('cancelar');
+        });
     },
 
     selecionarAcuidade(bloco, campo, valor) {
@@ -4167,8 +4300,24 @@ Alpine.data('appProntuario', (agendamento) => ({
         return !this.temPerfil || !!(subitem.itens_perfil && subitem.itens_perfil.id_menu_item) || !!subitem.preenchido;
     },
 
+    // Troca no select: o select volta ao perfil atual até o usuário confirmar no modal "Trocar o tipo de consulta?"
+    pedirTrocaPerfil() {
+        if (String(this.perfilSelecionado) === String(this.perfilAplicado)) return;
+        this.perfilPendente = this.perfilSelecionado;
+        this.perfilSelecionado = this.perfilAplicado;
+        $('#modal-trocar-perfil').modal('show');
+    },
+
+    confirmarTrocaPerfil() {
+        this.perfilSelecionado = this.perfilPendente;
+        this.perfilPendente = '';
+        this.aplicarPerfilSelecionado();
+        $('#modal-trocar-perfil').modal('hide');
+    },
+
     // Troca de perfil: marca em cada item do menu se ele faz parte do perfil e mostra/esconde os blocos
     aplicarPerfilSelecionado() {
+        this.perfilAplicado = this.perfilSelecionado;
         const perfil = this.tabelas.perfilPersonalizado
             .find((p) => String(p.cd_pronturario_perfil) === String(this.perfilSelecionado));
         const itensPerfil = new Set((perfil?.itens ?? []).map((item) => String(item.id_menu_item)));
@@ -4189,6 +4338,7 @@ Alpine.data('appProntuario', (agendamento) => ({
         var inicioCarregamento = Date.now();
         axios.get(`/rpclinica/json/json-prontuario-eletronico/${this.Agendamento}`)
             .then((res) => {
+                this.historicoGeral = res.data.historico ?? [];
                 this.tabelas.perfilPersonalizado = res.data.perfil_personalizado ?? [];
                 // Seleciona o perfil padrão (sn_padrao = 'S') depois que as opções do select forem criadas
                 const perfilPadrao = this.tabelas.perfilPersonalizado.find((perfil) => perfil.sn_padrao == 'S')
@@ -4623,6 +4773,7 @@ Alpine.data('appProntuario', (agendamento) => ({
                 }
                 this.menu_prontuario = res.data.menu ?? [];
                 console.log(this.menu_prontuario);
+                console.log(this.dadosAgendamento);
             })
             .catch((err) => {
                 //console.error(err);
@@ -4686,7 +4837,40 @@ Alpine.data('appProntuario', (agendamento) => ({
 
     },
 
-    // Abre o PDF do documento em uma nova aba
+    // Histórico (coluna da direita): mostra num modal todos os blocos preenchidos de um atendimento anterior
+    // (mesmo conteúdo do modalHistorico de cada bloco, filtrado pelo atendimento)
+    abrirHistoricoAtendimento(item) {
+        if (!item?.cd_agendamento) return;
+        const cdAgendamento = item.cd_agendamento;
+        this.historicoAtendimento = item;
+        this.historicoAtendimentoUrl = `/rpclinica/json/prontuario-eletronico-impressao/registro_atendimento_clinico/${cdAgendamento}`;
+        this.historicoAtendimentoHtml = '';
+        this.historicoAtendimentoCarregando = true;
+
+        const modal = $('#modal-historico-atendimento');
+        modal.off('hidden.bs.modal.historico').on('hidden.bs.modal.historico', () => {
+            this.historicoAtendimentoHtml = '';
+        });
+        modal.modal('show');
+
+        axios.get(`/rpclinica/json/prontuario-eletronico-historico-atendimento/${cdAgendamento}`)
+            .then((res) => {
+                // ignora a resposta se o usuário já abriu outro atendimento
+                if (this.historicoAtendimento?.cd_agendamento !== cdAgendamento) return;
+                this.historicoAtendimentoHtml = res.data.conteudo;
+            })
+            .catch((err) => {
+                if (this.historicoAtendimento?.cd_agendamento !== cdAgendamento) return;
+                this.historicoAtendimentoHtml = '<p class="text-danger">Não foi possível carregar o atendimento.</p>';
+                toastr['error'](err.response?.data?.message ?? 'Erro ao carregar o atendimento.', 'Erro');
+            })
+            .finally(() => {
+                if (this.historicoAtendimento?.cd_agendamento === cdAgendamento) {
+                    this.historicoAtendimentoCarregando = false;
+                }
+            });
+    },
+
     impressaoDocumentos(tipo) {
         window.open(`/rpclinica/json/prontuario-eletronico-impressao/${tipo}/${this.Agendamento}`, '_blank');
     },
@@ -4778,7 +4962,49 @@ Alpine.data('appProntuario', (agendamento) => ({
         });
     },
 
+    finalizarConsulta() {
+        if (this.finalizandoConsulta) return;
 
+        // CID é obrigatório (o servidor também valida)
+        if (!(this.prontuario.cids || []).length) {
+            return Swal.fire({
+                title: 'CID obrigatório',
+                text: 'Informe ao menos um CID antes de finalizar a consulta.',
+                icon: 'warning',
+                confirmButtonColor: '#22BAA0',
+                confirmButtonText: 'Ok'
+            });
+        }
+
+        return Swal.fire({
+            title: 'Finalizar consulta',
+            text: 'Tem certeza que deseja finalizar esta consulta?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim, finalizar'
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            this.finalizandoConsulta = true;
+            return axios.post(`/rpclinica/json/prontuario-eletronico-finalizar/${this.Agendamento}`)
+                .then((res) => {
+                    toastr['success'](res.data?.message ?? 'Consulta finalizada com sucesso!', 'Sucesso');
+                    if (res.data?.redirect) {
+                        this.saidaLiberada = true; // consulta finalizada: sai sem o modal "Finalizar depois"
+                        window.location.href = res.data.redirect;
+                    } else {
+                        this.finalizandoConsulta = false;
+                    }
+                })
+                .catch((err) => {
+                    this.finalizandoConsulta = false;
+                    toastr['error'](err.response?.data?.message ?? 'Não foi possível finalizar a consulta.', 'Erro');
+                });
+        });
+    }
 
 
 }));

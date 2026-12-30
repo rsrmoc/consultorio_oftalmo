@@ -314,7 +314,7 @@
                 <li class="{{ cssRouteMenu('pre.exame') }}">
                     <a href="{{ route('pre-exame.listar') }}" class="waves-effect waves-button ">
                         <span class="menu-icon fa fa-file-text-o" style="font-size: 18px;"></span>
-                        <p>Pre Exames </p>
+                        <p>Pré-consulta </p>
                     </a>
                 </li>
             @endif

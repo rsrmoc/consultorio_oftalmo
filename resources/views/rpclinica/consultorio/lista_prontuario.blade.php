@@ -203,7 +203,7 @@
         <div id="main-wrapper">
             <div class="col-md-12 ">
                 <div class="panel panel-white">
-                    <div class="panel-body">
+                    <div class="panel-body" style="padding: 15px;">
 
                         <div x-show="loadingModal">
                             <p class="text-center">
@@ -225,12 +225,7 @@
                             <!-- Nav tabs -->
                             <ul class="nav nav-tabs nav-justified" role="tablist">
 
-                                <li role="presentation" class="active"><a href="#tabConsultorio" role="tab"
-                                        data-toggle="tab" id="buttonTabAgendamentos"><i class="fa fa-stethoscope"></i>
-                                        Consultório</a></li>
-  
-                                <li role="presentation"><a href="#tabPesquisa" role="tab" data-toggle="tab"> <i
-                                            class="fa fa-search-plus"></i> Pesquisar Paciente </a></li>
+
 
                                 <!-- Tab panes -->
                                 <div class="tab-content">
@@ -245,29 +240,29 @@
                                                 <div id="calendar"></div>
                                                 <input type="hidden" name="data" id="data-input" />
                                                 <input type="hidden" name="tela" value="consultorio" />
- 
- 
+
+
                                                 <div class="form-data" style="margin-bottom: 16px; margin-top: 15px;">
                                                     <select id="select-status" class="form-control"
                                                         style="width: 100%; z-index: 5000" name="status" required>
                                                         <option value="">Todas Situações</option>
                                                         <option value="A">Abertos</option>
                                                         <option value="F">Finalizados</option>
-                                                         
+
                                                     </select>
                                                 </div>
- 
+
                                                 <div class="form-data" style="margin-bottom: 16px">
                                                     <select id="select-prof" class="form-control"
                                                         style="width: 100%; z-index: 5000" name="prof" required>
-                                                        <option value="agenda">Todos Profissionais</option> 
+                                                        <option value="agenda">Todos Profissionais</option>
                                                     </select>
                                                 </div>
 
                                                 <div class="form-data" style="margin-bottom: 16px">
                                                     <select id="select-local" class="form-control"
                                                         style="width: 100%; z-index: 5000" name="local" required>
-                                                        <option value="agenda">Todos Locais de Atendimento</option> 
+                                                        <option value="agenda">Todos Locais de Atendimento</option>
                                                     </select>
                                                 </div>
 
@@ -295,7 +290,7 @@
                                                             <th>Dt. Nascimento</th>
                                                             <th>Local Atend</th>
                                                             <th>Convênio</th>
-                                                            <th>Procedimentos</th> 
+                                                            <th>Procedimentos</th>
                                                             <th>Situação</th>
                                                         </tr>
                                                     </thead>
@@ -310,8 +305,8 @@
                                                                     <span style="font-size: 1.2em; font-style: italic;"
                                                                         class="btn btn-default btn-rounded btn-xs "
                                                                         x-on:click="clickLog(item,index)"
-                                                                        x-bind:class="(item.sn_pre_exame == true) ? 'btn-success' : ''"
-                                                                        x-html="(item.sn_atendimento=='S') ? item.cd_agendamento : '#####' "></span>
+                                                                        x-bind:class="(item.sn_atendimento=='S') ? 'btn-success' : ''"
+                                                                        x-html="(item.sn_atendimento=='S') ? item.cd_agendamento : '<span class=\'text-danger\'>#####</span>' "></span>
                                                                     <br><span style="font-weight: 400">
                                                                         <i class="fa fa-calendar"
                                                                             style="margin-right: 1px;"></i>
@@ -362,8 +357,7 @@
 
                                                                 <td>
                                                                     <template x-for="(valor, index2) in item.itens">
-                                                                        <code style=" margin-bottom: 5px;"
-                                                                            class="etapaExame">
+                                                                        <code style="   margin-bottom: 5px; margin-right: 5px; border: 1px solid #a7bef1; line-height: 23px;"  class="etapaExame">
                                                                             <span x-text="valor.exame?.nm_exame"> </span>
                                                                         </code>
                                                                     </template>
@@ -371,7 +365,7 @@
                                                                         <span> -- </span>
                                                                     </template>
                                                                 </td>
-  
+
                                                                 <td style="min-width: 80px; text-align: center; cursor: pointer;"
                                                                     x-on:click="clickHorario(item,index)">
 
@@ -406,12 +400,8 @@
                                         </div>
                                     </div>
 
-                                    <div role="tabpanel" class="tab-pane" id="tabPesquisa">
 
-                                       @include('rpclinica.consultorio.consultorio_pesquisa')
 
-                                    </div>
- 
 
                                 </div>
                             </ul>
@@ -522,22 +512,34 @@
 
                     </div>
                     <div class="modal-footer" style="text-align: center;">
-                        <template x-if="modalData.horario?.tab_situacao?.permite_atender == 'S'">
-                            <template x-if="modalData.horario.cd_profissional == PROF_LOGADO">
-                                <div>
-                                    <template x-if="modalData.horario.sn_finalizado=='S'">
-                                        <a x-bind:href="`/rpclinica/consultorio-formularios/${modalData.horario.cd_agendamento}`"
-                                            type="submit" class="btn btn-primary"><i class="fa fa-sign-in"
-                                                style="margin-right: 10px;"></i> Reabrir Consulta</a>
-                                    </template>
 
-                                    <template x-if="!modalData.horario.sn_finalizado">
-                                        <a x-bind:href="`/rpclinica/consultorio-formularios/${modalData.horario.cd_agendamento}`"
-                                            type="submit" class="btn btn-success"><i class="fa fa-stethoscope"
-                                                style="margin-right: 10px;"></i> Iniciar Consulta</a>
-                                    </template>
-                                </div>
-                            </template>
+                        <template x-if="modalData.horario?.tab_situacao?.permite_atender == 'S'">
+                            <div>
+                                <template x-if="modalData.horario.cd_profissional == PROF_LOGADO">
+                                    <div>
+                                        <template x-if="modalData.horario.sn_finalizado=='S'">
+                                            <a x-bind:href="modalData.horario.url_prontuario"
+                                                type="submit" class="btn btn-primary"><span aria-hidden="true" class="icon-share-alt" style="margin-right: 5px;"></span> Reabrir Consulta</a>
+                                        </template>
+
+                                        <template x-if="!modalData.horario.sn_finalizado">
+                                            <a x-bind:href="modalData.horario.url_prontuario"
+                                                type="submit" class="btn btn-success">  <span aria-hidden="true" style="margin-right: 5px;" class="icon-control-play"></span> Iniciar Consulta</a>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <template x-if="modalData.horario.cd_profissional != PROF_LOGADO">
+                                    <code> <i class="fa fa-exclamation-triangle" style="margin-right: 5px;"></i> O Profissional logado não tem permissão para iniciar a consulta! </code>
+                                </template>
+                            </div>
+
+                        </template>
+
+                        <template x-if="modalData.horario?.tab_situacao?.permite_atender != 'S'">
+
+                            <code> <i class="fa fa-exclamation-triangle" style="margin-right: 5px;"></i> O Profissional logado não tem permissão para iniciar a consulta! </code>
+
                         </template>
 
                         <template x-if="modalData.horario?.tab_situacao?.permite_atender == 'N'">
@@ -546,7 +548,7 @@
                     </div>
                 </div>
             </div>
-        </div> 
+        </div>
 
     </div>
 @endsection

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
 use App\Model\Support\ModelPossuiLogs;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Support\Facades\Crypt;
 class Agendamento extends Model
 {
 
@@ -14,6 +16,35 @@ class Agendamento extends Model
 
     protected $table = 'agendamento';
     protected $primaryKey = 'cd_agendamento';
+
+    /**
+     * Token criptografado (APP_KEY) do código do atendimento, para usar na URL do prontuário.
+     * Base64 "url-safe": sem "/", "+" e "=", que quebrariam a rota.
+     */
+    public static function tokenProntuario($cd_agendamento)
+    {
+        return rtrim(strtr(Crypt::encryptString((string) $cd_agendamento), '+/', '-_'), '=');
+    }
+
+    /** Devolve o código do atendimento do token, ou null se o token for inválido/alterado. */
+    public static function codigoDoTokenProntuario($token)
+    {
+        try {
+            $base64 = strtr((string) $token, '-_', '+/');
+            $base64 .= str_repeat('=', (4 - strlen($base64) % 4) % 4);
+            $codigo = Crypt::decryptString($base64);
+            return ctype_digit($codigo) ? (int) $codigo : null;
+        } catch (DecryptException $e) {
+            return null;
+        }
+    }
+
+    /** Usado com ->append('url_prontuario') nas listas que abrem o prontuário. */
+    public function getUrlProntuarioAttribute()
+    {
+        $cd_agendamento = $this->attributes['cd_agendamento'] ?? null;
+        return $cd_agendamento ? '/rpclinica/prontuario-eletronico/' . self::tokenProntuario($cd_agendamento) : null;
+    }
 
     protected $fillable = [
         'cd_agendamento',

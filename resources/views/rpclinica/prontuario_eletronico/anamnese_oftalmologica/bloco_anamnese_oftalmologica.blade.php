@@ -21,8 +21,46 @@
         </div>
     </div>
     <div class="panel-body">
-        <div class="form-group">
-             
+        @php
+            $triagemAnexos = $triagemAnexos ?? collect();
+            $triagemInformacoes = trim((string) ($agendamento->informacoes_adicionais ?? ''));
+            // mesmo card do bloco "Anotação cirúrgica"
+            $triagemCard = 'background: #fbfbfb; position: relative; border: 1px solid #eee; border-radius: 6px; padding: 10px 110px 10px 12px; margin-bottom: 10px;';
+            $triagemConteudo = 'max-height: 160px; overflow-y: auto; border-left: 3px solid #dbf5f3; padding-left: 10px; white-space: pre-line;'; // texto livre (mantém quebras)
+        @endphp
+
+        <div style="margin-left: 15px; margin-right: 15px;">
+            @if ($triagemInformacoes === '' && $triagemAnexos->isEmpty())
+                <p class="text-muted">Nenhuma informação registrada na triagem.</p>
+            @endif
+
+            @if ($triagemInformacoes !== '')
+                <div style="{{ $triagemCard }}">
+                    <span style="position: absolute; top: 10px; right: 12px; color: #009688;">Informações</span>
+                    <div style="{{ $triagemConteudo }}">{{ $triagemInformacoes }}</div>
+                </div>
+            @endif
+
+            @foreach ($triagemAnexos as $anexo)
+                @php
+                    $extensao = strtolower(pathinfo((string) $anexo->arquivo, PATHINFO_EXTENSION));
+                    $icone = $extensao === 'pdf' ? 'fa-file-pdf-o'
+                        : (in_array($extensao, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg']) ? 'fa-file-image-o' : 'fa-file-o');
+                @endphp
+                <div style="{{ $triagemCard }}">
+                    <a href="{{ url('/rpclinica/json/pre-exame-triagem-anexo/' . $anexo->id . '/arquivo') }}" target="_blank"
+                        style="position: absolute; top: 10px; right: 12px; color: #009688;" title="Abrir em nova aba">
+                        <i class="fa {{ $icone }}"></i> {{ $icone === 'fa-file-image-o' ? 'Abrir Imagem' : 'Abrir Documento' }}
+                    </a>
+                    <div style="max-height: 160px; overflow-y: auto; border-left: 3px solid #dbf5f3; padding-left: 10px;">
+                        <div style="font-weight: 600;">{{ $anexo->nm_exame ?? 'Anexo' }}</div>
+                        @if (trim((string) $anexo->obs) !== '')
+                            <div style="white-space: pre-line;">{{ trim($anexo->obs) }}</div>
+                        @endif
+                        <small class="text-muted">{{ $anexo->nm_usuario ?? $anexo->cd_usuario }} · {{ optional($anexo->created_at)->format('d/m/Y H:i') }}</small>
+                    </div>
+                </div>
+            @endforeach
         </div>
     </div>
 </div>

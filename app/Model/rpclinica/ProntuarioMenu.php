@@ -12,13 +12,14 @@ class ProntuarioMenu extends Model
     protected $fillable = [
         'id',
         'menu',
-        'order_menu',   
+        'order_menu',
+        'sn_exame',
         'created_at',
         'updated_at'
     ];
 
     public function itens() {
-        return $this->hasMany(ProntuarioMenuItens::class, 'cd_menu', 'id') 
+        return $this->hasMany(ProntuarioMenuItens::class, 'cd_menu', 'id')
         ->where('sn_ativo','S')
         ->orderBy('order_item');
     }

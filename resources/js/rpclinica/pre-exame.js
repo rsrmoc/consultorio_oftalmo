@@ -3,6 +3,7 @@ import moment from 'moment';
 
 Alpine.data('app', () => ({
     loading: false,
+    situacoes: situacoes,
     loadingModal: false,
     relacaoAtend: null,
     messageDanger: null,
@@ -10,6 +11,10 @@ Alpine.data('app', () => ({
     INDEX2: null,
     CD_ITEM: null,
     DADOS_EXAME:null,
+    DADOS_TRIAGEM:{},
+    DADOS_TRIAGEM_ANEXOS:[],
+    buttonSalvarTriagemImg: ' <i  class="fa fa-check"></i> Salvar ',
+    buttonSalvarTriagemAnot: ' <i  class="fa fa-check"></i> Salvar ',
     DADOS_ATEND:null,
     AGENDAMENTO: null,
     PROFISSIONAL: null,
@@ -92,6 +97,7 @@ Alpine.data('app', () => ({
 
     init() {
 
+
         $('#data-input').val(moment().format('YYYY-MM-DD'));
         $('#calendar').datepicker('setDate', 'YYYY-MM-DD');
         this.getAtendimentos();
@@ -142,7 +148,7 @@ Alpine.data('app', () => ({
         this.AGENDAMENTO = IdAgendamento;
         this.PROFISSIONAL = IdProfissional;
         this.INDEX = idx;
-        this.AUTO_REFRACAO = dados.auto_refracao
+        this.AUTO_REFRACAO = dados.auto_refracao ?? {};
 
 
         if(this.AUTO_REFRACAO.receita_dinamica == '1'){
@@ -211,7 +217,7 @@ Alpine.data('app', () => ({
         this.AGENDAMENTO = IdAgendamento;
         this.PROFISSIONAL = IdProfissional;
         this.INDEX = idx;
-        this.CERATOMETRIA = dados.ceratometria
+        this.CERATOMETRIA = dados.ceratometria ?? {};
     },
     storeCeratometria() {
         this.buttonSalvarCerat = " <i class='fa fa-spinner fa-spin' aria-hidden='true'></i> Salvando... ";
@@ -503,7 +509,7 @@ Alpine.data('app', () => ({
     },
 
     formatValor(valor) {
-        if(!valor) { return NULL; }
+        if(!valor) { return null; }
         return Intl.NumberFormat('pt-br', {style: 'currency', currency: 'BRL'}).format(valor).replaceAll("R$ ", "");
     },
     FormatData(data) {
@@ -514,8 +520,130 @@ Alpine.data('app', () => ({
 
         return ("0"+dia).slice(-2) + '/' + ("0"+mes).slice(-2) + '/' + ano;
 
-    }
+    },
+    modalTriagem(dados) {
+        this.DADOS_TRIAGEM = dados;
+        this.DADOS_TRIAGEM_ANEXOS = [];
+        document.getElementById('form_TRIAGEM_IMG')?.reset();
+        this.getTriagemAnexos();
+    },
+    getTriagemAnexos() {
+        const cdAgendamento = this.DADOS_TRIAGEM?.cd_agendamento;
+        if (!cdAgendamento) return;
 
+        this.loadingModal = true;
+        axios.get(`/rpclinica/json/pre-exame-triagem-anexos/${cdAgendamento}`)
+            .then((res) => {
+                // ignora a resposta se outro atendimento foi aberto nesse meio tempo
+                if (this.DADOS_TRIAGEM?.cd_agendamento === cdAgendamento) {
+                    this.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+                }
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao buscar os anexos.', 'Erro');
+            })
+            .finally(() => {
+                this.loadingModal = false;
+            });
+    },
+    storeTriagemImg() {
+        if (!this.DADOS_TRIAGEM?.cd_agendamento) {
+            return toastr['error']('Atendimento não informado!', 'Erro');
+        }
+
+        const formulario = document.getElementById('form_TRIAGEM_IMG');
+        const form = new FormData(formulario);
+
+        this.buttonSalvarTriagemImg = " <i class='fa fa-spinner fa-spin' aria-hidden='true'></i> Salvando... ";
+        axios.post(`/rpclinica/json/pre-exame-triagem-anexo/${this.DADOS_TRIAGEM.cd_agendamento}`, form)
+            .then((res) => {
+                this.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+                formulario.reset();
+                toastr['success']('Anexo salvo com sucesso!');
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao salvar o anexo.', 'Erro');
+            })
+            .finally(() => {
+                this.buttonSalvarTriagemImg = this.tempSalvar;
+            });
+    },
+    deleteTriagemImg(idAnexo) {
+        Swal.fire({
+            title: 'Confirmação',
+            text: "Tem certeza que deseja excluir esse anexo?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim'
+        })
+            .then((result) => {
+                if (!result.isConfirmed) return;
+
+                const cdAgendamento = this.DADOS_TRIAGEM?.cd_agendamento;
+                this.loadingModal = true;
+                axios.delete(`/rpclinica/json/pre-exame-triagem-anexo/${idAnexo}`)
+                    .then((res) => {
+                        if (this.DADOS_TRIAGEM?.cd_agendamento === cdAgendamento) {
+                            this.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+                        }
+                        toastr['success']('Anexo excluído com sucesso!');
+                    })
+                    .catch((err) => {
+                        toastr['error'](err.response?.data?.message ?? 'Erro ao excluir o anexo.', 'Erro');
+                    })
+                    .finally(() => {
+                        this.loadingModal = false;
+                    });
+            });
+    },
+    storeTriagemAnot() {
+        if (!this.DADOS_TRIAGEM?.cd_agendamento) {
+            return toastr['error']('Atendimento não informado!', 'Erro');
+        }
+
+        this.buttonSalvarTriagemAnot = " <i class='fa fa-spinner fa-spin' aria-hidden='true'></i> Salvando... ";
+        axios.post(`/rpclinica/json/pre-exame-informacoes-adicionais/${this.DADOS_TRIAGEM.cd_agendamento}`, {
+            informacoes_adicionais: this.DADOS_TRIAGEM.informacoes_adicionais ?? '',
+        })
+        .then((res) => {
+            this.DADOS_TRIAGEM.informacoes_adicionais = res.data.informacoes_adicionais;
+            toastr['success']('Informações salvas com sucesso!');
+        })
+        .catch((err) => {
+            toastr['error'](err.response?.data?.message ?? 'Erro ao salvar as informações.', 'Erro');
+        })
+        .finally(() => {
+            this.buttonSalvarTriagemAnot = this.tempSalvar;
+        });
+    },
+    atualizaStatus(cdSituacao) {
+        const cdAgendamento = this.DADOS_TRIAGEM?.cd_agendamento;
+        if (!cdAgendamento) {
+            return toastr['error']('Atendimento não informado!', 'Erro');
+        }
+        if (String(this.DADOS_TRIAGEM.situacao?.cd_situacao) === String(cdSituacao)) {
+            return;
+        }
+
+        this.loadingModal = true;
+        axios.post(`/rpclinica/json/pre-exame-situacao/${cdAgendamento}`, { situacao: cdSituacao })
+            .then((res) => {
+                if (this.DADOS_TRIAGEM?.cd_agendamento === cdAgendamento) {
+                    this.DADOS_TRIAGEM.situacao = res.data.situacao;
+                }
+                toastr['success']('Situação atualizada com sucesso!');
+                this.getAtendimentos();
+            })
+            .catch((err) => {
+                toastr['error'](err.response?.data?.message ?? 'Erro ao atualizar a situação.', 'Erro');
+            })
+            .finally(() => {
+                this.loadingModal = false;
+            });
+    }
 }));
 
 $(document).ready(function() {

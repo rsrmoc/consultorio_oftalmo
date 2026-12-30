@@ -6,6 +6,8 @@ use App\Bibliotecas\IaClaude;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\rpclinica\Prontuario;
 use App\Model\rpclinica\Agendamento;
+use App\Model\rpclinica\AgendamentoSituacao;
+use App\Model\rpclinica\AgendamentoSituacaoLog;
 use App\Model\rpclinica\Alergias;
 use App\Model\rpclinica\Anestesias;
 use App\Model\rpclinica\AntecedentesOftalmologicos;
@@ -24,6 +26,7 @@ use App\Model\rpclinica\ProntuarioAnotacaoCirurgica;
 use App\Model\rpclinica\ProntuarioIntercorrencia;
 use App\Model\rpclinica\ProntuarioDiagnostico;
 use App\Model\rpclinica\ProntuarioCid;
+use App\Model\rpclinica\ProntuarioTriagem;
 use App\Model\rpclinica\ProntuarioSolicitacaoCirurgias;
 use App\Model\rpclinica\ExameOftalmo;
 use App\Model\rpclinica\ProntuarioPacoteExames;
@@ -90,13 +93,79 @@ class ProntuarioEletronico extends Controller
 {
 
 
-    public function index(Request $request)
+    public function index(Request $request, $token = null)
     {
-        // echo file_get_contents('file:///C:/Users/administrator/logo_lopes.png');
-        // Empresa::where('cd_empresa', 7)->update(['logo' => base64_encode(file_get_contents('file:///C:/Users/administrator/logo_lopes.png'))]);
-        // exit;
+        // sem atendimento na URL (/prontuario-eletronico) não há prontuário para abrir
+        if (!$token) {
+            return redirect()->route('lista.prontuario');
+        }
 
-        $agendamento = Agendamento::where('cd_agendamento', 123)->with('paciente')->first();
+        // a URL traz o código criptografado (Agendamento::tokenProntuario); número puro ou token alterado = 404
+        $cd_agendamento = Agendamento::codigoDoTokenProntuario($token);
+        if (!$cd_agendamento) {
+            abort(404);
+        }
+
+        $agendamento = Agendamento::with('paciente', 'profissional','situacao')->findOrFail($cd_agendamento);
+
+        // volta para a página anterior; se ela for o próprio prontuário (ou não houver), vai para a lista
+        $voltarComErro = function ($mensagem) use ($request) {
+            $anterior = url()->previous();
+            $destino = ($anterior && $anterior !== $request->fullUrl() && !str_contains($anterior, '/prontuario-eletronico/'))
+                ? $anterior
+                : route('lista.prontuario');
+
+            return redirect($destino)->with('error', $mensagem);
+        };
+
+        // só o profissional do atendimento abre o prontuário,
+        // exceto usuário liberado para todos os agendamentos (sn_todos_agendamentos = 'S')
+        $usuario = $request->user();
+        $cd_profissional_usuario = $usuario->cd_profissional;
+        $todosAgendamentos = $usuario->sn_todos_agendamentos == 'S';
+        $mesmoProfissional = $cd_profissional_usuario && (string) $cd_profissional_usuario === (string) $agendamento->cd_profissional;
+        if (!$todosAgendamentos && !$mesmoProfissional) {
+            return $voltarComErro('Você não tem permissão para acessar esse atendimento.');
+        }
+
+        // só atende quando a situação do atendimento está configurada com permite_atender = 'S'
+        // ("situacao" é coluna e relação: getRelation pega o objeto da tabela agendamento_situacao)
+        if (optional($agendamento->getRelation('situacao'))->permite_atender != 'S') {
+            return $voltarComErro('Pelas configurações do sistema, esse status de atendimento não é permitido.');
+        }
+
+        // ao abrir o prontuário, o atendimento passa para a situação "em atendimento" (em_atend = 'S')
+        if (optional($agendamento->getRelation('situacao'))->em_atend != 'S') {
+
+            $situacao = AgendamentoSituacao::where('em_atend', 'S')->first();
+            if (empty($situacao)) {
+                return $voltarComErro('Situação de atendimento não configurada no sistema!');
+            }
+
+            $dados = ['situacao' => $situacao->cd_situacao];
+            // mantém o início original ao reabrir uma consulta
+            if (empty($agendamento->dt_inicio)) {
+                $dados['dt_inicio'] = date('Y-m-d H:i');
+                $dados['usuario_inicio'] = $usuario->cd_usuario;
+            }
+            // não troca o profissional do atendimento (usuário com sn_todos_agendamentos pode abrir de outro profissional)
+            if (empty($agendamento->cd_profissional) && $cd_profissional_usuario) {
+                $dados['cd_profissional'] = $cd_profissional_usuario;
+            }
+
+            DB::transaction(function () use ($agendamento, $dados, $situacao, $usuario) {
+                $agendamento->update($dados);
+
+                AgendamentoSituacaoLog::create([
+                    'cd_agendamento' => $agendamento->cd_agendamento,
+                    'situacao' => $situacao->cd_situacao,
+                    'cd_usuario' => $usuario->cd_usuario,
+                ]);
+            });
+
+            $agendamento->load('situacao');
+        }
+
         $aparelhoOlho = AparelhoOlho::where('sn_ativo', 'S')->orderBy('nm_aparelho')->get();
         $aparelhoMedicao = AparelhoMedicao::orderBy('nm_aparelho')->get();
 
@@ -104,7 +173,18 @@ class ProntuarioEletronico extends Controller
             'agendamento' => $agendamento,
             'aparelhoOlho' => $aparelhoOlho,
             'aparelhoMedicao' => $aparelhoMedicao,
+            'triagemAnexos' => $this->triagemAnexos($agendamento),
         ]);
+    }
+
+    /** Anexos enviados no pré-exame (bloco Triagem Enfermagem), com o nome do exame e do usuário */
+    private function triagemAnexos(Agendamento $agendamento)
+    {
+        return ProntuarioTriagem::where('prontuario_triagem.cd_agendamento', $agendamento->cd_agendamento)
+            ->leftJoin('prontuario_menu_itens', 'prontuario_menu_itens.id', 'prontuario_triagem.cd_menu_item')
+            ->leftJoin('usuarios', 'usuarios.cd_usuario', 'prontuario_triagem.cd_usuario')
+            ->orderBy('prontuario_triagem.created_at', 'desc')
+            ->get(['prontuario_triagem.*', 'prontuario_menu_itens.title as nm_exame', 'usuarios.nm_usuario']);
     }
 
     public function json(Request $request, Agendamento $agendamento )
@@ -199,6 +279,14 @@ class ProntuarioEletronico extends Controller
             }])
             ->orderBy('nm_perfil')
             ->get();
+
+        $historico = Agendamento::where('cd_paciente', $agendamento->cd_paciente)
+            ->with('profissional','situacao')
+            ->whereNotIn('cd_agendamento', [$agendamento->cd_agendamento])
+            ->orderBy('dt_agenda', 'desc')
+            ->orderBy('hr_agenda', 'desc')
+            ->get();
+
         return response()->json([
             'antecedentes' => $antecedentes ?? [],
             'prontuario_antecedentes' => $prontuario_antecedentes ?? [],
@@ -262,16 +350,36 @@ class ProntuarioEletronico extends Controller
             'complemento_glaucoma' => $complemento_glaucoma,
             'aparelho_olho' => $aparelho_olho ?? [],
             'aparelho_ceratometria' => $aparelho_ceratometria ?? [],
+            'historico' => $historico ?? []
         ]);
 
     }
 
     // ---------- Impressão de documentos (PDF) ----------
 
+    /** Blocos que têm documento próprio em impressao() (além do registro_atendimento_clinico) */
+    private const TIPOS_IMPRESSAO_BLOCO = [
+        'bloco-triagem-enfermagem', 'bloco-biomicroscopia', 'bloco-pressao-intraocular', 'bloco-curva-tensional',
+        'bloco-gonioscopia', 'bloco-motilidade-ocular-extrinseca', 'bloco-mapeamento-retina',
+        'bloco-biometria', 'bloco-retinografia', 'bloco-paquimetria', 'bloco-campo-visual', 'bloco-oct-macula',
+        'bloco-oct-nervo-optico', 'bloco-topografia', 'bloco-tomografia-corneana_galilei',
+        'bloco-microscopia-especular-corneana', 'bloco-potencial-acuidade-macular', 'bloco-ceratometria',
+        'bloco-angiofluoresceinografia-afg', 'bloco-solicitacao-exames', 'bloco-solicitacao-cirurgia', 'bloco-prescricao-medicamentosa',
+        'bloco-receita-oculos', 'bloco-lentes-contato', 'bloco-orientacao-paciente', 'bloco-atestados-declaracoes',
+        'bloco-complemento-glaucoma', 'bloco-laudos', 'bloco-encaminhamento', 'bloco-apa', 'bloco-solicitacao-tratamento',
+    ];
+
     public function impressao(Request $request, $tipo, Agendamento $agendamento)
     {
         if ($tipo === 'registro_atendimento_clinico') {
             return $this->impressaoRegistroAtendimento($request, $agendamento);
+        }
+
+        if ($tipo === 'bloco-triagem-enfermagem') {
+            return $this->gerarPdf($request, $agendamento, 'bloco_triagem_enfermagem', 'triagem-enfermagem', [
+                'informacoes' => $agendamento->informacoes_adicionais,
+                'anexos' => $this->triagemAnexos($agendamento),
+            ]);
         }
 
         if ($tipo === 'bloco-biomicroscopia') {
@@ -332,6 +440,8 @@ class ProntuarioEletronico extends Controller
             'bloco-potencial-acuidade-macular' => ['Potencial de Acuidade Macular (PAM)',
                 'Nenhum potencial de acuidade macular registrado neste atendimento.', '62%'],
             'bloco-ceratometria' => ['Ceratometria', 'Nenhuma ceratometria registrada neste atendimento.', null],
+            'bloco-angiofluoresceinografia-afg' => ['Angiofluoresceinografia (AFG)',
+                'Nenhuma angiofluoresceinografia registrada neste atendimento.', null],
         ];
         if (isset($examesComplementares[$tipo])) {
             [$titulo, $mensagemVazio, $larguraRotulo] = $examesComplementares[$tipo];
@@ -522,6 +632,8 @@ class ProntuarioEletronico extends Controller
 
         $blocos = [
             // Anamnese oftalmológica (blocos do paciente, como na tela)
+            'bloco-triagem-enfermagem' => $temTexto($agendamento->informacoes_adicionais)
+                || ProntuarioTriagem::where('cd_agendamento', $cd)->exists(),
             'bloco-historia-doenca-atual' => $temTexto($agendamento->hist_oft),
             'bloco-anamnese' => $temTexto($agendamento->anamnese),
             'bloco-antecedentes-oftalmologicos' => ProntuarioAntecedentes::where('cd_paciente', $agendamento->cd_paciente)->exists(),
@@ -4937,14 +5049,109 @@ class ProntuarioEletronico extends Controller
             return response()->json(['retorno' => $retorno]);
     }
 
+    /**
+     * Histórico (coluna da direita): todos os blocos preenchidos de um atendimento, na ordem do menu do prontuário.
+     * Cada bloco usa o mesmo conteúdo do modal de histórico do bloco (historico()), filtrado por este atendimento.
+     */
+    public function historicoAtendimento(Request $request, Agendamento $agendamento)
+    {
+        $agendamento->load('paciente', 'profissional', 'situacao');
+        $paciente = $agendamento->paciente;
+        if (!$paciente) {
+            return response()->json(['message' => 'Paciente do atendimento não encontrado.'], 404);
+        }
+
+        // id da tela (div_id do menu) => id usado pelo historico()
+        $tipoHistorico = function ($bloco) {
+            return $bloco === 'form-microscopia-especular-corneana' ? 'bloco-microscopia-especular-corneana' : $bloco;
+        };
+
+        // Ordem e títulos do menu: [bloco => [grupo, título]]
+        $ordemMenu = [];
+        $menu = ProntuarioMenu::orderBy('order_menu')->where('sn_ativo', 'S')->with('itens')->get();
+        foreach ($menu as $grupo) {
+            foreach ($grupo->itens as $item) {
+                $bloco = ltrim((string) $item->div_id, '#');
+                if ($bloco !== '' && !isset($ordemMenu[$bloco])) {
+                    $ordemMenu[$bloco] = [$grupo->menu, $item->title];
+                }
+            }
+        }
+
+        $preenchidos = $this->blocosPreenchidos($agendamento);
+        $posicoes = array_flip(array_keys($ordemMenu));
+        usort($preenchidos, function ($a, $b) use ($posicoes) {
+            return ($posicoes[$a] ?? PHP_INT_MAX) <=> ($posicoes[$b] ?? PHP_INT_MAX);
+        });
+
+        $secoes = [];
+        $this->historicoSomenteAtendimento = $agendamento->cd_agendamento;
+        try {
+            foreach ($preenchidos as $bloco) {
+                [$grupo, $titulo] = $ordemMenu[$bloco] ?? ['Outros', null];
+                // Bloco com documento próprio: botão de imprimir no modal (mesmo tipo de impressaoDocumentos)
+                $imprimir = in_array($tipoHistorico($bloco), self::TIPOS_IMPRESSAO_BLOCO, true) ? $tipoHistorico($bloco) : null;
+
+                if ($bloco === 'bloco-triagem-enfermagem') {
+                    $conteudo = view('rpclinica.prontuario_eletronico.historico_atendimento_triagem', [
+                        'informacoes' => $agendamento->informacoes_adicionais,
+                        'anexos' => $this->triagemAnexos($agendamento),
+                    ])->render();
+                    $secoes[] = ['grupo' => $grupo, 'titulo' => $titulo ?: 'Triagem de Enfermagem', 'conteudo' => $conteudo, 'imprimir' => $imprimir];
+                    continue;
+                }
+
+                // Sem "atendimento atual": as views do histórico não destacam nem marcam "Atendimento atual"
+                $resposta = $this->historico($request, $tipoHistorico($bloco), $paciente, '');
+                if (!$resposta) {
+                    continue;
+                }
+                $dados = $resposta->getData(true);
+                // Blocos do paciente (antecedentes, alergias...) só aparecem se foram registrados neste atendimento
+                if (empty($dados['retorno']) || trim((string) ($dados['conteudo'] ?? '')) === '') {
+                    continue;
+                }
+                $secoes[] = ['grupo' => $grupo, 'titulo' => $titulo ?: ($dados['title'] ?? $bloco), 'conteudo' => $dados['conteudo'], 'imprimir' => $imprimir];
+            }
+        } finally {
+            $this->historicoSomenteAtendimento = null;
+        }
+
+        $conteudo = view('rpclinica.prontuario_eletronico.historico_atendimento', [
+            'agendamento' => $agendamento,
+            'secoes' => $secoes,
+        ])->render();
+
+        return response()->json([
+            'title' => 'Atendimento ' . $agendamento->cd_agendamento,
+            'blocos' => count($secoes),
+            'conteudo' => $conteudo,
+        ]);
+    }
+
+    /**
+     * Quando preenchido, o historico() traz só os registros deste atendimento
+     * (usado pelo modal do Histórico da coluna da direita, em historicoAtendimento()).
+     */
+    private $historicoSomenteAtendimento = null;
+
     public function historico(Request $request, $tipo, Paciente $paciente, $agendamento){
+
+        $somenteAtendimento = $this->historicoSomenteAtendimento;
+        $filtroAtendimento = function ($query) use ($somenteAtendimento) {
+            if ($somenteAtendimento) {
+                $query->where('cd_agendamento', $somenteAtendimento);
+            }
+        };
 
         if(($tipo=='bloco-historia-doenca-atual') || ($tipo=='bloco-anamnese')){
             $nm_campo=''; $campo=''; $title= '';
             if($tipo=='bloco-historia-doenca-atual') {$campo = 'hist_oft'; $nm_campo = 'hist_oft campo'; $title='História da Doença Atual';}
             if($tipo=='bloco-anamnese') {$campo = 'anamnese'; $nm_campo = 'anamnese campo'; $title='Anamnese';}
-            $retorno = Agendamento::where('cd_paciente',$paciente->cd_paciente)->whereRaw("$campo is not null")
-            ->whereRaw("cd_agendamento <> ".$agendamento)
+            $retorno = Agendamento::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)->whereRaw("$campo is not null")
+            ->when(!$somenteAtendimento, function ($query) use ($agendamento) {
+                $query->where('cd_agendamento', '<>', $agendamento);
+            })
             ->with('profissional','paciente')
             ->selectRaw("$nm_campo, data_horario, cd_profissional")
             ->orderBy("data_horario","desc")->get();
@@ -4958,7 +5165,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-antecedentes-oftalmologicos'){
-            $retorno = ProntuarioAntecedentes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioAntecedentes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.anamnese_oftalmologica.historico_anamnese', ['bloco' => $tipo, 'retorno' => $retorno])->render();
@@ -4970,7 +5177,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-cirurgias-oftalmologicas-anteriores'){
-            $retorno = ProntuarioCirurgiasAnteriores::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioCirurgiasAnteriores::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.anamnese_oftalmologica.historico_anamnese', ['bloco' => $tipo, 'retorno' => $retorno])->render();
@@ -4983,7 +5190,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-habitos-de-vida'){
-            $retorno = ProntuarioHabitos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioHabitos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.anamnese_oftalmologica.historico_anamnese', ['bloco' => $tipo, 'retorno' => $retorno])->render();
@@ -4995,7 +5202,7 @@ class ProntuarioEletronico extends Controller
 
         }
         if($tipo=='bloco-outros-medicamentos-em-uso'){
-            $retorno = ProntuarioOutroMedic::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOutroMedic::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.anamnese_oftalmologica.historico_anamnese', ['bloco' => $tipo, 'retorno' => $retorno])->render();
@@ -5006,7 +5213,7 @@ class ProntuarioEletronico extends Controller
             ]);
         }
         if($tipo=='bloco-alergias'){
-            $retorno = ProntuarioAlergias::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioAlergias::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.anamnese_oftalmologica.historico_anamnese', ['bloco' => $tipo, 'retorno' => $retorno])->render();
@@ -5018,7 +5225,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-avsc'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'avsc')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5032,7 +5239,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-avcc'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'avcc')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5046,7 +5253,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-tonometria'){
-            $retorno = ProntuarioTonometria::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioTonometria::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => 'bloco-tonometria', 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5059,7 +5266,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-refracao-dinamica'){
-            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame', 'autoref_dinamica')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5073,7 +5280,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-refracao-estatica'){
-            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame', 'autoref_estatica')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5087,7 +5294,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-refracao-estatica'){
-            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame', 'autoref_estatica')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5101,7 +5308,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-refracao-dinamica-sugestiva'){
-            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame', 'refracao_dinamica')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5115,7 +5322,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-refracao-estatica-sugestiva'){
-            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioRefracoes::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame', 'refracao_estatica')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5129,7 +5336,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-biomicroscopia'){
-            $retorno = ProntuarioBiomicroscopia::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioBiomicroscopia::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5142,7 +5349,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-pressao-intraocular'){
-            $retorno = ProntuarioPressaoIntraocular::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioPressaoIntraocular::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','aparelho','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5155,7 +5362,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-curva-tensional'){
-            $retorno = ProntuarioCurvaTensional::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioCurvaTensional::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','aparelho','agendamento','horas')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5168,7 +5375,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-gonioscopia'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'gonioscopia')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5182,7 +5389,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-esquiascopia'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'esquiascopia')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5196,7 +5403,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-mapeamento-retina'){
-            $retorno = ProntuarioMapeamentoRetina::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioMapeamentoRetina::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => 'bloco-mapeamento-retina', 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5209,7 +5416,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-cover-test'){
-            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'cover_test')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5223,7 +5430,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-motilidade-ocular-extrinseca'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'motilidade-ocular')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5237,7 +5444,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-reflexos'){
-            $retorno = ProntuarioReflexos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioReflexos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_oftalmologica.historico_exames', ['bloco' => 'bloco-reflexos', 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5250,7 +5457,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-informacoes-adicionais'){
-            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'inf_adicionais')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5264,7 +5471,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-teste-sensibilidade-mimica-facial'){
-            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'teste_sensibilidade')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5278,7 +5485,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-campo-confrontacao'){
-            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'campo_confrontacao')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5292,7 +5499,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-biometria'){
-            $retorno = ProntuarioBiometria::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioBiometria::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
 
@@ -5306,7 +5513,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-retinografia'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'retinografia')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5320,7 +5527,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-paquimetria'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'paquimetria')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5334,7 +5541,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-campo-visual'){
-            $retorno = ProntuarioCampoVisual::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioCampoVisual::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_complementares.historico_exames_complementares', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5347,7 +5554,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-oct-macula'){
-            $retorno = ProntuarioOctMacula::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOctMacula::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_complementares.historico_exames_complementares', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5360,7 +5567,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-oct-nervo-optico'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'oct_nervo_optico')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5374,7 +5581,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-oct-segmento-anterior'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'oct_seg_anterior')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5388,7 +5595,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-oct-a'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'oct_a')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5402,7 +5609,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-tomografia-corneana_pentacam'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'tomog_corn_pent')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5416,7 +5623,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-microscopia-especular-corneana'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'micro_esp_cornea')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5430,7 +5637,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-indocianinografia-icg'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'indocianinog_icg')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5444,7 +5651,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-angiofluoresceinografia-afg'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'angiofluoresc_afg')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5458,7 +5665,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-usg-ocular'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'usg_ocular')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5472,7 +5679,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-eletrorretinograma-erg-campo-total'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'erg_campo_total')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5486,7 +5693,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-eletrorretinograma-erg-multifocal'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'erg_multifocal')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5500,7 +5707,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-potencial-visual-evocado-pve'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'pve')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5514,7 +5721,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-pve-de-varredura'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'pve_varredura')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5528,7 +5735,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-potencial-acuidade-macular'){
-            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioOlhos::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho', 'pot_acuid_macular')
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
@@ -5542,7 +5749,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-topografia'){
-            $retorno = ProntuarioTopografia::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioTopografia::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento','aparelhoOlho')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_complementares.historico_exames_complementares', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5555,7 +5762,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-tomografia-corneana_galilei'){
-            $retorno = ProntuarioTomogCornGalilei::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioTomogCornGalilei::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_complementares.historico_exames_complementares', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5568,7 +5775,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-ceratometria'){
-            $retorno = ProntuarioCeratometria::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioCeratometria::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento','aparelho_ceratometria')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.exames_complementares.historico_exames_complementares', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5581,7 +5788,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-dados-cirurgia'){
-            $retorno = ProntuarioDadosCirurgia::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDadosCirurgia::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5594,7 +5801,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-anestesia'){
-            $retorno = ProntuarioDadosAnestesia::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDadosAnestesia::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5607,7 +5814,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-produtos-utilizados'){
-            $retorno = ProntuarioProdutosUtilizados::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioProdutosUtilizados::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5620,7 +5827,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-patologia-tratada'){
-            $retorno = ProntuarioPatologiaTratada::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioPatologiaTratada::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5633,7 +5840,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-anotacao-cirurgica'){
-            $retorno = ProntuarioAnotacaoCirurgica::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioAnotacaoCirurgica::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5646,7 +5853,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-intercorrencias'){
-            $retorno = ProntuarioIntercorrencia::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioIntercorrencia::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.dados_cirurgia.historico_informacoes_cirurgicas', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5659,7 +5866,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-hipotese-diagnostica'){
-            $retorno = ProntuarioDiagnostico::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioDiagnostico::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.diagnostico.historico_diagnostico', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5672,7 +5879,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-cid'){
-            $retorno = ProntuarioCid::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioCid::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.diagnostico.historico_diagnostico', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5685,7 +5892,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-solicitacao-cirurgia'){
-            $retorno = ProntuarioSolicitacaoCirurgias::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioSolicitacaoCirurgias::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5698,7 +5905,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-encaminhamento'){
-            $retorno = ProntuarioEncaminhamento::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioEncaminhamento::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5711,7 +5918,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-prescricao-medicamentosa'){
-            $retorno = ProntuarioPrescricao::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioPrescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5724,10 +5931,10 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-solicitacao-exames'){
-            $retorno = ProntuarioSolicitacaoExames::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioSolicitacaoExames::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
-            $observacoes = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)
+            $observacoes = ProntuarioDescricao::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->where('cd_exame_olho','solic_exames_obs')
             ->get()->keyBy('cd_agendamento');
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'observacoes' => $observacoes, 'agendamento' => $agendamento ?? ''])->render();
@@ -5740,7 +5947,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-solicitacao-tratamento'){
-            $retorno = ProntuarioTratamento::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioTratamento::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento','doses')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5753,7 +5960,7 @@ class ProntuarioEletronico extends Controller
         }
 
         if($tipo=='bloco-apa'){
-            $retorno = ProntuarioApa::where('cd_paciente',$paciente->cd_paciente)
+            $retorno = ProntuarioApa::where('cd_paciente',$paciente->cd_paciente)->tap($filtroAtendimento)
             ->with('usuario','agendamento')
             ->orderBy("created_at","desc")->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5778,7 +5985,7 @@ class ProntuarioEletronico extends Controller
         ];
         if (isset($blocosConduta[$tipo])) {
             [$modelo, $title] = $blocosConduta[$tipo];
-            $retorno = $modelo::where('cd_paciente', $paciente->cd_paciente)
+            $retorno = $modelo::where('cd_paciente', $paciente->cd_paciente)->tap($filtroAtendimento)
                 ->with('agendamento')
                 ->orderBy('created_at', 'desc')->orderBy('id')->get();
             $conteudo = view('rpclinica.prontuario_eletronico.conduta.historico_conduta', ['bloco' => $tipo, 'retorno' => $retorno, 'agendamento' => $agendamento ?? ''])->render();
@@ -5793,7 +6000,107 @@ class ProntuarioEletronico extends Controller
     }
 
 
+    /**
+     * Modal "Finalizar depois" (sair do prontuário sem finalizar): troca a situação do atendimento conforme a opção.
+     *   dilatando -> situação "dilatando"        exame    -> situação "exame"
+     *   liberar   -> situação de atender='S' ("Atendido"), sem marcar como finalizado (exige CID)
+     *   manter    -> continua em atendimento (não altera nada)
+     *   cancelar  -> situação de cancelar='S' ("Cancelado")
+     */
+    public function finalizarDepois(Request $request, Agendamento $agendamento)
+    {
+        $acao = $request->input('acao');
+        if (!in_array($acao, ['dilatando', 'exame', 'liberar', 'manter', 'cancelar'], true)) {
+            return response()->json(['message' => 'Selecione uma opção válida.'], 422);
+        }
+        $redirect = route('lista.prontuario');
 
+        if ($acao === 'manter') {
+            return response()->json(['message' => 'Consulta mantida em andamento.', 'redirect' => $redirect]);
+        }
+
+        if ($agendamento->sn_finalizado === 'S') {
+            return response()->json(['message' => 'Esta consulta já foi finalizada.'], 422);
+        }
+
+        // Liberar o paciente exige o CID, como o Finalizar consulta
+        if ($acao === 'liberar' && !ProntuarioCid::where('cd_agendamento', $agendamento->cd_agendamento)->exists()) {
+            return response()->json([
+                'message' => 'Não é permitido liberar o paciente sem informar o CID. Informe ao menos um CID antes de liberar.',
+            ], 422);
+        }
+
+        $situacoes = [
+            'dilatando' => function () { return AgendamentoSituacao::where('cd_situacao', 'dilatando')->first(); },
+            'exame' => function () { return AgendamentoSituacao::where('cd_situacao', 'exame')->first(); },
+            'liberar' => function () { return AgendamentoSituacao::where('atender', 'S')->first(); },
+            'cancelar' => function () { return AgendamentoSituacao::where('cancelar', 'S')->where('sn_ativo', 'S')->first(); },
+        ];
+        $situacao = $situacoes[$acao]();
+        if (!$situacao) {
+            return response()->json(['message' => 'Situação não configurada para essa ação!'], 400);
+        }
+
+        $mensagens = [
+            'dilatando' => ['PACIENTE DILATANDO', 'Situação alterada para ' . $situacao->nm_situacao . '.'],
+            'exame' => ['PACIENTE EM EXAMES', 'Situação alterada para ' . $situacao->nm_situacao . '.'],
+            'liberar' => ['PACIENTE LIBERADO PARA FINALIZAR A CONSULTA DEPOIS', 'Paciente liberado. A consulta pode ser finalizada depois.'],
+            'cancelar' => ['USUARIO CANCELOU A CONSULTA', 'Consulta cancelada.'],
+        ];
+        [$log, $mensagem] = $mensagens[$acao];
+
+        try {
+            if ($agendamento->getAttributes()['situacao'] !== $situacao->cd_situacao) {
+                DB::transaction(function () use ($agendamento, $situacao, $request) {
+                    $agendamento->update(['situacao' => $situacao->cd_situacao]);
+                    AgendamentoSituacaoLog::create([
+                        'cd_agendamento' => $agendamento->cd_agendamento,
+                        'situacao' => $situacao->cd_situacao,
+                        'cd_usuario' => $request->user()->cd_usuario,
+                    ]);
+                });
+            }
+            funcLogsAtendimentoHelpers($agendamento->cd_agendamento, $log);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+
+        return response()->json(['message' => $mensagem, 'redirect' => $redirect]);
+    }
+
+    public function finalizarConsulta(Request $request, Agendamento $agendamento) {
+
+        try {
+
+            // CID é obrigatório para finalizar
+            if (!ProntuarioCid::where('cd_agendamento', $agendamento->cd_agendamento)->exists()) {
+                return response()->json(['message' => 'O CID é obrigatório. Informe ao menos um CID antes de finalizar a consulta.'], 422);
+            }
+
+            $situacao = AgendamentoSituacao::where('atender','S')->first();
+            if(empty($situacao)){
+                return response()->json(['message' => 'Situação não configurada para essa ação!'], 400);
+            }
+
+           $returno = Agendamento::where('cd_agendamento',$agendamento->cd_agendamento)->update(['situacao' => $situacao->cd_situacao,
+                                'dt_finalizacao'=>date('Y-m-d H:i'),
+                                'usuario_finalizacao'=>$request->user()->cd_usuario,
+                                'sn_finalizado'=>'S']);
+
+
+            funcLogsAtendimentoHelpers($agendamento->cd_agendamento,'USUARIO FINALIZOU ATENDIMENTO');
+
+            // chamado via axios: o JS faz o redirecionamento
+            return response()->json([
+                'message' => 'Consulta finalizada com sucesso!',
+                'redirect' => route('lista.prontuario'),
+            ]);
+
+        }
+        catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+    }
 
 
 

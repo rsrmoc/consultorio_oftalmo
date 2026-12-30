@@ -10,20 +10,20 @@
         padding-right: 5px;
         padding-left: 5px;
     }
-</style> 
-  
+</style>
+
     <form x-on:submit.prevent="storeAgendamento" id=form-Agenda>
-        @csrf  
+        @csrf
         <input type="hidden" name="cd_agendamento"
             x-bind:value="dadosAtend.cd_agendamento" />
-    
-        <div class="row"> 
+
+        <div class="row">
             <div class="col-md-4">
-                <label>Profissional: <span class="red normal">*</span></label> 
+                <label>Profissional: <span class="red normal">*</span></label>
                     <div class="form-group" >
-                        <span class="form-control" style="border: 1px solid #dce1e4; background-color: #f1f3f5;" 
-                        x-text="modalAtendimentos.profissional" > </span> 
-                    </div>  
+                        <span class="form-control" style="border: 1px solid #dce1e4; background-color: #f1f3f5;"
+                        x-text="modalAtendimentos.profissional" > </span>
+                    </div>
             </div>
 
             <div class="col-md-2">
@@ -34,10 +34,10 @@
                         class="form-control" id="dt_agenda" />
                 </div>
             </div>
- 
+
             <div class="col-md-2">
                 <label>Local de atendimento:
-                <span  class="red normal">*</span></label> 
+                <span  class="red normal">*</span></label>
                 <div class="form-group" >
                     <select class="form-control" style="width: 100%"
                         name="cd_local_atendimento" id="agendamento-local" required >
@@ -48,7 +48,7 @@
                             </template>
                         </template>
                     </select>
-                </div>  
+                </div>
             </div>
 
             <div class="col-md-2">
@@ -63,20 +63,20 @@
                                 </template>
                             </template>
                         </select>
-                    </div> 
-            </div> 
+                    </div>
+            </div>
             <div class="col-md-2">
                     <label>Situação: <span class="red normal">*</span></label>
                     <div class="form-group">
-                        <span  
-                        x-bind:style="'border: 1px solid #dce1e4;background-color: #f1f3f5; font-weight: bold; color:' + modalAtendimentos.situacao.color " 
+                        <span
+                        x-bind:style="'border: 1px solid #dce1e4;background-color: #f1f3f5; font-weight: bold; color:' + modalAtendimentos.situacao.color "
                             x-html="modalAtendimentos.situacao.icone + '&nbsp;&nbsp; ' + modalAtendimentos.situacao.nm_situacao"
                             class="form-control">   </span>
                     </div>
             </div>
 
             <div class="col-md-3">
-                <label>Especialidade: <span class="red normal">*</span></label> 
+                <label>Especialidade: <span class="red normal">*</span></label>
                 <div class="form-group" >
                     <select class="form-control" required style="width: 100%"
                         name="cd_especialidade" id="agendamento-especialidade" >
@@ -87,29 +87,29 @@
                                 </template>
                             </template>
                     </select>
-                </div>  
+                </div>
             </div>
 
             <div class="col-md-3">
-                <label>Caráter Atendimento: <span class="red normal">*</span></label> 
+                <label>Caráter Atendimento: <span class="red normal">*</span></label>
                 <div class="form-group" >
                     <select class="form-control" required style="width: 100%"
                         name="carater" id="agendamento-carater" >
                             <option value="">Selecione</option>
                             <option value="eletivo">Eletivo</option>
                             <option value="urgencia">Urgência/Emergência</option>
-                            
+
                     </select>
-                </div>  
+                </div>
             </div>
-  
+
             <div class="col-md-4">
                 <label>Paciente: <span class="red normal">*</span>
                     <span class="red normal" style="font-style: italic; font-weight: 900;" id="dadosIdade" ></span>
                 </label>
                 <div class="form-group">
-                    <span class="form-control" style="border: 1px solid #dce1e4; background-color: #f1f3f5;" 
-                    x-text="modalAtendimentos.paciente" > </span> 
+                    <span class="form-control" style="border: 1px solid #dce1e4; background-color: #f1f3f5;"
+                    x-text="modalAtendimentos.paciente" > </span>
                 </div>
             </div>
             <div class="col-md-2">
@@ -141,7 +141,7 @@
                 <label>Celular: <span class="red normal"></span></label>
 
                 <div class="input-group m-b-sm">
-                    <input  class="form-control" placeholder="Celular" x-model="modalAtendimentos.celular" name="celular"  
+                    <input  class="form-control" placeholder="Celular" x-model="modalAtendimentos.celular" name="celular"
                     id="agendamento-celular"  />
                     <span class="input-group-addon" style=" padding: 2px 10px;" >
                         <i aria-hidden="true" id="Zap"
@@ -149,7 +149,7 @@
                             class="classWhast fa fa-whatsapp whastNeutro ">
                         </i>
                     </span>
-                </div> 
+                </div>
 
             </div>
 
@@ -166,15 +166,15 @@
                     name="email" id="agendamento-profissao"
                     x-model="modalAtendimentos.profissao" />
             </div>
-  
+
             <div class="col-md-12" style="padding-left: 0px;">
-                <div class="col-md-7" style="padding-left: 0px;"> 
+                <div class="col-md-7" style="padding-left: 0px;">
 
                     <div class="col-md-4">
-                        <label>Origem do Paciente: 
-                            <span class="red normal"> * 
-                                <i class="fa fa-plus-circle" data-toggle="modal" data-target="#modalOrigem"  style="color: #22BAA0; cursor: pointer;"></i></span>    
-                            </span></label> 
+                        <label>Origem do Paciente:
+                            <span class="red normal"> *
+                                <i class="fa fa-plus-circle" data-toggle="modal" data-target="#modalOrigem"  style="color: #22BAA0; cursor: pointer;"></i></span>
+                            </span></label>
                         <div class="form-group" >
                             <select class="form-control" style="width: 100%" required
                                 name="cd_origem" id="agendamento-origem" >
@@ -184,16 +184,16 @@
                                             <option x-bind:value="origem.cd_origem" x-text="origem.nm_origem"></option>
                                         </template>
                                     </template>
-                                     
+
                             </select>
-                        </div>  
+                        </div>
                     </div>
 
                     <div class="col-md-8">
-                        <label>Médico Solicitante:  
+                        <label>Médico Solicitante:
                             <span class="red normal">
                                 <i class="fa fa-plus-circle" data-toggle="modal" data-target="#modalProfExt"  style="color: #22BAA0; cursor: pointer;"></i></span>
-                        </label> 
+                        </label>
                         <div class="form-group" >
                             <select class="form-control" style="width: 100%"
                                 name="cd_profisional_externo" id="agendamento-prof-ext" >
@@ -204,18 +204,18 @@
                                         </template>
                                     </template>
                             </select>
-                        </div>  
+                        </div>
                     </div>
                     <div class="col-md-6">
-                        <label>Convênio: <span class="red normal"></span></label> 
+                        <label>Convênio: <span class="red normal"></span></label>
                         <div class="form-group" >
                             <select class="form-control" style="width: 100%" required
                                 name="cd_especialidade" id="agendamento-convenio" >
                                     <option value="">Selecione</option>
                                     <template x-if="modalData.conv">
                                         <template x-for="conv in modalData.conv">
-                                            <option 
-                                                x-bind:value="conv.cd_convenio" 
+                                            <option
+                                                x-bind:value="conv.cd_convenio"
                                                 x-text="conv.nm_convenio"
                                                 x-bind:data-link="conv.link_autorizacao"
                                                 x-bind:data-user="conv.user_autorizacao"
@@ -225,55 +225,55 @@
                                         </template>
                                     </template>
                             </select>
-                        </div>  
+                        </div>
                     </div>
                     <div class="col-md-3">
-                        <label>Cartão: <span class="red normal"></span></label> 
+                        <label>Cartão: <span class="red normal"></span></label>
                         <div class="form-group" >
                             <input type="text" class="form-control"
                                 x-model="modalAtendimentos.cartao"   />
-                        </div>  
+                        </div>
                     </div>
                     <div class="col-md-3">
-                        <label>Validade: <span class="red normal"></span></label> 
+                        <label>Validade: <span class="red normal"></span></label>
                         <div class="form-group" >
                             <input type="date" class="form-control"
                              x-model="modalAtendimentos.dt_validade"    />
-                        </div>  
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-5"> 
+                <div class="col-md-5">
                     <label>Observação:</label>
-                    <textarea  style="height: 100px;" class="form-control" 
+                    <textarea  style="height: 100px;" class="form-control"
                     name="obs" id="obs-agendamento"
-                    x-model="modalAtendimentos.obs"  ></textarea> 
+                    x-model="modalAtendimentos.obs"  ></textarea>
                 </div>
             </div>
-              
+
         </div>
 
         <div class="row">
 
-            <div class="col-md-2"> 
+            <div class="col-md-2">
                 <template x-if="modalAtendimentos.situacao.cd_situacao != 'livre'" >
                     <div class="form-group" style="text-align: left;  width: 100%; ">
                         <div v class="btn-group m-b-sm" style="margin-top: 10px;">
-                            <button type="button" class="btn btn-default dropdown-toggle"  
-                                    x-bind:style="'font-weight: bold; color: #7a6fbe' "  
-                                    data-toggle="dropdown" 
+                            <button type="button" class="btn btn-default dropdown-toggle"
+                                    x-bind:style="'font-weight: bold; color: #7a6fbe' "
+                                    data-toggle="dropdown"
                                     aria-expanded="false"> <i class="fa fa-print" style="padding-left:2px; "></i> Impressão
                             </button>
-                            
+
                             <ul class="dropdown-menu" role="menu">
- 
+
                                 <li  ><a target="_blank" x-bind:href="'/rpclinica/recepcao-ficha/' + modalAgenda.cd_agendamento" style="color:#22BAA0; font-weight: bold;padding: 4px 10px;"> <i class="fa fa-file-text-o" style="padding-left:2px;  "></i> Ficha do Atendimento</a></li>
 
                                 <li ><a target="_blank" x-bind:href="'/rpclinica/recepcao-etiqueta/' + modalAgenda.cd_agendamento" style="color:#ea0033; font-weight: bold;padding: 4px 10px;">   <i class="fa fa-newspaper-o" tyle="padding-right: 10px;"></i>  Etiqueta</a></li>
- 
+
                             </ul>
-                            
+
                         </div>
-                    </div> 
+                    </div>
                 </template>
             </div>
 
@@ -298,20 +298,20 @@
                 </template>
 
             </div>
-            
+
             <div class="col-md-2">
-                 
+
                     <div class="form-group"
                         style="text-align: right; margin-top: 10px;">
-                        <button type="submit" class="btn btn-success" 
+                        <button type="submit" class="btn btn-success"
                         x-bind:disabled="buttonDisabled"
                         x-html="buttonGerarAtend"> </button>
                     </div>
-                
+
             </div>
         </div>
 
- 
+
 
     </form>
- 
+

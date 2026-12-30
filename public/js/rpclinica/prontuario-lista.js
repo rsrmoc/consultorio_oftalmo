@@ -23772,6 +23772,8 @@ Alpine.data('app', function () {
       });
     },
     clickHorario: function clickHorario(horario, idx) {
+      var _horario$paciente;
+
       this.loading = true;
 
       if (horario.permite_atender == 'N') {
@@ -23785,8 +23787,7 @@ Alpine.data('app', function () {
         }); //this.loading = false;
 
         return false;
-      } //this.loading = true;
-
+      }
 
       if (horario.situacao.em_atend == 'S') {
         if (this.PROF_LOGADO == horario.cd_profissional) {
@@ -23794,7 +23795,7 @@ Alpine.data('app', function () {
           //this.atendModal = horario.cd_agendamento;
           //$('.modalContinuarAtend').modal('toggle');
           this.loading = false;
-          location.href = "/rpclinica/prontuario-eletronico/" + horario.cd_agendamento;
+          location.href = horario.url_prontuario;
         } else {
           toastr['error']('O Profissional logado não permissão para esse atendimento!');
         }
@@ -23803,26 +23804,17 @@ Alpine.data('app', function () {
         return;
       }
 
-      if (horario.sn_prontuario == 'N') {
-        horario.nm_paciente = horario.paciente.nm_paciente;
-        this.loading = false;
-        this.clickPesquisaPac(horario);
+      this.modalData.horario = horario;
+
+      if (((_horario$paciente = horario.paciente) === null || _horario$paciente === void 0 ? void 0 : _horario$paciente.vip) == 'S') {
+        this.viewVip = true;
       } else {
-        var _horario$paciente;
-
-        this.modalData.horario = horario;
-
-        if (((_horario$paciente = horario.paciente) === null || _horario$paciente === void 0 ? void 0 : _horario$paciente.vip) == 'S') {
-          this.viewVip = true;
-        } else {
-          this.viewVip = false;
-        }
-
-        $('#cadastro-consulta').modal('toggle');
-        this.loading = false;
+        this.viewVip = false;
       }
 
-      this.loading = true;
+      $('#cadastro-consulta').modal('toggle');
+      this.loading = false;
+      console.log(this.modalData);
     },
     clickLog: function clickLog(atendimento, idx) {
       this.modalData.horario = atendimento;

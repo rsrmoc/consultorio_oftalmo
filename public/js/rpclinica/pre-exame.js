@@ -23669,6 +23669,7 @@ __webpack_require__.r(__webpack_exports__);
 Alpine.data('app', function () {
   return {
     loading: false,
+    situacoes: situacoes,
     loadingModal: false,
     relacaoAtend: null,
     messageDanger: null,
@@ -23676,6 +23677,10 @@ Alpine.data('app', function () {
     INDEX2: null,
     CD_ITEM: null,
     DADOS_EXAME: null,
+    DADOS_TRIAGEM: {},
+    DADOS_TRIAGEM_ANEXOS: [],
+    buttonSalvarTriagemImg: ' <i  class="fa fa-check"></i> Salvar ',
+    buttonSalvarTriagemAnot: ' <i  class="fa fa-check"></i> Salvar ',
     DADOS_ATEND: null,
     AGENDAMENTO: null,
     PROFISSIONAL: null,
@@ -23805,10 +23810,12 @@ Alpine.data('app', function () {
       }
     },
     getAutoRefracao: function getAutoRefracao(dados, idx, IdAgendamento, IdProfissional) {
+      var _dados$auto_refracao;
+
       this.AGENDAMENTO = IdAgendamento;
       this.PROFISSIONAL = IdProfissional;
       this.INDEX = idx;
-      this.AUTO_REFRACAO = dados.auto_refracao;
+      this.AUTO_REFRACAO = (_dados$auto_refracao = dados.auto_refracao) !== null && _dados$auto_refracao !== void 0 ? _dados$auto_refracao : {};
 
       if (this.AUTO_REFRACAO.receita_dinamica == '1') {
         $('#label_receita_dinamica span').addClass('checked');
@@ -23866,10 +23873,12 @@ Alpine.data('app', function () {
       });
     },
     getCeratometria: function getCeratometria(dados, idx, IdAgendamento, IdProfissional) {
+      var _dados$ceratometria;
+
       this.AGENDAMENTO = IdAgendamento;
       this.PROFISSIONAL = IdProfissional;
       this.INDEX = idx;
-      this.CERATOMETRIA = dados.ceratometria;
+      this.CERATOMETRIA = (_dados$ceratometria = dados.ceratometria) !== null && _dados$ceratometria !== void 0 ? _dados$ceratometria : {};
     },
     storeCeratometria: function storeCeratometria() {
       var _this4 = this;
@@ -24121,7 +24130,7 @@ Alpine.data('app', function () {
     },
     formatValor: function formatValor(valor) {
       if (!valor) {
-        return NULL;
+        return null;
       }
 
       return Intl.NumberFormat('pt-br', {
@@ -24135,6 +24144,153 @@ Alpine.data('app', function () {
       var mes = dt.split("-")[1];
       var ano = dt.split("-")[0];
       return ("0" + dia).slice(-2) + '/' + ("0" + mes).slice(-2) + '/' + ano;
+    },
+    modalTriagem: function modalTriagem(dados) {
+      var _document$getElementB;
+
+      this.DADOS_TRIAGEM = dados;
+      this.DADOS_TRIAGEM_ANEXOS = [];
+      (_document$getElementB = document.getElementById('form_TRIAGEM_IMG')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.reset();
+      this.getTriagemAnexos();
+    },
+    getTriagemAnexos: function getTriagemAnexos() {
+      var _this$DADOS_TRIAGEM,
+          _this13 = this;
+
+      var cdAgendamento = (_this$DADOS_TRIAGEM = this.DADOS_TRIAGEM) === null || _this$DADOS_TRIAGEM === void 0 ? void 0 : _this$DADOS_TRIAGEM.cd_agendamento;
+      if (!cdAgendamento) return;
+      this.loadingModal = true;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get("/rpclinica/json/pre-exame-triagem-anexos/".concat(cdAgendamento)).then(function (res) {
+        var _this13$DADOS_TRIAGEM;
+
+        // ignora a resposta se outro atendimento foi aberto nesse meio tempo
+        if (((_this13$DADOS_TRIAGEM = _this13.DADOS_TRIAGEM) === null || _this13$DADOS_TRIAGEM === void 0 ? void 0 : _this13$DADOS_TRIAGEM.cd_agendamento) === cdAgendamento) {
+          _this13.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+        }
+      })["catch"](function (err) {
+        var _err$response$data$me, _err$response, _err$response$data;
+
+        toastr['error']((_err$response$data$me = (_err$response = err.response) === null || _err$response === void 0 ? void 0 : (_err$response$data = _err$response.data) === null || _err$response$data === void 0 ? void 0 : _err$response$data.message) !== null && _err$response$data$me !== void 0 ? _err$response$data$me : 'Erro ao buscar os anexos.', 'Erro');
+      })["finally"](function () {
+        _this13.loadingModal = false;
+      });
+    },
+    storeTriagemImg: function storeTriagemImg() {
+      var _this$DADOS_TRIAGEM2,
+          _this14 = this;
+
+      if (!((_this$DADOS_TRIAGEM2 = this.DADOS_TRIAGEM) !== null && _this$DADOS_TRIAGEM2 !== void 0 && _this$DADOS_TRIAGEM2.cd_agendamento)) {
+        return toastr['error']('Atendimento não informado!', 'Erro');
+      }
+
+      var formulario = document.getElementById('form_TRIAGEM_IMG');
+      var form = new FormData(formulario);
+      this.buttonSalvarTriagemImg = " <i class='fa fa-spinner fa-spin' aria-hidden='true'></i> Salvando... ";
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/pre-exame-triagem-anexo/".concat(this.DADOS_TRIAGEM.cd_agendamento), form).then(function (res) {
+        _this14.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+        formulario.reset();
+        toastr['success']('Anexo salvo com sucesso!');
+      })["catch"](function (err) {
+        var _err$response$data$me2, _err$response2, _err$response2$data;
+
+        toastr['error']((_err$response$data$me2 = (_err$response2 = err.response) === null || _err$response2 === void 0 ? void 0 : (_err$response2$data = _err$response2.data) === null || _err$response2$data === void 0 ? void 0 : _err$response2$data.message) !== null && _err$response$data$me2 !== void 0 ? _err$response$data$me2 : 'Erro ao salvar o anexo.', 'Erro');
+      })["finally"](function () {
+        _this14.buttonSalvarTriagemImg = _this14.tempSalvar;
+      });
+    },
+    deleteTriagemImg: function deleteTriagemImg(idAnexo) {
+      var _this15 = this;
+
+      Swal.fire({
+        title: 'Confirmação',
+        text: "Tem certeza que deseja excluir esse anexo?",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#22BAA0',
+        cancelButtonColor: '#d33',
+        cancelButtonText: 'Não',
+        confirmButtonText: 'Sim'
+      }).then(function (result) {
+        var _this15$DADOS_TRIAGEM;
+
+        if (!result.isConfirmed) return;
+        var cdAgendamento = (_this15$DADOS_TRIAGEM = _this15.DADOS_TRIAGEM) === null || _this15$DADOS_TRIAGEM === void 0 ? void 0 : _this15$DADOS_TRIAGEM.cd_agendamento;
+        _this15.loadingModal = true;
+        axios__WEBPACK_IMPORTED_MODULE_0___default()["delete"]("/rpclinica/json/pre-exame-triagem-anexo/".concat(idAnexo)).then(function (res) {
+          var _this15$DADOS_TRIAGEM2;
+
+          if (((_this15$DADOS_TRIAGEM2 = _this15.DADOS_TRIAGEM) === null || _this15$DADOS_TRIAGEM2 === void 0 ? void 0 : _this15$DADOS_TRIAGEM2.cd_agendamento) === cdAgendamento) {
+            _this15.DADOS_TRIAGEM_ANEXOS = res.data.anexos;
+          }
+
+          toastr['success']('Anexo excluído com sucesso!');
+        })["catch"](function (err) {
+          var _err$response$data$me3, _err$response3, _err$response3$data;
+
+          toastr['error']((_err$response$data$me3 = (_err$response3 = err.response) === null || _err$response3 === void 0 ? void 0 : (_err$response3$data = _err$response3.data) === null || _err$response3$data === void 0 ? void 0 : _err$response3$data.message) !== null && _err$response$data$me3 !== void 0 ? _err$response$data$me3 : 'Erro ao excluir o anexo.', 'Erro');
+        })["finally"](function () {
+          _this15.loadingModal = false;
+        });
+      });
+    },
+    storeTriagemAnot: function storeTriagemAnot() {
+      var _this$DADOS_TRIAGEM3,
+          _this$DADOS_TRIAGEM$i,
+          _this16 = this;
+
+      if (!((_this$DADOS_TRIAGEM3 = this.DADOS_TRIAGEM) !== null && _this$DADOS_TRIAGEM3 !== void 0 && _this$DADOS_TRIAGEM3.cd_agendamento)) {
+        return toastr['error']('Atendimento não informado!', 'Erro');
+      }
+
+      this.buttonSalvarTriagemAnot = " <i class='fa fa-spinner fa-spin' aria-hidden='true'></i> Salvando... ";
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/pre-exame-informacoes-adicionais/".concat(this.DADOS_TRIAGEM.cd_agendamento), {
+        informacoes_adicionais: (_this$DADOS_TRIAGEM$i = this.DADOS_TRIAGEM.informacoes_adicionais) !== null && _this$DADOS_TRIAGEM$i !== void 0 ? _this$DADOS_TRIAGEM$i : ''
+      }).then(function (res) {
+        _this16.DADOS_TRIAGEM.informacoes_adicionais = res.data.informacoes_adicionais;
+        toastr['success']('Informações salvas com sucesso!');
+      })["catch"](function (err) {
+        var _err$response$data$me4, _err$response4, _err$response4$data;
+
+        toastr['error']((_err$response$data$me4 = (_err$response4 = err.response) === null || _err$response4 === void 0 ? void 0 : (_err$response4$data = _err$response4.data) === null || _err$response4$data === void 0 ? void 0 : _err$response4$data.message) !== null && _err$response$data$me4 !== void 0 ? _err$response$data$me4 : 'Erro ao salvar as informações.', 'Erro');
+      })["finally"](function () {
+        _this16.buttonSalvarTriagemAnot = _this16.tempSalvar;
+      });
+    },
+    atualizaStatus: function atualizaStatus(cdSituacao) {
+      var _this$DADOS_TRIAGEM4,
+          _this$DADOS_TRIAGEM$s,
+          _this17 = this;
+
+      var cdAgendamento = (_this$DADOS_TRIAGEM4 = this.DADOS_TRIAGEM) === null || _this$DADOS_TRIAGEM4 === void 0 ? void 0 : _this$DADOS_TRIAGEM4.cd_agendamento;
+
+      if (!cdAgendamento) {
+        return toastr['error']('Atendimento não informado!', 'Erro');
+      }
+
+      if (String((_this$DADOS_TRIAGEM$s = this.DADOS_TRIAGEM.situacao) === null || _this$DADOS_TRIAGEM$s === void 0 ? void 0 : _this$DADOS_TRIAGEM$s.cd_situacao) === String(cdSituacao)) {
+        return;
+      }
+
+      this.loadingModal = true;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post("/rpclinica/json/pre-exame-situacao/".concat(cdAgendamento), {
+        situacao: cdSituacao
+      }).then(function (res) {
+        var _this17$DADOS_TRIAGEM;
+
+        if (((_this17$DADOS_TRIAGEM = _this17.DADOS_TRIAGEM) === null || _this17$DADOS_TRIAGEM === void 0 ? void 0 : _this17$DADOS_TRIAGEM.cd_agendamento) === cdAgendamento) {
+          _this17.DADOS_TRIAGEM.situacao = res.data.situacao;
+        }
+
+        toastr['success']('Situação atualizada com sucesso!');
+
+        _this17.getAtendimentos();
+      })["catch"](function (err) {
+        var _err$response$data$me5, _err$response5, _err$response5$data;
+
+        toastr['error']((_err$response$data$me5 = (_err$response5 = err.response) === null || _err$response5 === void 0 ? void 0 : (_err$response5$data = _err$response5.data) === null || _err$response5$data === void 0 ? void 0 : _err$response5$data.message) !== null && _err$response$data$me5 !== void 0 ? _err$response$data$me5 : 'Erro ao atualizar a situação.', 'Erro');
+      })["finally"](function () {
+        _this17.loadingModal = false;
+      });
     }
   };
 });
