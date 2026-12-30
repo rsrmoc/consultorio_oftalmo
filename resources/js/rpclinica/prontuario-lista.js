@@ -56,16 +56,16 @@ Alpine.data('app', () => ({
         nm_pai: ''
     },
 
-    swalWithBootstrapButtons : Swal.mixin({
+    swalWithBootstrapButtons: Swal.mixin({
         customClass: {
-          confirmButton: "btn btn-success swal-button",
-          cancelButton: "btn btn-danger swal-button",
-          input: "form-control"
+            confirmButton: "btn btn-success swal-button",
+            cancelButton: "btn btn-danger swal-button",
+            input: "form-control"
         },
         buttonsStyling: false
     }),
 
-    init() { 
+    init() {
         this.loadingModal = false;
         this.loading = false;
         $('#data-input').val(moment().format('YYYY-MM-DD'));
@@ -96,19 +96,19 @@ Alpine.data('app', () => ({
         this.loading = true;
         let form = new FormData(document.querySelector('#form-horario'));
         axios.post('/rpclinica/json/horarios-consultorio', form)
-        .then((res) => {
-            this.horarios = res.data.retorno;
+            .then((res) => {
+                this.horarios = res.data.retorno;
             })
-        .catch((err) => {
-            this.messageDanger = err.response.data.message;
-        })
-        .finally(() => this.loading = false);
+            .catch((err) => {
+                this.messageDanger = err.response.data.message;
+            })
+            .finally(() => this.loading = false);
 
     },
 
-    clickHorario(horario,idx) {
+    clickHorario(horario, idx) {
         this.loading = true;
-        if(horario.permite_atender=='N'){
+        if (horario.permite_atender == 'N') {
             Swal.fire({
                 title: 'Atenção',
                 text: "Conforme configuração do Sistema, Esse prontuario não será permitido abertura/Edição!",
@@ -121,38 +121,31 @@ Alpine.data('app', () => ({
             return false;
         }
 
-        //this.loading = true;
-        if(horario.situacao.em_atend == 'S'){
-            if( this.PROF_LOGADO == horario.cd_profissional ){
+        if (horario.situacao.em_atend == 'S') {
+            if (this.PROF_LOGADO == horario.cd_profissional) {
                 //this.loadingModal = false;
                 //this.atendModal = horario.cd_agendamento;
                 //$('.modalContinuarAtend').modal('toggle');
-                this.loading = false; 
-                location.href = "/rpclinica/prontuario-eletronico/"+horario.cd_agendamento;
-            }else{
+                this.loading = false;
+                location.href = horario.url_prontuario;
+            } else {
                 toastr['error']('O Profissional logado não permissão para esse atendimento!');
             }
             this.loading = false;
             return
         }
 
-        if(horario.sn_prontuario=='N'){
-            horario.nm_paciente = horario.paciente.nm_paciente;
+        this.modalData.horario = horario;
+        if (horario.paciente?.vip == 'S') { this.viewVip = true; } else { this.viewVip = false; }
+        $('#cadastro-consulta').modal('toggle');
+        this.loading = false;
+        console.log(this.modalData);
 
-            this.loading = false;
-            this.clickPesquisaPac(horario);
-        }else{
-            this.modalData.horario = horario;
-            if(horario.paciente?.vip=='S'){ this.viewVip=true; }else{ this.viewVip=false; }
-            $('#cadastro-consulta').modal('toggle');
-            this.loading = false;
-        }
-        this.loading = true;
     },
 
 
 
-    clickLog(atendimento,idx) {
+    clickLog(atendimento, idx) {
         this.modalData.horario = atendimento;
         this.modalData.logs = atendimento.situacao_log;
         $('#modalHistoricoLog').modal('toggle');
@@ -199,7 +192,7 @@ Alpine.data('app', () => ({
 
     },
 
-    getPacAtend(info){
+    getPacAtend(info) {
         this.infoPac = info;
     },
 
@@ -223,18 +216,18 @@ Alpine.data('app', () => ({
         this.loadingPesq = true;
         $('#agendamento-pesq-pac').modal('toggle');
         axios.get(`/rpclinica/json/pesquisa/atendimento?cod=${agenda.cd_agendamento}`)
-        .then((res) => {
-            this.modalPac.agendamento = res.data.agendamento;
-            this.modalPac.anexos = res.data.anexos;
-            this.modalPac.doc = res.data.doc;
-        })
-        .catch((err) => {
-            toastr['error'](err.response.data.message);
-        })
-        .finally(() => {
-            this.loadingPesq = false;
-            this.loadingPesqPac = false;
-        });
+            .then((res) => {
+                this.modalPac.agendamento = res.data.agendamento;
+                this.modalPac.anexos = res.data.anexos;
+                this.modalPac.doc = res.data.doc;
+            })
+            .catch((err) => {
+                toastr['error'](err.response.data.message);
+            })
+            .finally(() => {
+                this.loadingPesq = false;
+                this.loadingPesqPac = false;
+            });
 
 
     },
@@ -257,8 +250,8 @@ Alpine.data('app', () => ({
             .catch((err) => toastr['error']('Houve um erro ao imprimir.'))
     },
 
-    imprimirDocumentos(cdDocumento,idAgendamento) {
-        this.loading_btn=true;
+    imprimirDocumentos(cdDocumento, idAgendamento) {
+        this.loading_btn = true;
         this.codDoc = cdDocumento;
         axios.get(`/rpclinica/json/imprimirDocumentoGeral/${idAgendamento}/${cdDocumento}`, {
             params: { tipo: 'documento', cdDocumento },
@@ -271,9 +264,9 @@ Alpine.data('app', () => ({
             .finally(() => this.loading_btn = false);
     },
 
-    imprimirDocumento(cdDocumento,idAgendamento) {
+    imprimirDocumento(cdDocumento, idAgendamento) {
 
-        this.loading_btn=true;
+        this.loading_btn = true;
         this.codDoc = cdDocumento;
         var sn_assinatura = 'N';
         var sn_ocultar_titulo = 'N';
@@ -284,7 +277,7 @@ Alpine.data('app', () => ({
         var sn_header = 'N';
 
         axios.get(`/rpclinica/json/imprimirDocumentoGeral/${idAgendamento}/${cdDocumento}`, {
-            params: { tipo: 'documento', header: sn_header,  logo: sn_logo, footer: sn_footer, data: sn_data, assinatura: sn_assinatura, rec_especial: sn_rec_esp, sn_ocultar_titulo: sn_ocultar_titulo },
+            params: { tipo: 'documento', header: sn_header, logo: sn_logo, footer: sn_footer, data: sn_data, assinatura: sn_assinatura, rec_especial: sn_rec_esp, sn_ocultar_titulo: sn_ocultar_titulo },
             responseType: 'blob'
         })
             .then((res) => {
@@ -305,24 +298,24 @@ Alpine.data('app', () => ({
             text = String(text);
         }
 
-        text = text.toLowerCase().replace(/(?:^|\s)\S/g, function(a) {
+        text = text.toLowerCase().replace(/(?:^|\s)\S/g, function (a) {
             return a.toUpperCase();
-          });
+        });
 
-          return text;
+        return text;
     },
 
     vip(status) {
-        axios.post(`/rpclinica/json/paciente-vip`, { status: status,paciente: this.modalData.horario.paciente?.cd_paciente } )
-        .then((res) => {
+        axios.post(`/rpclinica/json/paciente-vip`, { status: status, paciente: this.modalData.horario.paciente?.cd_paciente })
+            .then((res) => {
 
-            if(res.data.vip=='S'){ this.viewVip=true; }else{ this.viewVip=false; }
+                if (res.data.vip == 'S') { this.viewVip = true; } else { this.viewVip = false; }
 
-        })
-        .catch((err) => toastr['error']('Erro ao vincular Paciente como VIP!'));
+            })
+            .catch((err) => toastr['error']('Erro ao vincular Paciente como VIP!'));
     },
 
-    reabrirAtend(Atendimento){
+    reabrirAtend(Atendimento) {
 
         this.swalWithBootstrapButtons.fire({
             title: 'Confirmação',
@@ -337,12 +330,12 @@ Alpine.data('app', () => ({
             if (result.isConfirmed) {
 
                 axios.post('/rpclinica/json/consulta/reabrir', { atendimento: Atendimento })
-                .then((res) => {
-                    if(res.data==true){
-                        location.href = 'consulta/'+Atendimento;
-                    }
-                })
-                .catch((err) => toastr['error']('Erro ao reabrir atendimento!'));
+                    .then((res) => {
+                        if (res.data == true) {
+                            location.href = 'consulta/' + Atendimento;
+                        }
+                    })
+                    .catch((err) => toastr['error']('Erro ao reabrir atendimento!'));
 
             }
         });
@@ -358,10 +351,10 @@ Alpine.data('app', () => ({
         var sn_data = 'N';
         var sn_assinatura = 'N';
 
-        this.loading_btn=true;
+        this.loading_btn = true;
 
         axios.get(`/rpclinica/json/imprimirAnamneseGeral/${idAgendamento}?tipo=anamnese&header=N&logo=N&footer=N&data=N&assinatura=N`, {
-            params: { tipo: 'anamnese', header: sn_header,  logo: sn_logo, footer: sn_footer, data: sn_data, assinatura: sn_assinatura },
+            params: { tipo: 'anamnese', header: sn_header, logo: sn_logo, footer: sn_footer, data: sn_data, assinatura: sn_assinatura },
             responseType: 'blob'
         })
             .then((res) => {
@@ -375,7 +368,7 @@ Alpine.data('app', () => ({
     nl2br(str, replaceMode, isXhtml) {
 
         var breakTag = (isXhtml) ? '<br />' : '<br>';
-        var replaceStr = (replaceMode) ? '$1'+ breakTag : '$1'+ breakTag +'$2';
+        var replaceStr = (replaceMode) ? '$1' + breakTag : '$1' + breakTag + '$2';
         return (str + '').replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, replaceStr);
 
     },
@@ -391,13 +384,13 @@ Alpine.data('app', () => ({
 
 }));
 
-$(document).ready(function() {
+$(document).ready(function () {
     $.fn.datepicker.dates['en'] = {
         days: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sabadao'],
         daysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sab"],
         daysMin: ["Do", "Se", "Te", "Qa", "Qi", "Se", "Sa"],
-        months: ['Janeiro','Fevereiro','Março','Abril','Maio','Junho', 'Julho', 'Agosto','Setembro','Outubro','Novembro','Dezembro'],
-        monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun', 'Jul', 'Ago','Set','Out','Nov','Dez'],
+        months: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+        monthsShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
     };
     $('#calendar').datepicker({
         language: 'pt',

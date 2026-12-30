@@ -121,7 +121,7 @@
         <table class="table table-striped" style="margin-bottom: 20px;">
             <thead>
                 <tr class="bg-light">
-                    <td colspan="6"><b><i class="fa fa-calendar"></i> Data: </b>
+                    <td colspan="8"><b><i class="fa fa-calendar"></i> Data: </b>
                         {{ $item->created_at ? \Carbon\Carbon::parse($item->agendamento->data_horario)->format('d/m/Y') : '' }}
                         &nbsp; &nbsp; &nbsp; <b><i class="fa fa-check"></i> Atendimento:
                         </b>{{ $item->cd_agendamento ?? '' }} </td>

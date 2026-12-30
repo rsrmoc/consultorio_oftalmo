@@ -132,6 +132,7 @@
         .PreExameRealizado {
             color: #3c763d;
         }
+
         .etapaRealizado {
             color: #3c763d;
             border: 1px solid #3c763d;
@@ -153,7 +154,7 @@
     </style>
 
     <div class="page-title">
-        <h3>Pré Exame</h3>
+        <h3>Pré-Consulta</h3>
         <div class="page-breadcrumb">
             <ol class="breadcrumb">
                 <li><a href="{{ route('pre-exame.listar') }}">Relação</a></li>
@@ -284,7 +285,7 @@
                                                 <th>Local Atend</th>
                                                 <th>Convênio</th>
                                                 <th>Procedimentos</th>
-                                                <th class="text-center">Pre-Exames</th>
+                                                {{-- <th class="text-center">Pre-Exames</th> --}}
                                                 <th>Situação</th>
                                             </tr>
                                         </thead>
@@ -305,8 +306,8 @@
                                                     <th class="text-center">
                                                         <span style="font-size: 1.2em; font-style: italic;"
                                                             class="btn btn-default btn-rounded btn-xs "
-                                                            x-bind:class="(item.sn_pre_exame==true) ? 'btn-success' : ''"
-                                                            x-html="(item.sn_atendimento=='S') ? item.cd_agendamento : '#####' "></span>
+                                                            x-bind:class="(item.sn_atendimento=='S') ? 'btn-success' : ''"
+                                                            x-html="(item.sn_atendimento=='S') ? item.cd_agendamento : '<span class=\'text-danger\'>#####</span>' "></span>
                                                         <br><span style="font-weight: 400">
                                                             <i class="fa fa-calendar" style="margin-right: 1px;"></i>
                                                             <span x-text="item.hr_agenda"> </span>
@@ -345,16 +346,19 @@
 
                                                             <button type="button"
                                                                 class="btn btn-default btn-rounded btn-xs "
+                                                                style="font-size: 12px;  margin-top: 3px; color: #7a6fbe; font-weight: bold">
+                                                                {{-- <button type="button"
+                                                                class="btn btn-default btn-rounded btn-xs "
                                                                 style="font-size: 12px;  margin-top: 3px; color: #7a6fbe; font-weight: bold"
                                                                 data-toggle="modal" data-target=".modalAtendimento"
-                                                                x-on:click="getExames(valor,index2,item,index)">
+                                                                x-on:click="getExames(valor,index2,item,index)"> --}}
                                                                 <i class="fa fa-stethoscope" style="margin-right: 2px;"></i>
-                                                                <span x-text="valor.exame?.nm_exame"> </span> </button>
+                                                                <span x-text="valor.exame?.nm_exame "> </span> </button>
 
                                                         </template>
                                                     </td>
 
-                                                    <td class="text-center">
+                                                    {{-- <td class="text-center">
 
 
                                                         <button type="button" class="btn btn-default btn-rounded btn-xs"
@@ -402,9 +406,11 @@
                                                                 <i class="fa fa-times-circle "></i>
                                                             </template>
                                                             CeratoscopiaComp.</button>
-                                                    </td>
+                                                    </td> --}}
 
-                                                    <td style="width: 80px;" x-on:click="finalizarPreExame(item,index)">
+                                                    {{-- <td style="width: 80px;"  x-on:click="finalizarPreExame(item,index)"  > --}}
+                                                    <td style="width: 80px;" data-toggle="modal"
+                                                        x-on:click="modalTriagem(item)" data-target=".modalTriagem">
                                                         <span x-html="item.situacao?.icone+' '+item.situacao?.nm_situacao"
                                                             x-bind:class="'label ' + item.situacao?.class"
                                                             style="cursor: pointer;display: block;font-size: 11px; padding-bottom: 5px; padding-top: 3px;">
@@ -418,7 +424,7 @@
                                         </tbody>
                                     </table>
 
-                                    <template x-if="relacaoAtend.length == 0 && !loading">
+                                    <template x-if="relacaoAtend && relacaoAtend.length == 0 && !loading">
                                         <p class="text-center" style="padding: 1.5em">Não há Atendimentos para essa data
                                         </p>
                                     </template>
@@ -427,6 +433,234 @@
                             </div>
 
                         </div>
+
+                        {{-- modalTriagem --}}
+                        <div class="modal fade modalTriagem" tabindex="-1" role="dialog"
+                            aria-labelledby="myLargeModalLabel" aria-hidden="true" style="display: none;">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header" style="padding: 10px; ">
+                                        <button type="button" class="close m-l-sm" data-dismiss="modal"
+                                            style="margin-top: 10px; margin-right: 15px;" aria-label="Close">
+                                            <span aria-hidden="true" style="padding-top: 20px;"><span aria-hidden="true"
+                                                    class="icon-close"></span></span>
+                                        </button>
+                                        <h4 class="modal-title"
+                                            style="font-weight: 300; font-size: 16px; font-style: italic;">
+                                            <span style="font-weight: 400">Triagem do Atendimento</span><br>
+                                            <span style="font-size: 14px; text-transform: capitalize;"
+                                                x-text="(DADOS_TRIAGEM?.paciente?.nm_paciente ?? '').toLowerCase()"></span>
+                                        </h4>
+                                    </div>
+                                    <div class="modal-body">
+
+                                        <div role="tabpanel" style="margin-top: 20px;">
+                                            <!-- Nav tabs   -->
+                                            <ul class="nav nav-tabs" role="tablist">
+                                                <li role="presentation" class="active"><a href="#tabDADOS"
+                                                        role="tab" data-toggle="tab">Anotações do Atendimento</a></li>
+                                                <li role="presentation"><a href="#tabIMG" role="tab"
+                                                        data-toggle="tab">Anexos</a></li>
+                                            </ul>
+                                            <!-- Tab panes -->
+                                            <div class="tab-content">
+                                                <div role="tabpanel" class="tab-pane active" id="tabDADOS">
+
+                                                    <form class="form-horizontal" x-on:submit.prevent="storeTriagemAnot"
+                                                        id="form_ANOT_TRIAGEM" method="post">
+                                                        <div class="form-group row">
+                                                            <div class="col-md-12">
+                                                                <label for="input-placeholder" class=" control-label"
+                                                                    style="  padding-top: 0px;">Informações:</label>
+                                                                <textarea rows="10" class="form-control" x-model="DADOS_TRIAGEM.informacoes_adicionais"
+                                                                    name="informacoes_adicionais"></textarea>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="modal-footer"
+                                                            style="padding: 10px 15px;background-color: #f5f5f5; text-align: left;
+                                                        border-top: 1px solid #ddd;border-bottom-right-radius: 3px;border-bottom-left-radius: 3px;">
+                                                            <div class="col-md-6">
+                                                                <button type="submit" class="btn btn-success"
+                                                                    x-html="buttonSalvarTriagemAnot"> </button>
+                                                            </div>
+                                                            <div class="col-md-6" style="text-align: right;">
+
+                                                                    <div v class="btn-group ">
+                                                                        <button type="button"
+                                                                            class="btn btn-default dropdown-toggle"
+                                                                            x-bind:style="'color: ' + (DADOS_TRIAGEM?.situacao?.color ?? '')"
+                                                                            data-toggle="dropdown"
+                                                                            x-html="(DADOS_TRIAGEM?.situacao?.icone ?? '') + ' ' + (DADOS_TRIAGEM?.situacao?.nm_situacao ?? '')"
+                                                                            aria-expanded="false">
+
+                                                                        </button>
+                                                                        <template
+                                                                            x-if="( ( (DADOS_TRIAGEM.sn_finalizado) ? DADOS_TRIAGEM.sn_finalizado : 'N' ) == 'N' )">
+                                                                            <ul class="dropdown-menu" role="menu">
+                                                                                <template
+                                                                                    x-for="situacao in situacoes">
+                                                                                    <li
+                                                                                        x-on:click.prevent="atualizaStatus(situacao.cd_situacao)">
+                                                                                        <a href="#"
+                                                                                            x-bind:style="'font-weight: bold; padding: 4px 10px; color:' +
+                                                                                            situacao.color">
+                                                                                            <span x-html="situacao.icone">
+                                                                                            </span>
+                                                                                            <span
+                                                                                                x-html="situacao.nm_situacao">
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </template>
+                                                                            </ul>
+                                                                        </template>
+
+                                                                    </div>
+
+
+                                                            </div>
+                                                        </div>
+                                                    </form>
+
+
+                                                </div>
+
+                                                <div role="tabpanel" class="tab-pane" id="tabIMG">
+
+                                                    <form class="form-horizontal" x-on:submit.prevent="storeTriagemImg"
+                                                        id="form_TRIAGEM_IMG" method="post">
+                                                        <div class="form-group " style="margin-bottom: 5px;">
+
+                                                            <div
+                                                                class="col-md-12"style="padding-right: 2px; padding-left: 2px;">
+                                                                <label for="input-placeholder" class=" control-label"
+                                                                    style="  padding-top: 0px;">Informações
+                                                                    Complementares:</label>
+                                                                <textarea rows="5" class="form-control" name="obs"></textarea>
+                                                            </div>
+                                                            <div class="col-sm-4"
+                                                                style="padding-right: 2px; padding-left: 2px;">
+                                                                <label for="input-help-block"
+                                                                    class="control-label">Arquivo: <span
+                                                                        class="text-danger">*</span></label>
+                                                                <input type="file" class="form-control" name="image[]"
+                                                                    multiple>
+                                                            </div>
+                                                            <div class="col-sm-6" style="padding-right: 2px;">
+                                                                <label class="control-label">Exame: <span
+                                                                        class="text-danger">*</span></label>
+                                                                <select class="form-control" name="exame"
+                                                                    style="width: 100%; ">
+                                                                    <option value="">Selecione</option>
+                                                                    @foreach ($parametros['exames'] ?? [] as $menu)
+                                                                        @foreach ($menu->itens ?? [] as $exame)
+                                                                            <option value="{{ $exame->id }}">
+                                                                                {{ $exame->title }}</option>
+                                                                        @endforeach
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-sm-2" style="padding-right: 2px;">
+                                                                <label for="input-help-block"
+                                                                    class="control-label">&nbsp;</label>
+                                                                <button type="submit" class="btn btn-success"
+                                                                    style="width: 100%;" x-html="buttonSalvarTriagemImg">
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+
+                                                    <div x-show="loadingModal" class="col-sm-10 col-md-offset-1">
+                                                        <div class="line">
+                                                            <div class="loading"></div>
+                                                            <span>Buscando Imagens...</span>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <template x-for="img in DADOS_TRIAGEM_ANEXOS" :key="img.id">
+
+                                                        <div class="panel panel-white">
+                                                            <div class="panel-heading">
+                                                                <div class="col-md-12">
+                                                                    <h3 class="panel-title"
+                                                                        style="font-style: italic; font-weight: 300;">
+                                                                        <span style="font-weight: 400"
+                                                                            x-html="img.item.title"></span><br>
+                                                                        <span
+                                                                            x-html="'<b>'+img.usuario+'</b> &nbsp;&nbsp;'+FormatData(img.created_at)"></span>
+
+                                                                        <span></span>
+                                                                    </h3>
+                                                                    <div class="panel-control">
+                                                                        <a href="javascript:void(0);"
+                                                                            data-toggle="tooltip"
+                                                                            x-on:click="deleteTriagemImg(img.id)"
+                                                                            data-placement="top" title=""
+                                                                            data-original-title="Exluir"><i
+                                                                                class="icon-close"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="panel-body"
+                                                                style="text-align: center;  margin-top: 20px;">
+                                                                <template x-if="img.obs">
+                                                                    <div style="text-align: left;">
+                                                                        <span
+                                                                            style="font-size: 12px; margin-top: 15px;  margin-bottom: 5px;  "
+                                                                            x-html="nl2br(img.obs)"></span>
+                                                                    </div>
+                                                                </template>
+                                                                <template x-if="img.tipo == 'img'">
+                                                                    <a x-bind:href="img.arquivo" target="_blank"
+                                                                        title="Abrir em nova aba">
+                                                                        <img class="img-fluid" style="max-width: 100%;"
+                                                                            loading="lazy" x-bind:src="img.arquivo">
+                                                                    </a>
+                                                                </template>
+                                                                <template x-if="img.tipo == 'pdf'">
+                                                                    <iframe x-bind:src="img.arquivo" loading="lazy"
+                                                                        style="width: 100%; height: 500px; border: 1px solid #ddd;"></iframe>
+                                                                </template>
+                                                                <template x-if="img.tipo == 'outro'">
+                                                                    <div style="padding: 15px 0;">
+                                                                        <i class="fa fa-file-o"
+                                                                            style="font-size: 40px; color: #999;"></i><br>
+                                                                        <span style="color: #666;"
+                                                                            x-text="'Arquivo ' + img.extensao + ' (o navegador não exibe esse formato)'"></span>
+                                                                    </div>
+                                                                </template>
+                                                                <div style="margin-top: 8px;" x-show="img.tipo != 'img'">
+                                                                    <a x-bind:href="img.arquivo" target="_blank"
+                                                                        class="btn btn-default btn-xs">
+                                                                        <i class="fa fa-external-link"></i>
+                                                                        <span
+                                                                            x-text="img.tipo == 'outro' ? 'Baixar arquivo' : 'Abrir em nova aba'"></span>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </template>
+
+                                                    <template x-if="DADOS_TRIAGEM_ANEXOS.length == 0 ">
+                                                        <div class="text-center"><img class="img-fluid "
+                                                                style="max-width: 100%; margin-top: 40px;"
+                                                                src="{{ asset('assets\images\sem_img.jpeg') }}">
+                                                    </template>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
 
                         <div class="modal fade modalAtendimento" tabindex="-1" role="dialog"
                             aria-labelledby="myLargeModalLabel" aria-hidden="true" style="display: none;">
@@ -476,7 +710,7 @@
                                                         </div>
                                                     </form>
                                                     <br><br>
-                                                    <template x-for="item in DADOS_EXAME.historico">
+                                                    <template x-for="item in (DADOS_EXAME?.historico ?? [])">
                                                         <div class="panel panel-default">
                                                             <div class="panel-heading" style="  font-style: italic;">
                                                                 <h3 class="panel-title" style="width: 100%;">
@@ -508,8 +742,8 @@
                                                                 style="padding-right: 5px;">
                                                                 <label for="input-help-block"
                                                                     class="control-label">Arquivo:</label>
-                                                                <input type="file" class="form-control"
-                                                                    name="image[]" multiple>
+                                                                <input type="file" class="form-control" name="image[]"
+                                                                    multiple>
                                                             </div>
                                                             <div class="col-sm-2">
                                                                 <label for="input-help-block"
@@ -539,7 +773,8 @@
                                                                         x-html="'<b>'+img.usuario+'</b><br>'+FormatData(img.data)">
                                                                     </h3>
                                                                     <div class="panel-control">
-                                                                        <a href="javascript:void(0);" data-toggle="tooltip"
+                                                                        <a href="javascript:void(0);"
+                                                                            data-toggle="tooltip"
                                                                             x-on:click="deleteExaImg(img.cd_img_formulario)"
                                                                             data-placement="top" title=""
                                                                             data-original-title="Exluir"><i
@@ -547,7 +782,8 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="panel-body" style="text-align: center;  margin-top: 20px;">
+                                                            <div class="panel-body"
+                                                                style="text-align: center;  margin-top: 20px;">
                                                                 <img class="img-fluid" style="max-width: 100%;"
                                                                     x-bind:src="img.conteudo_img">
                                                             </div>
@@ -702,7 +938,7 @@
                                                                 class="  control-label   ">Curva1:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_curva1_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.od_curva1_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.od_curva1_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -710,10 +946,9 @@
                                                             style="  padding-left: 5px; padding-right: 5px;">
                                                             <label for="input-Default"
                                                                 class="  control-label ">&nbsp;</label>
-                                                            <input type="text"
-                                                                class="form-control input-sm text-right"
+                                                            <input type="text" class="form-control input-sm text-right"
                                                                 name="od_curva1_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.od_curva1_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.od_curva1_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -722,7 +957,7 @@
                                                                 class="  control-label ">Eixo1:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_eixo1_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.od_eixo1_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.od_eixo1_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -733,7 +968,7 @@
                                                                 class="  control-label   ">Curva2:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_curva2_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.od_curva2_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.od_curva2_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -743,7 +978,7 @@
                                                                 class="  control-label ">&nbsp;</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_curva2_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.od_curva2_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.od_curva2_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -752,7 +987,7 @@
                                                                 class="  control-label ">Eixo2:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_eixo2_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.od_eixo2_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.od_eixo2_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -763,7 +998,7 @@
                                                                 class="  control-label   ">Média:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_media_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.od_media_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.od_media_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -773,7 +1008,7 @@
                                                                 class="  control-label ">&nbsp;</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_media_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.od_media_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.od_media_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -784,7 +1019,7 @@
                                                                 class="  control-label   ">Cilíndro(-):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_cilindro_neg"
-                                                                x-model="formatValor(CERATOMETRIA.od_cilindro_neg)"
+                                                                :value="formatValor(CERATOMETRIA.od_cilindro_neg)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -794,7 +1029,7 @@
                                                                 class="  control-label ">Eixo(-):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_eixo_neg"
-                                                                x-model="formatValor(CERATOMETRIA.od_eixo_neg)"
+                                                                :value="formatValor(CERATOMETRIA.od_eixo_neg)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -805,7 +1040,7 @@
                                                                 class="  control-label   ">Cilíndro(+):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_cilindro_pos"
-                                                                x-model="formatValor(CERATOMETRIA.od_cilindro_pos)"
+                                                                :value="formatValor(CERATOMETRIA.od_cilindro_pos)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -815,7 +1050,7 @@
                                                                 class="  control-label ">Eixo(+):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="od_eixo_pos"
-                                                                x-model="formatValor(CERATOMETRIA.od_eixo_pos)"
+                                                                :value="formatValor(CERATOMETRIA.od_eixo_pos)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -835,7 +1070,7 @@
                                                                 class="  control-label   ">Curva1:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_curva1_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.oe_curva1_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.oe_curva1_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -845,7 +1080,7 @@
                                                                 class="  control-label ">&nbsp;</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_curva1_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.oe_curva1_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.oe_curva1_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -854,7 +1089,7 @@
                                                                 class="  control-label ">Eixo1:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_eixo1_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.oe_eixo1_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.oe_eixo1_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -865,7 +1100,7 @@
                                                                 class="  control-label   ">Curva2:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_curva2_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.oe_curva2_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.oe_curva2_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -875,7 +1110,7 @@
                                                                 class="  control-label ">&nbsp;</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_curva2_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.oe_curva2_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.oe_curva2_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -884,7 +1119,7 @@
                                                                 class="  control-label ">Eixo2:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_eixo2_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.oe_eixo2_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.oe_eixo2_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -895,7 +1130,7 @@
                                                                 class="  control-label   ">Média:</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_media_ceratometria"
-                                                                x-model="formatValor(CERATOMETRIA.oe_media_ceratometria)"
+                                                                :value="formatValor(CERATOMETRIA.oe_media_ceratometria)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -905,7 +1140,7 @@
                                                                 class="  control-label ">&nbsp;</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_media_milimetros"
-                                                                x-model="formatValor(CERATOMETRIA.oe_media_milimetros)"
+                                                                :value="formatValor(CERATOMETRIA.oe_media_milimetros)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -916,7 +1151,7 @@
                                                                 class="  control-label   ">Cilíndro(-):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_cilindro_neg"
-                                                                x-model="formatValor(CERATOMETRIA.oe_cilindro_neg)"
+                                                                :value="formatValor(CERATOMETRIA.oe_cilindro_neg)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -926,7 +1161,7 @@
                                                                 class="  control-label ">Eixo(-):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_eixo_neg"
-                                                                x-model="formatValor(CERATOMETRIA.oe_eixo_neg)"
+                                                                :value="formatValor(CERATOMETRIA.oe_eixo_neg)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -937,7 +1172,7 @@
                                                                 class="  control-label   ">Cilíndro(+):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_cilindro_pos"
-                                                                x-model="formatValor(CERATOMETRIA.oe_cilindro_pos)"
+                                                                :value="formatValor(CERATOMETRIA.oe_cilindro_pos)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
 
@@ -947,7 +1182,7 @@
                                                                 class="  control-label ">Eixo(+):</label>
                                                             <input type="text" class="form-control input-sm text-right"
                                                                 name="oe_eixo_pos"
-                                                                x-model="formatValor(CERATOMETRIA.oe_eixo_pos)"
+                                                                :value="formatValor(CERATOMETRIA.oe_eixo_pos)"
                                                                 x-mask:dynamic="$money($input, ',')">
                                                         </div>
                                                     </div>
@@ -1003,7 +1238,8 @@
                                                             class="red normal">*</span></label>
                                                     <input type="datetime-local" class="form-control input-sm text-center"
                                                         required name="dt_exame"
-                                                        x-model="(AUTO_REFRACAO.dt_exame) ? AUTO_REFRACAO.dt_exame.substr(0, 16) : null">
+                                                        :value="AUTO_REFRACAO?.dt_exame ? AUTO_REFRACAO.dt_exame.substr(0, 16)
+                                                            .replace(' ', 'T') : ''">
                                                 </div>
 
                                                 <div class="col-sm-4" style="padding-right: 5px; padding-left: 5px;">
@@ -1011,13 +1247,14 @@
                                                         Liberação:</label>
                                                     <input type="datetime-local" class="form-control input-sm text-center"
                                                         name="dt_liberacao"
-                                                        x-model="(AUTO_REFRACAO.dt_liberacao) ? AUTO_REFRACAO.dt_liberacao.substr(0, 16) : null">
+                                                        :value="AUTO_REFRACAO?.dt_liberacao ? AUTO_REFRACAO.dt_liberacao.substr(
+                                                            0, 16).replace(' ', 'T') : ''">
                                                 </div>
 
                                                 <div class="col-sm-4" style="padding-left: 5px;">
                                                     <label for="input-Default" class="control-label bold">DP:</label>
                                                     <input type="text" class="form-control input-sm text-right"
-                                                        name="dp" x-model="formatValor(AUTO_REFRACAO.dp)"
+                                                        name="dp" :value="formatValor(AUTO_REFRACAO.dp)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                             </div>
@@ -1041,7 +1278,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">OD DE</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_de_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_de_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_de_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1049,7 +1286,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">DC</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_dc_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_dc_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_dc_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1057,7 +1294,7 @@
                                                         style="padding-top: 0px;">Eixo</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_eixo_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_eixo_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_eixo_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-left: 5px;">
@@ -1066,7 +1303,7 @@
                                                         OD:</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_reflexo_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_reflexo_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_reflexo_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                             </div>
@@ -1077,7 +1314,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">OE DE</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_de_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_de_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_de_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1085,7 +1322,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">DC</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_dc_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_dc_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_dc_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1093,7 +1330,7 @@
                                                         style="padding-top: 0px;">Eixo</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_eixo_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_eixo_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_eixo_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-left: 5px;">
@@ -1102,7 +1339,7 @@
                                                         OE:</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_reflexo_dinamica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_reflexo_dinamica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_reflexo_dinamica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                             </div>
@@ -1126,7 +1363,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">OD DE</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_de_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_de_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_de_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1134,7 +1371,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">DC</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_dc_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_dc_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_dc_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1142,7 +1379,7 @@
                                                         style="padding-top: 0px;">Eixo</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_eixo_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_eixo_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_eixo_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-left: 5px;">
@@ -1151,7 +1388,7 @@
                                                         OD:</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="od_reflexo_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.od_reflexo_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.od_reflexo_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                             </div>
@@ -1162,7 +1399,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">OE DE</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_de_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_de_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_de_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1170,7 +1407,7 @@
                                                         style="font-size: 0.9em; padding-top: 0px;">DC</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_dc_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_dc_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_dc_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-right: 5px; padding-left: 5px;">
@@ -1178,7 +1415,7 @@
                                                         style="padding-top: 0px;">Eixo</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_eixo_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_eixo_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_eixo_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                                 <div class="col-sm-3" style="padding-left: 5px;">
@@ -1187,7 +1424,7 @@
                                                         OE:</label>
                                                     <input type="text" class="form-control input-sm text-right"
                                                         name="oe_reflexo_estatica"
-                                                        x-model="formatValor(AUTO_REFRACAO.oe_reflexo_estatica)"
+                                                        :value="formatValor(AUTO_REFRACAO.oe_reflexo_estatica)"
                                                         x-mask:dynamic="$money($input, ',')">
                                                 </div>
                                             </div>
@@ -1282,6 +1519,7 @@
 
     <script>
         const profLogado = @js(auth()->guard('rpclinica')->user()->cd_profissional);
+        const situacoes = @js($parametros['situacoes']);
     </script>
     <script src="{{ asset('js/simple-calendar/simple-calendar.js') }}"></script>
     <script src="{{ asset('js/rpclinica/pre-exame.js') }}"></script>

@@ -131,9 +131,7 @@
     .left{ text-align: left; }
     .red{ color: red; }
     .error{ color: red; }
-    .label-aguardando {
-        background: #FF9800;
-    }
+
     ul>.active{
           border-top: 3px solid #8CDDCD;
     }
@@ -223,7 +221,7 @@
             color: #226218;
             background-color: #CAFFC2;
             border-color: #00800B;
-}
+
         }
 
         .event-rs {
@@ -257,14 +255,7 @@
                 border-radius: 0;
                 font-size: 1.1em;
         }
-        .label-pre-exame {
-            background: #F19958;
-            color: #fff;
-        }
-        .label-recepcao {
-            background: #627AAC;
-            color: #fff;
-        }
+
 
         ul>.active2 {
             border-bottom: 2px solid #8CDDCD;

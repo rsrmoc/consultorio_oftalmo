@@ -47,4 +47,34 @@ class ProntuarioBiomicroscopia extends Model
     {
         return $this->belongsTo('App\Model\rpclinica\Agendamento', 'cd_agendamento', 'cd_agendamento');
     }
+
+    /**
+     * Linhas para impressão: [rótulo, olho direito, olho esquerdo].
+     * Segue o modo da tela (simplificado = um resultado por olho; completo = por estrutura)
+     * e só traz as linhas com algum valor.
+     */
+    function linhasImpressao(): array
+    {
+        $estruturas = $this->sn_simplificado === 'S'
+            ? ['padrao' => 'Resultado']
+            : [
+                'cilios' => 'Cílios e pálpebras',
+                'conjuntiva' => 'Conjuntiva',
+                'cornea' => 'Córnea',
+                'camara' => 'Câmara anterior',
+                'iris' => 'Íris',
+                'pupila' => 'Pupila',
+                'cristalino' => 'Cristalino',
+                'vitreo' => 'Vítreo anterior',
+                'biomicroscopia' => 'Biomicroscopia de fundo',
+            ];
+        $preenchido = function ($v) { return $v !== null && trim((string) $v) !== ''; };
+        $linhas = [];
+        foreach ($estruturas as $campo => $rotulo) {
+            $od = $this->{$campo . '_od'};
+            $oe = $this->{$campo . '_oe'};
+            if ($preenchido($od) || $preenchido($oe)) $linhas[] = [$rotulo, $od, $oe];
+        }
+        return $linhas;
+    }
 }

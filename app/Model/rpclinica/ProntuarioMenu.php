@@ -12,7 +12,8 @@ class ProntuarioMenu extends Model
     protected $fillable = [
         'id',
         'menu',
-        'order_menu',   
+        'order_menu',
+        'sn_exame',
         'created_at',
         'updated_at'
     ];

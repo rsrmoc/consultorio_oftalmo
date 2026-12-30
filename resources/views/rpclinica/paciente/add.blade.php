@@ -6,7 +6,7 @@
     <h3>Cadastro de Pacientes</h3>
     <div class="page-breadcrumb">
         <ol class="breadcrumb">
-            <li><a href="{{ route('paciente.listar') }}">Relação de Pacientes</a></li>
+            <li><a href="{{ route('paciente.listar') }}"> Paciente</a></li>
         </ol>
     </div>
 </div>
@@ -45,7 +45,7 @@
                                         <div class="btn-selecionar-foto">
                                             <button id="carregarfotodopaciente" type="button" style="width: 100%;"
                                                 class="btn btn-xs btn-success">
-                                                <span class="fa fa-camera"></span> Alterar
+                                                <span class="fa fa-camera"></span> Foto do Paciente
                                             </button>
                                         </div>
                                     </div>
@@ -172,7 +172,7 @@
                             <div class="form-group">
                                 <label><strong>Profissão do Paciente: </strong><span class="red normal"></span></label>
                                 <input type="text" class="form-control" value="{{ old('profissao') }}"
-                                    name="profissao" maxlength="100" aria-required="true"> 
+                                    name="profissao" maxlength="100" aria-required="true">
                             </div>
                         </div>
                         <div class="col-md-4">

@@ -7,6 +7,8 @@ use App\Bibliotecas\ApiWaMe;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Model\rpclinica\Agendamento;
+use App\Model\rpclinica\AgendamentoSituacao;
+use App\Model\rpclinica\AgendamentoSituacaoLog;
 use App\Model\rpclinica\AgendamentoDocumentos;
 use App\Model\rpclinica\Convenio;
 use App\Model\rpclinica\Empresa;
@@ -873,6 +875,62 @@ class Pacientes extends Controller
         }
 
         return $pacientes->items();
+    }
+
+    /**
+     * Botão "Iniciar Consulta" da edição do paciente: cria um atendimento avulso (sn_atend_avulso = S)
+     * com o profissional do usuário logado, na data/hora atual, e abre o prontuário eletrônico dele.
+     */
+    public function iniciarConsultaAvulsa(Request $request, Paciente $paciente)
+    {
+        $usuario = $request->user();
+        if (!$usuario->cd_profissional) {
+            return redirect()->back()->with('error', 'Usuário não possui profissional cadastrado!');
+        }
+
+        $situacao = AgendamentoSituacao::where('em_atend', 'S')->first();
+        if (!$situacao) {
+            return redirect()->back()->with('error', 'O sistema não está configurado para iniciar o atendimento (situação "em atendimento" não cadastrada).');
+        }
+
+        $agora = now();
+        try {
+            $agendamento = DB::transaction(function () use ($paciente, $usuario, $situacao, $agora) {
+                $agendamento = Agendamento::create([
+                    'sn_atend_avulso' => 'S',
+                    'cd_paciente' => $paciente->cd_paciente,
+                    'cd_profissional' => $usuario->cd_profissional,
+                    'cd_convenio' => $paciente->cd_categoria ?: null,
+                    'cd_especialidade' => ProfissionalEspecialidade::where('cd_profissional', $usuario->cd_profissional)
+                        ->value('cd_especialidade'),
+                    'tipo' => 'consulta',
+                    'situacao' => $situacao->cd_situacao,
+                    'data_horario' => $agora->format('Y-m-d H:i:s'),
+                    'dt_agenda' => $agora->format('Y-m-d'),
+                    'hr_agenda' => $agora->format('H:i'),
+                    'dia_semana' => $agora->format('w'),
+                    'sn_atendimento' => 'S',
+                    'dt_atendimento' => $agora->format('Y-m-d H:i'),
+                    'usuario_atendimento' => $usuario->cd_usuario,
+                    'dt_inicio' => $agora->format('Y-m-d H:i:s'),
+                    'usuario_inicio' => $usuario->cd_usuario,
+                ]);
+
+                AgendamentoSituacaoLog::create([
+                    'cd_agendamento' => $agendamento->cd_agendamento,
+                    'situacao' => $situacao->cd_situacao,
+                    'cd_usuario' => $usuario->cd_usuario,
+                ]);
+
+                return $agendamento;
+            });
+        } catch (Throwable $th) {
+            return redirect()->back()->with('error', 'Não foi possível iniciar a consulta. ' . $th->getMessage());
+        }
+
+        funcLogsAtendimentoHelpers($agendamento->cd_agendamento, 'USUARIO INICIOU CONSULTA AVULSA PELO CADASTRO DO PACIENTE');
+
+        return redirect($agendamento->url_prontuario)->with('success', 'Atendimento ' . $agendamento->cd_agendamento . ' criado com sucesso!');
     }
 
     public function jsonIniciarConsulta(Request $request)

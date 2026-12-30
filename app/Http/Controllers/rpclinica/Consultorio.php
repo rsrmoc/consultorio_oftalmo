@@ -114,6 +114,7 @@ class Consultorio extends Controller {
         //dd($request->user()->sn_todos_agendamentos,$retorno->toSql());
         $retorno->load('auto_refracao','formularios_imagens_ceratometria_comp','ceratometria','itens.exame',
         'itens.historico','itens.historico.usuario','situacao_log.tab_situacao','situacao_log.tab_usuario','tab_situacao');
+        $retorno->each->append('url_prontuario');
 
 
         return response()->json(['retorno' => $retorno->toArray(), 'request' => $request->toArray()]);

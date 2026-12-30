@@ -24,8 +24,11 @@
                     <ul class="sub-menu" style="display: block">
 
                         @if ((auth()->guard('rpclinica')->user()->cd_profissional)  && auth()->guard('rpclinica')->user()->profissional)
-                            <li class="{{ cssRouteMenu('perfil.profissional') }}">
+                            {{-- <li class="{{ cssRouteMenu('perfil.profissional') }}">
                                 <a href="{{ route('perfil-profi.listar') }}">Perfil profissional</a>
+                            </li> --}}
+                            <li class="{{ cssRouteMenu('config-consulta.listar') }}">
+                                <a href="{{ route('config-consulta.listar') }}">Configurações da consulta</a>
                             </li>
                         @endif
 
@@ -311,7 +314,7 @@
                 <li class="{{ cssRouteMenu('pre.exame') }}">
                     <a href="{{ route('pre-exame.listar') }}" class="waves-effect waves-button ">
                         <span class="menu-icon fa fa-file-text-o" style="font-size: 18px;"></span>
-                        <p>Pre Exames </p>
+                        <p>Pré-consulta </p>
                     </a>
                 </li>
             @endif

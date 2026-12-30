@@ -15,4 +15,9 @@ class ProntuarioMaisInformacoes extends Model
         "conteudo",
         "cd_usuario",
     ];
+
+    public function agendamento()
+    {
+        return $this->belongsTo('App\Model\rpclinica\Agendamento', 'cd_agendamento', 'cd_agendamento');
+    }
 }

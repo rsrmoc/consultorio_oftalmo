@@ -162,11 +162,11 @@
             background-color: #f1f3f5;
             opacity: 1;
         }
-        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { 
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
             border-right: 0px;
         }
         .select2-container--default .select2-selection--multiple .select2-selection__choice {
-            padding-right: 5px; 
+            padding-right: 5px;
         }
     </style>
 
@@ -277,7 +277,7 @@
                                                 <table class="table table-striped table-hover">
                                                     <thead>
                                                         <tr class="active">
-                                                            <th class="text-center">Atendimento</th> 
+                                                            <th class="text-center">Atendimento</th>
                                                             <th>Paciente</th>
                                                             <th>Agenda</th>
                                                             <th>Especialidade</th>
@@ -306,22 +306,22 @@
                                                                         <span style="font-size: 1.2em; font-style: italic;"
                                                                             class="btn btn-default btn-rounded btn-xs "
                                                                             x-bind:class="(horario.sn_atendimento=='S') ? 'btn-success' : ''"
-                                                                            x-html="(horario.sn_atendimento=='S') ? horario.cd_agendamento : '#####' "></span>
+                                                                            x-html="(horario.sn_atendimento=='S') ? horario.cd_agendamento : '<span class=\'text-danger\'>#####</span>' "></span>
                                                                         <br><span style="font-weight: 400">
                                                                             <i class="fa fa-calendar" style="margin-right: 1px;"></i>
                                                                             <span x-text="horario.hr_agenda"> </span>
                                                                         </span>
-                
+
                                                                     </th>
- 
+
                                                                     <td>
-                                                                        <span x-text="horario.paciente?.nm_paciente"></span> 
+                                                                        <span x-text="horario.paciente?.nm_paciente"></span>
                                                                         <span style="font-size: 12px; font-style: italic;"><br><b>Nome
                                                                             Social: </b>
                                                                             <span
                                                                                 x-text="(horario.paciente?.nome_social) ? horario.paciente?.nome_social : ' -- '">
                                                                             </span>
-                                                                        </span> 
+                                                                        </span>
                                                                     </td>
 
                                                                     <td>
@@ -354,7 +354,7 @@
                                                                                 x-text="(horario.origem?.nm_origem) ? horario.origem?.nm_origem : ' -- '">
                                                                             </span>
                                                                         </span>
-                                                                     
+
                                                                     </td>
 
                                                                     <td>
@@ -363,7 +363,7 @@
 
                                                                         <span style="font-size: 12px; font-style: italic;"><br>
                                                                             <template x-if="horario.convenio.tp_convenio == 'CO'">
-                                                                                <span> 
+                                                                                <span>
                                                                                     <b>Cartão: </b>
                                                                                     <span
                                                                                         x-text="(horario.cartao) ? horario.cartao : ' -- '">
@@ -371,7 +371,7 @@
                                                                                 </span>
                                                                             </template>
                                                                             <template x-if="horario.convenio.tp_convenio == 'PA'">
-                                                                                <span> 
+                                                                                <span>
                                                                                     <template x-if="horario.recebido=='N'">
                                                                                         <code>Conta Bloqueada </code>
                                                                                     </template>
@@ -382,7 +382,7 @@
                                                                                 </span>
                                                                             </template>
                                                                             <template x-if="horario.convenio.tp_convenio == 'SU'">
-                                                                                <span> 
+                                                                                <span>
                                                                                     <b>Cartão SUS: </b>
                                                                                     <span
                                                                                         x-text="(horario.paciente.cartao_sus) ? horario.paciente.cartao_sus : ' -- '">
@@ -420,7 +420,7 @@
                                     </div>
                                 </div>
                             </div>
- 
+
 
                         </div>
 
@@ -435,7 +435,7 @@
                 aria-hidden="true" style="display: none; border: 1px solid #dee2e8;">
                 <div class="modal-dialog " style="border: 1px solid #dee2e8;">
                     <form x-on:submit.prevent="storeProfExt" id=form-ProfExt>
-                        @csrf  
+                        @csrf
                         <div class="modal-content">
                             <div class="modal-header">
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
@@ -456,11 +456,11 @@
                                             <input type="text" class="form-control" name="conselho" />
                                         </div>
                                     </div>
-                                </div> 
-                            </div> 
+                                </div>
+                            </div>
                         </div>
                         <div class="modal-footer"
-                            style="padding: 10px 15px;background-color: #f5f5f5; 
+                            style="padding: 10px 15px;background-color: #f5f5f5;
                                 border-top: 1px solid #ddd;border-bottom-right-radius: 3px;border-bottom-left-radius: 3px;">
                             <button type="submit" class="btn btn-success">Salvar</button>
                         </div>
@@ -472,7 +472,7 @@
                 aria-hidden="true" style="display: none; border: 1px solid #dee2e8;">
                 <div class="modal-dialog " style="border: 1px solid #dee2e8;">
                     <form x-on:submit.prevent="storeOrigem" id=form-Origem>
-                        @csrf  
+                        @csrf
                         <div class="modal-content">
                             <div class="modal-header">
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
@@ -486,12 +486,12 @@
                                         <div class="form-group">
                                             <input type="text" class="form-control" name="nome" />
                                         </div>
-                                    </div> 
-                                </div> 
-                            </div> 
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="modal-footer"
-                            style="padding: 10px 15px;background-color: #f5f5f5; 
+                            style="padding: 10px 15px;background-color: #f5f5f5;
                                     border-top: 1px solid #ddd;border-bottom-right-radius: 3px;border-bottom-left-radius: 3px;">
                             <button type="submit" class="btn btn-success">Salvar</button>
                         </div>

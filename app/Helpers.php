@@ -1065,6 +1065,8 @@ function HelperSessionUsusario($usuario){
     $sub_menus=null;
     $menus=null;
 
+ 
+
     if(isset($usuario)){
             foreach($usuario as $rota){
               if($rota->rota)

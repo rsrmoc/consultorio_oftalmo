@@ -2,11 +2,17 @@
 
 @section('content')
 
+{{-- Botão "Iniciar Consulta": cria um atendimento avulso com o profissional logado e abre o prontuário --}}
+<form id="form-iniciar-consulta" method="POST" style="display: none;"
+    action="{{ route('paciente.iniciar.consulta', ['paciente' => $paciente->cd_paciente]) }}">
+    @csrf
+</form>
+
 <div class="page-title">
     <h3>Edição de Pacientes</h3>
     <div class="page-breadcrumb">
         <ol class="breadcrumb">
-            <li><a href="{{ route('paciente.listar') }}">Relação de Pacientes</a></li>
+            <li><a href="{{ route('paciente.listar') }}">Paciente</a></li>
         </ol>
     </div>
 </div>
@@ -17,10 +23,10 @@
         <div role="tabpanel">
             <!-- Nav tabs -->
             <ul class="nav nav-tabs nav-justified" role="tablist">
-                <li role="presentation" class="active"><a href="#tabCadastro" role="tab" data-toggle="tab"
+                {{-- <li role="presentation" class="active"><a href="#tabCadastro" role="tab" data-toggle="tab"
                         id="buttonTabAgendamentos"> Cadastro</a></li>
                 <li role="presentation"><a href="#tabProntuario" role="tab" data-toggle="tab"> Prontuário</a>
-                </li>
+                </li> --}}
                 <!-- Tab panes -->
                 <div class="tab-content">
                     <div role="tabpanel" class="tab-pane " id="tabProntuario">
@@ -41,12 +47,12 @@
                                                 {{ $doc->data }}  - há {{ $doc->diferenca }} dia(s) </span>
                                             <div class="panel-control">
                                                 @if($doc->nm_formulario=='Anamnese')
-                                                    <a  href="/rpclinica/json/imprimirAnamneseGeral/{{ $doc->cd_agendamento }}?tipo=anamnese&header=N&logo=N&footer=N&data=N&assinatura=N" 
+                                                    <a  href="/rpclinica/json/imprimirAnamneseGeral/{{ $doc->cd_agendamento }}?tipo=anamnese&header=N&logo=N&footer=N&data=N&assinatura=N"
                                                         data-toggle="tooltip" data-placement="top" title="Imprimir" target="_blank" class="panel-reload"><i class="icon-printer"></i></a>
-                                                @else 
-                                                    <a href="/rpclinica/json/imprimirDocumentoGeral/{{ $doc->cd_agendamento }}/{{ $doc->codigo }}?tipo=documento&header=N&logo=N&footer=N&data=N&assinatura=N&rec_especial=N&sn_ocultar_titulo=N" 
+                                                @else
+                                                    <a href="/rpclinica/json/imprimirDocumentoGeral/{{ $doc->cd_agendamento }}/{{ $doc->codigo }}?tipo=documento&header=N&logo=N&footer=N&data=N&assinatura=N&rec_especial=N&sn_ocultar_titulo=N"
                                                        data-toggle="tooltip" data-placement="top" title="Imprimir" target="_blank" class="panel-reload"><i class="icon-printer"></i></a>
-                                                @endif 
+                                                @endif
                                             </div>
                                         </div>
                                         <div class="panel-body">
@@ -103,7 +109,13 @@
                                                     <div class="btn-selecionar-foto">
                                                         <button id="carregarfotodopaciente" type="button" style="width: 100%;"
                                                             class="btn btn-xs btn-success">
-                                                            <span class="fa fa-camera"></span> Alterar
+                                                            <span class="fa fa-camera"></span> &nbsp; Foto do Paciente
+                                                        </button>
+                                                        {{-- envia o form "form-iniciar-consulta" (fica fora do form de edição) --}}
+                                                        <button id="iniciarConsultaPaciente" type="button"
+                                                        style="width: 100%; margin-top: 10px; font-weight: bold; height: 30px;"
+                                                            class="btn btn-xs btn-info">
+                                                            <i class="fa fa-play"></i> &nbsp; Iniciar Consulta
                                                         </button>
                                                     </div>
                                                 </div>
@@ -226,12 +238,12 @@
                                             <input type="text" class="form-control" value="{{ old('celular_pai',$paciente->celular_pai) }}" name="celular_pai"  maxlength="100" aria-required="true" >
                                         </div>
                                     </div>
-                                    
+
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label><strong>Profissão do Paciente: </strong><span class="red normal"></span></label>
                                             <input type="text" class="form-control" value="{{ old('profissao',  $paciente->profissao) }}"
-                                                name="profissao" maxlength="100" aria-required="true"> 
+                                                name="profissao" maxlength="100" aria-required="true">
                                         </div>
                                     </div>
 
@@ -506,6 +518,25 @@
                     Swal.fire('Não conseguimos encontrar uma webcam no seu computador!');
                 });
         }
+    });
+
+    // Iniciar Consulta: confirma e cria o atendimento avulso (o servidor redireciona para o prontuário)
+    $("#iniciarConsultaPaciente").click(function() {
+        var botao = $(this);
+        Swal.fire({
+            title: 'Iniciar consulta',
+            text: 'Será criado um atendimento para hoje com o seu profissional e o prontuário eletrônico será aberto. Deseja continuar?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#22BAA0',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Não',
+            confirmButtonText: 'Sim, iniciar'
+        }).then(function(result) {
+            if (!result.isConfirmed) return;
+            botao.prop('disabled', true).html('<i class="fa fa-circle-o-notch fa-spin"></i> &nbsp; Iniciando...');
+            document.getElementById('form-iniciar-consulta').submit();
+        });
     });
 
     $("#carregarfotodopaciente").click(function() {

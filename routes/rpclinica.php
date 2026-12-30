@@ -330,6 +330,7 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('/pacientes-update/{paciente}', 'Pacientes@update')->name('paciente.update');
         Route::post('/pacientes-delete/{paciente}', 'Pacientes@destroy')->name('paciente.delete');
         Route::post('/pacientes-documento/{paciente}', 'Pacientes@documento')->name('paciente.documento');
+        Route::post('/pacientes-iniciar-consulta/{paciente}', 'Pacientes@iniciarConsultaAvulsa')->name('paciente.iniciar.consulta');
 
         // agendamento
         Route::any('agendamento', 'Agendamento@index')->name('agendamento');
@@ -508,6 +509,13 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('perfil-profissional-certificado', 'PerfilProfissional@storeCertificado')->name('perfil-profi.certificado');
         Route::get('perfil-prof-del-certificado', 'PerfilProfissional@deleteCertificado')->name('perfil.prof.del.certificado');
 
+        // Configurações da consulta
+        Route::get('config-consulta-listar', 'ConfigConsulta@index')->name('config-consulta.listar');
+        Route::get('config-consulta-create', 'ConfigConsulta@create')->name('config-consulta.create');
+        Route::post('config-consulta-store', 'ConfigConsulta@store')->name('config-consulta.store');
+        Route::get('config-consulta-edit/{perfil}', 'ConfigConsulta@edit')->name('config-consulta.edit');
+        Route::post('config-consulta-update/{perfil}', 'ConfigConsulta@update')->name('config-consulta.update');
+        Route::post('config-consulta-delete/{perfil}', 'ConfigConsulta@delete')->name('config-consulta.delete');
 
         // Tutorial
         Route::get('tutorial', 'Tutoriais@index')->name('tutorial');
@@ -691,7 +699,6 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
 
         /* Prontuario Eletronico */
         Route::get('lista-prontuario', 'Prontuario@index')->name('lista.prontuario');
-        Route::get('prontuario-eletronico/{agendamento}', 'Prontuario@show')->name('prontuario.eletronico');
         Route::get('prontuario-eletronico-formularios/{agendamento}/{formulario}', 'Prontuario@formularios')->name('prontuario.eletronico.formularios');
 
         Route::post('store-modelo-laudo', 'ProntuarioFormularios@storeModeloLaudo');
@@ -732,7 +739,8 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
 
 
         /* Prontuario Eletronico */
-        Route::get('prontuario-eletronico', 'prontuario_eletronico\ProntuarioEletronico@index')->name('prontuario.eletronico.index');
+        //Route::get('prontuario-eletronico', 'prontuario_eletronico\ProntuarioEletronico@index')->name('prontuario.eletronico.index');
+        Route::get('prontuario-eletronico/{token}', 'prontuario_eletronico\ProntuarioEletronico@index')->name('prontuario.eletronico.index');
 
     });
 
@@ -1048,6 +1056,12 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         //Pre Exame
         Route::post('/pre-exame-lista', 'PreExame@jsonPainel');
         Route::post('/pre-exame-finalizar/{agendamento}', 'PreExame@jsonFinalizar');
+        Route::post('/pre-exame-informacoes-adicionais/{agendamento}', 'PreExame@jsonInformacoesAdicionais');
+        Route::post('/pre-exame-situacao/{agendamento}', 'PreExame@jsonAtualizaSituacao');
+        Route::get('/pre-exame-triagem-anexos/{agendamento}', 'PreExame@jsonTriagemAnexos');
+        Route::post('/pre-exame-triagem-anexo/{agendamento}', 'PreExame@storeTriagemAnexo');
+        Route::delete('/pre-exame-triagem-anexo/{anexo}', 'PreExame@deleteTriagemAnexo');
+        Route::get('/pre-exame-triagem-anexo/{anexo}/arquivo', 'PreExame@arquivoTriagemAnexo');
 
         //Consultorio
         Route::post('/horarios-consultorio', 'Consultorio@show');
@@ -1120,10 +1134,16 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('/chat/heartbeat', [\App\Http\Controllers\rpclinica\ChatController::class, 'heartbeat'])->name('chat.heartbeat');
         Route::get('/chat/nao-lidas', [\App\Http\Controllers\rpclinica\ChatController::class, 'naoLidas'])->name('chat.nao.lidas');
 
-        
+
         /* Prontuario Eletronico */
         Route::post('/prontuario-eletronico-savetext/{ID}/{BLOCO}', 'prontuario_eletronico\ProntuarioEletronico@saveText');
+        Route::post('/prontuario-eletronico-excluir-formulario/{agendamento}/{tipo}', 'prontuario_eletronico\ProntuarioEletronico@excluirFormulario');
+        Route::post('/prontuario-eletronico-finalizar/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@finalizarConsulta');
+        Route::post('/prontuario-eletronico-finalizar-depois/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@finalizarDepois');
         Route::get('/json-prontuario-eletronico/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@json');
+        Route::get('/prontuario-eletronico-impressao/{tipo}/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@impressao');
+        Route::get('/prontuario-eletronico-documentos-impressao/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@documentosImpressao');
+        Route::get('/prontuario-eletronico-impressao-lote/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@impressaoLote');
         Route::get('/buscar-cid', 'prontuario_eletronico\ProntuarioEletronico@buscarCid');
         Route::post('/prontuario-eletronico-saveitem/{ID}', 'prontuario_eletronico\ProntuarioEletronico@saveItem');
         Route::post('/store-prontuario-antecedente/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveAntecedente');
@@ -1157,6 +1177,12 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('/store-prontuario-orientacao-paciente/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveOrientacaoPaciente');
         Route::post('/update-prontuario-orientacao-paciente/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateOrientacaoPaciente');
         Route::post('/delete-prontuario-orientacao-paciente/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteOrientacaoPaciente');
+        Route::post('/store-prontuario-modelo-laudo', 'prontuario_eletronico\ProntuarioEletronico@saveModeloLaudo');
+        Route::post('/update-prontuario-modelo-laudo/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateModeloLaudo');
+        Route::post('/delete-prontuario-modelo-laudo/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteModeloLaudo');
+        Route::post('/store-prontuario-laudo/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveLaudo');
+        Route::post('/update-prontuario-laudo/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateLaudo');
+        Route::post('/delete-prontuario-laudo/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteLaudo');
 
         Route::post('/store-prontuario-solicitacao-exame/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveSolicitacaoExame');
         Route::post('/update-prontuario-solicitacao-exame/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@updateSolicitacaoExame');
@@ -1212,8 +1238,9 @@ Route::domain(parse_url(config('app.url'), PHP_URL_HOST) ?? config('app.url'))->
         Route::post('/store-prontuario-alergia/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@saveAlergia');
         Route::post('/delete-prontuario-alergia/{agendamento}/{ID}', 'prontuario_eletronico\ProntuarioEletronico@deleteAlergia');
         Route::get('/prontuario-eletronico-historico/{tipo}/{paciente}/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@historico');
+        Route::get('/prontuario-eletronico-historico-atendimento/{agendamento}', 'prontuario_eletronico\ProntuarioEletronico@historicoAtendimento');
         Route::post('/store-aparelho-ceratometria', 'prontuario_eletronico\ProntuarioEletronico@storeAparelhoCeratometria');
 
-        
+
     });
 });

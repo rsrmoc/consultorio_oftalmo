@@ -2,7 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@page { size: auto;  margin: 0mm; }
+@page {
+    size: auto;
+    margin: 0mm;
+}
 
 html {
     scroll-behavior: smooth;
@@ -59,8 +62,13 @@ html {
 }
 
 @keyframes spinner {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .fs-3 {
@@ -74,11 +82,15 @@ html {
 }
 
 table {
-    tr td, tr th {
+
+    tr td,
+    tr th {
         vertical-align: middle !important;
 
         div.btn-group {
-            button.btn, a.btn {
+
+            button.btn,
+            a.btn {
                 font-size: 1.5rem !important;
                 padding: 4px 8px !important;
             }
@@ -189,3 +201,50 @@ table {
         background-color: #fff;
     }
 }
+
+
+.label-dilatando {
+    background: #673270;
+    color: #fff;
+}
+
+.label-pre-exame {
+    background: #F19958;
+    color: #fff;
+}
+
+.label-recepcao {
+    background: #ff6b00;
+    color: #fff;
+}
+
+.label-aguardando {
+    background: #ffca00;
+    color: #fff;
+}
+
+.label-pre {
+    background: #23acb1;
+    color: #fff;
+}
+
+.label-pre-fim {
+    background: #613f26;
+    color: #fff;
+}
+
+.label-exame {
+    background: #d94f91;
+    color: #fff;
+}
+
+.label-exame {
+    background: #d94f91;
+    color: #fff;
+}
+
+.label-em-atend {
+    background: #627AAC;
+    color: #fff;
+}
+
